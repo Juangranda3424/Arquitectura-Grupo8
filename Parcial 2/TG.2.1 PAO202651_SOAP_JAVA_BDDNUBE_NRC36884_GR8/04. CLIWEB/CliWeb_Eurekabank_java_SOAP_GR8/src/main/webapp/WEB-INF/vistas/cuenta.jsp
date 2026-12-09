@@ -1,11 +1,13 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
-<%-- Depósito y retiro (480). Atributos de CuentaControlador: «titulo», «boton», «accion»; y los que deja el POST anterior:
+<%-- Depósito y retiro. Atributos de CuentaControlador: «titulo», «boton», «accion»; y los que deja el POST anterior:
      «error», «invalido», «cuenta», «importe» y «tarjeta» (DatosMovimiento). --%>
-<ui:pantalla titulo="${titulo}" modo="aplicacion">
+<c:set var="activo" value="${accion == '/retiro' ? 'retiro' : 'deposito'}"/>
+<ui:pantalla titulo="${titulo}" modo="aplicacion" activo="${activo}">
     <ui:formulario accion="${accion}" ocupado="${Textos.PROCESANDO}">
         <ui:encabezado><c:out value="${titulo}"/></ui:encabezado>
+        <p class="subtitulo">Indique la cuenta y el importe de la operación.</p>
         <ui:campo id="cuenta" etiqueta="${Textos.CODIGO_CUENTA}" valor="${cuenta}"
                   autofocus="${invalido != 'importe'}" invalido="${invalido == 'cuenta'}"/>
         <ui:campo id="importe" etiqueta="${Textos.IMPORTE}" valor="${importe}" inputmode="decimal"

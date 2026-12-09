@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Comercios" icono="store" ancho="completo">
+<ui:pantalla titulo="Comercios" icono="store" ancho="completo" activo="comercios">
     <ui:mensaje tipo="exito" texto="${exito}"/>
     <ui:mensaje texto="${error}"/>
 
@@ -17,15 +17,16 @@
         </div>
     </c:if>
 
-    <div class="tabla">
-        <table>
+    <h2 class="titulo-seccion">Comercios registrados</h2>
+    <div class="tabla-contenedor">
+        <table class="tabla">
             <thead>
                 <tr>
-                    <th>Nombre</th>
-                    <th>RUC</th>
-                    <th>Cuenta receptora</th>
-                    <th>Estado</th>
-                    <th>Código QR</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">RUC</th>
+                    <th scope="col">Cuenta receptora</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Código QR</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,7 +35,9 @@
                         <td><c:out value="${comercio.nombre}"/></td>
                         <td><c:out value="${comercio.ruc}"/></td>
                         <td><c:out value="${comercio.numeroCuenta}"/></td>
-                        <td><c:out value="${comercio.estado}"/></td>
+                        <td>
+                            <span class="pastilla${comercio.activo ? ' pastilla--exito' : ' pastilla--aviso'}"><c:out value="${comercio.estado}"/></span>
+                        </td>
                         <td>
                             <c:choose>
                                 <c:when test="${not empty comercio.idQR}">
@@ -69,5 +72,5 @@
             <button type="submit" class="boton boton--primario">Registrar comercio</button>
         </div>
     </form>
-    <a class="boton boton--secundario boton--salida" href="${base}/mashup/dashboard"><ui:icono nombre="arrow-left"/>Volver</a>
+    <a class="boton boton--secundario boton--ancho acciones-salida" href="${base}/mashup/dashboard"><ui:icono nombre="arrow-left"/>Volver</a>
 </ui:pantalla>

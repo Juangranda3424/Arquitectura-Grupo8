@@ -3,7 +3,7 @@
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
 <%-- Consultar movimientos (ancho completo). Atributos de MovimientoControlador: «cuenta» (lo escrito), «invalido», «error»,
      «sinMovimientos», «cuentaConsultada» y «tabla» (TablaMovimientos). --%>
-<ui:pantalla titulo="${Textos.TITULO_MOVIMIENTOS}" modo="aplicacion" ancho="completo">
+<ui:pantalla titulo="${Textos.TITULO_MOVIMIENTOS}" modo="aplicacion" ancho="completo" activo="movimientos">
     <ui:formulario accion="/movimientos" ocupado="${Textos.CONSULTANDO}">
         <ui:encabezado><c:out value="${Textos.TITULO_MOVIMIENTOS}"/></ui:encabezado>
         <ui:campo-con-acciones>

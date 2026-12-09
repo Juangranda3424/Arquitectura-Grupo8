@@ -3,20 +3,21 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Movimientos" icono="arrow-left-right" ancho="completo">
+<ui:pantalla titulo="Movimientos" icono="arrow-left-right" ancho="completo" activo="movimientos">
     <%-- El saldo va justo debajo del título --%>
     <c:if test="${not empty seleccionada}">
-        <div class="panel saldo saldo--destacado">
+        <section class="saldo">
             Saldo disponible
             <strong><c:out value="${seleccionada.moneda} ${seleccionada.saldoTexto}"/></strong>
-        </div>
+            <span>Cuenta <c:out value="${seleccionada.numero}"/></span>
+        </section>
     </c:if>
 
     <c:if test="${empty cuentas}">
         <p class="panel">No tiene cuentas registradas.</p>
     </c:if>
     <c:if test="${not empty cuentas}">
-        <form method="get" action="${base}/mashup/movimientos">
+        <form class="formulario" method="get" action="${base}/mashup/movimientos">
             <div class="grupo">
                 <label for="cuenta">Cuenta</label>
                 <select class="campo" id="cuenta" name="cuenta">
@@ -40,7 +41,7 @@
             <div class="tarjeta" role="status">
                 <p class="tarjeta__titulo"><c:out value="${resultado.titulo}"/></p>
                 <p class="tarjeta__monto ${resultado.salida ? 'resta' : 'suma'}"><c:out value="${resultado.montoTexto}"/></p>
-                <p><c:out value="${resultado.variacionTexto}"/></p>
+                <p class="tarjeta__variacion"><c:out value="${resultado.variacionTexto}"/></p>
                 <p class="tarjeta__pie"><c:out value="${resultado.pie}"/></p>
             </div>
         </c:if>
@@ -49,7 +50,7 @@
         <c:if test="${not seleccionada.activa}">
             <ui:mensaje texto="Esta cuenta está inactiva y no admite operaciones"/>
         </c:if>
-        <form method="post" action="${base}/mashup/movimientos">
+        <form class="formulario" method="post" action="${base}/mashup/movimientos">
             <ui:csrf/>
             <input type="hidden" name="idCuenta" value="${seleccionada.id}">
             <div class="grupo">
@@ -75,15 +76,15 @@
                 <p class="panel">La cuenta no tiene movimientos.</p>
             </c:when>
             <c:otherwise>
-                <div class="tabla">
-                    <table>
+                <div class="tabla-contenedor">
+                    <table class="tabla">
                         <thead>
                             <tr>
-                                <th>Fecha</th>
-                                <th>Tipo</th>
-                                <th>Descripción</th>
-                                <th class="numero">Valor</th>
-                                <th class="numero">Saldo</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Descripción</th>
+                                <th scope="col" class="numero">Valor</th>
+                                <th scope="col" class="numero">Saldo</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -102,5 +103,5 @@
             </c:otherwise>
         </c:choose>
     </c:if>
-    <a class="boton boton--secundario boton--salida" href="${base}/mashup/dashboard"><ui:icono nombre="arrow-left"/>Volver</a>
+    <a class="boton boton--secundario boton--ancho acciones-salida" href="${base}/mashup/dashboard"><ui:icono nombre="arrow-left"/>Volver</a>
 </ui:pantalla>

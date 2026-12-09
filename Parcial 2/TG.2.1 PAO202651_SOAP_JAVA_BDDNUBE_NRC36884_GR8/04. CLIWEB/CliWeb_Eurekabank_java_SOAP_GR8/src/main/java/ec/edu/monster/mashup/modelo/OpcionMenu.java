@@ -8,7 +8,7 @@ public class OpcionMenu {
     private final String ruta;
     private final String icono;
 
-    /** @param icono nombre de un símbolo de img/iconos.svg */
+    /** @param icono nombre de un símbolo de recursos/img/iconos.svg */
     public OpcionMenu(String titulo, String descripcion, String ruta, String icono) {
         this.titulo = titulo;
         this.descripcion = descripcion;

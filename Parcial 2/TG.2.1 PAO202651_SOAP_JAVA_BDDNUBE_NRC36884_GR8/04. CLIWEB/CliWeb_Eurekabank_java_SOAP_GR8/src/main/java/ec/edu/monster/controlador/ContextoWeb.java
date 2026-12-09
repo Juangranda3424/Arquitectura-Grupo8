@@ -64,9 +64,14 @@ public final class ContextoWeb {
 
     /** {@code true} si esta sesión HTTP tiene un empleado autenticado. No crea la sesión. */
     public static boolean hayEmpleado(HttpServletRequest peticion) {
-        HttpSession http = peticion.getSession(false);
-        ContextoEmpleado contexto = http == null ? null : (ContextoEmpleado) http.getAttribute(ATRIBUTO_CONTEXTO);
+        ContextoEmpleado contexto = contextoOpcional(peticion);
         return contexto != null && contexto.sesion().estaActiva();
+    }
+
+    /** El contexto del empleado de esta sesión HTTP, o {@code null}. No crea la sesión. */
+    private static ContextoEmpleado contextoOpcional(HttpServletRequest peticion) {
+        HttpSession http = peticion.getSession(false);
+        return http == null ? null : (ContextoEmpleado) http.getAttribute(ATRIBUTO_CONTEXTO);
     }
 
     // ---- Resultado de una sola lectura ----
@@ -108,9 +113,18 @@ public final class ContextoWeb {
 
     // ---- Navegación ----
 
-    /** Muestra {@code /WEB-INF/vistas/<vista>.jsp}. Los datos se pasan como atributos de la petición. */
+    /**
+     * Muestra {@code /WEB-INF/vistas/<vista>.jsp}. Los datos se pasan como atributos de la petición; además se deja el
+     * nombre del empleado de la sesión ({@code empleadoNombre}, {@code empleadoPaterno}) para la barra superior de las
+     * vistas. Es solo presentación: no crea la sesión ni cambia la del empleado.
+     */
     static void mostrar(HttpServletRequest peticion, HttpServletResponse respuesta, String vista)
             throws ServletException, IOException {
+        ContextoEmpleado contexto = contextoOpcional(peticion);
+        if (contexto != null && contexto.sesion().estaActiva()) {
+            peticion.setAttribute("empleadoNombre", contexto.sesion().getNombre());
+            peticion.setAttribute("empleadoPaterno", contexto.sesion().getPaterno());
+        }
         peticion.getRequestDispatcher(VISTAS + vista + ".jsp").forward(peticion, respuesta);
     }
 

@@ -1,11 +1,12 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
-<%-- Transferencia (640). Atributos de TransferenciaControlador: «accion»; y los que deja el POST anterior: «error», «exito»,
-     «invalido», «origen», «destino», «importe», «tarjetaOrigen» y «tarjetaDestino» (DatosMovimiento). --%>
-<ui:pantalla titulo="${Textos.TITULO_TRANSFERENCIA}" modo="aplicacion" ancho="amplio">
+<%-- Transferencia (ancho amplio). Atributos de TransferenciaControlador: «accion»; y los que deja el POST anterior: «error»,
+     «exito», «invalido», «origen», «destino», «importe», «tarjetaOrigen» y «tarjetaDestino» (DatosMovimiento). --%>
+<ui:pantalla titulo="${Textos.TITULO_TRANSFERENCIA}" modo="aplicacion" ancho="amplio" activo="transferencia">
     <ui:formulario accion="${accion}" ocupado="${Textos.PROCESANDO}">
         <ui:encabezado><c:out value="${Textos.TITULO_TRANSFERENCIA}"/></ui:encabezado>
+        <p class="subtitulo">Indique la cuenta de origen, la de destino y el importe.</p>
         <ui:fila-campos>
             <jsp:attribute name="izquierda">
                 <ui:campo id="origen" etiqueta="${Textos.CUENTA_ORIGEN}" valor="${origen}"

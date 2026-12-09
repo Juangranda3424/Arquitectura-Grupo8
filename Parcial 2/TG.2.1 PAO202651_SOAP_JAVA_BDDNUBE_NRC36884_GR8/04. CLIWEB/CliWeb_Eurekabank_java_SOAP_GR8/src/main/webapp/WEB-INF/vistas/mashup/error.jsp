@@ -18,5 +18,5 @@
 </c:choose>
 <ui:pantalla titulo="No se pudo completar" icono="triangle-alert">
     <ui:mensaje texto="${detalle}"/>
-    <a class="boton boton--secundario boton--salida" href="${pageContext.request.contextPath}/mashup/dashboard"><ui:icono nombre="arrow-left"/>Volver</a>
+    <a class="boton boton--secundario boton--ancho acciones-salida" href="${pageContext.request.contextPath}/mashup/dashboard"><ui:icono nombre="arrow-left"/>Volver</a>
 </ui:pantalla>

@@ -3,7 +3,7 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Confirmar pago" icono="shield-check">
+<ui:pantalla titulo="Confirmar pago" icono="shield-check" activo="pago-qr">
     <ui:mensaje texto="${error}"/>
 
     <dl class="panel datos">
@@ -21,7 +21,7 @@
         </c:when>
         <c:otherwise>
             <h2 class="titulo-seccion">Datos del pago</h2>
-            <form method="post" action="${base}/mashup/pago/confirmar">
+            <form class="formulario" method="post" action="${base}/mashup/pago/confirmar">
                 <ui:csrf/>
                 <input type="hidden" name="token" value="${fn:escapeXml(token)}">
                 <input type="hidden" name="clave" value="${fn:escapeXml(clave)}">
@@ -40,12 +40,12 @@
                     <input class="campo" id="importe" name="importe" type="text" inputmode="decimal"
                            maxlength="17" placeholder="0.00" value="${fn:escapeXml(importe)}" required>
                 </div>
-                <p>Revise el establecimiento y el importe antes de confirmar.</p>
+                <p class="aviso">Revise el establecimiento y el importe antes de confirmar.</p>
                 <div class="acciones">
                     <button type="submit" class="boton boton--primario">Confirmar pago</button>
                 </div>
             </form>
         </c:otherwise>
     </c:choose>
-    <a class="boton boton--secundario boton--salida" href="${base}/mashup/pago-qr"><ui:icono nombre="x"/>Cancelar</a>
+    <a class="boton boton--secundario boton--ancho acciones-salida" href="${base}/mashup/pago-qr"><ui:icono nombre="x"/>Cancelar</a>
 </ui:pantalla>
