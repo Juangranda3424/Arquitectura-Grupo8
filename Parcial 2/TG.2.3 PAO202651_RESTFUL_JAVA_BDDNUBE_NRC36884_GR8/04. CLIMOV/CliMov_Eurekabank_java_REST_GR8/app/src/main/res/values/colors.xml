@@ -1,23 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tokens de CLIENT_STYLES.md (presentacion oscura). -->
+<!--
+  Identidad compartida del Grupo 8 (S8): «Fintech moderna», tema CLARO.
+  Los mismos nombres existen en values-night/colors.xml con la paleta oscura, así que todo lo que referencia un token
+  cambia solo al alternar el tema. Paleta: indigo #4F46E5, violeta #7C3AED, fondo #F5F7FB, superficie #FFFFFF.
+-->
 <resources>
-    <color name="fondo">#FF111E2F</color>
-    <color name="panel_sobre_imagen">#99000000</color>
-    <color name="texto">#FFF1F5F9</color>
-    <color name="acento">#FF0EA5E9</color>
-    <color name="primario">#FF0369A1</color>
-    <color name="primario_presionado">#FF075985</color>
-    <color name="secundario">#FF475569</color>
-    <color name="secundario_presionado">#FF334155</color>
+    <!-- Superficies y texto -->
+    <color name="fondo">#FFF5F7FB</color>
+    <color name="superficie">#FFFFFFFF</color>
+    <color name="superficie_2">#FFEEF0F7</color>
+    <color name="borde">#FFE2E8F0</color>
+    <color name="texto">#FF0F172A</color>
+    <color name="texto_secundario">#FF64748B</color>
+
+    <!-- Marca -->
+    <color name="primario">#FF4F46E5</color>
+    <color name="primario_presionado">#FF4338CA</color>
+    <color name="primario_tenue">#FFEEF2FF</color>
+    <color name="acento">#FF7C3AED</color>
+    <color name="graduado_inicio">#FF4F46E5</color>
+    <color name="graduado_fin">#FF7C3AED</color>
     <color name="sobre_accion">#FFFFFFFF</color>
-    <color name="campo_fondo">#FFFFFFFF</color>
+    <color name="sobre_gradiente">#FFFFFFFF</color>
+    <color name="sobre_gradiente_tenue">#D9FFFFFF</color>
+    <color name="secundario">#FFEEF0F7</color>
+    <color name="secundario_presionado">#FFE2E8F0</color>
+
+    <!-- Campos de formulario (superficie-2, para que el campo se distinga sobre la tarjeta blanca) -->
+    <color name="campo_fondo">#FFEEF0F7</color>
     <color name="campo_texto">#FF0F172A</color>
-    <color name="campo_placeholder">#FF64748B</color>
-    <color name="texto_secundario">#FF94A3B8</color>
-    <color name="error">#FFF87171</color>
-    <color name="exito">#FF4ADE80</color>
+    <color name="campo_placeholder">#FF94A3B8</color>
+    <color name="campo_borde">#FFCBD5E1</color>
+
+    <!-- Semánticos -->
+    <color name="exito">#FF10B981</color>
+    <color name="exito_claro">#FF047857</color>
+    <color name="exito_tenue">#FFECFDF5</color>
+    <color name="error">#FFEF4444</color>
     <color name="error_claro">#FFB91C1C</color>
-    <color name="exito_claro">#FF15803D</color>
-    <color name="divisor_tarjeta">#FFCBD5E1</color>
-    <color name="contorno_tarjeta">#800369A1</color>
+    <color name="error_tenue">#FFFEF2F2</color>
+    <color name="advertencia">#FFF59E0B</color>
+
+    <!-- Compatibilidad con los nombres anteriores (mismos valores, ya con la paleta del Grupo 8) -->
+    <color name="panel_sobre_imagen">#FFFFFFFF</color>
+    <color name="divisor_tarjeta">#FFE2E8F0</color>
+    <color name="contorno_tarjeta">#FF4F46E5</color>
 </resources>

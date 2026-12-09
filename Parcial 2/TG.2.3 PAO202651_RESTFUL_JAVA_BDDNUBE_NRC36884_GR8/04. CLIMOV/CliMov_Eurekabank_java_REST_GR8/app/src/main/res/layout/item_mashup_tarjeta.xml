@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de resultado de un depósito o retiro (.tarjeta del web): título, monto con signo, variación, divisor y pie. -->
+<!-- Tarjeta KPI de resultado de un depósito o retiro (S8): degradado de marca, título, monto con signo, variación y pie. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/m_tarjeta"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="18dp">
 
     <TextView
         android:id="@+id/txtTitulo"
@@ -30,8 +30,8 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginTop="12dp"
-        android:background="@color/m_borde" />
+        android:layout_marginTop="14dp"
+        android:background="@color/sobre_gradiente_tenue" />
 
     <TextView
         android:id="@+id/txtPie"

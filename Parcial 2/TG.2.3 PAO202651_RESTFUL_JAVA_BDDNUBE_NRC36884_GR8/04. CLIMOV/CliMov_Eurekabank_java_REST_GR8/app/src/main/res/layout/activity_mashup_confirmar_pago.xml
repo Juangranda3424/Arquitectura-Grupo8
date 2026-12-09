@@ -1,156 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Confirmar pago (confirmar-pago.jsp del Mashup web): datos del establecimiento, cuenta de origen e importe. Nada se
-  cobra hasta tocar «Confirmar pago».
--->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Confirmar pago del Mashup con la identidad del Grupo 8 (S8): datos del establecimiento y del cobro en tarjetas, nada se cobra hasta confirmar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <ImageView
+    <include
+        android:id="@+id/barra"
+        layout="@layout/mashup_barra"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.25"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
+        android:layout_height="wrap_content" />
 
-    <LinearLayout
+    <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <include
-            android:id="@+id/barra"
-            layout="@layout/mashup_barra"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <ScrollView
-            android:id="@+id/scroll"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtEncabezado"
+                style="@style/Mashup.Encabezado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:drawableStartCompat="@drawable/ic_m_shield_check"
+                app:drawableTint="@color/m_primario" />
+
+            <include
+                android:id="@+id/zonaEstado"
+                layout="@layout/mashup_zona_estado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/panelComercio"
+                style="@style/Mashup.Panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/txtSinCuentas"
+                style="@style/Mashup.Mensaje"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/m_mensaje_error"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/seccionPago"
+                style="@style/Mashup.Panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <TextView
-                    android:id="@+id/txtEncabezado"
-                    style="@style/Mashup.Encabezado"
+                    android:id="@+id/tituloPago"
+                    style="@style/Mashup.Seccion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/lblCuenta"
+                    style="@style/Mashup.Etiqueta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:drawableStartCompat="@drawable/ic_m_shield_check"
-                    app:drawableTint="@color/m_primario" />
+                    android:layout_marginTop="12dp"
+                    android:labelFor="@id/spCuenta"
+                    tools:ignore="LabelFor" />
 
-                <include
-                    android:id="@+id/zonaEstado"
-                    layout="@layout/mashup_zona_estado"
+                <Spinner
+                    android:id="@+id/spCuenta"
+                    style="@style/Mashup.Selector"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/lblImporte"
+                    style="@style/Mashup.Etiqueta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp" />
 
-                <LinearLayout
-                    android:id="@+id/panelComercio"
+                <EditText
+                    android:id="@+id/txtImporte"
+                    style="@style/Mashup.Campo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/m_panel"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:visibility="gone" />
+                    android:layout_marginTop="6dp"
+                    android:hint="0.00"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal"
+                    android:maxLength="17"
+                    tools:ignore="HardcodedText" />
 
                 <TextView
-                    android:id="@+id/txtSinCuentas"
-                    style="@style/Mashup.Mensaje"
+                    android:id="@+id/txtRevise"
+                    style="@style/Mashup.TextoSecundario"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/m_mensaje_error"
-                    android:visibility="gone" />
-
-                <LinearLayout
-                    android:id="@+id/seccionPago"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <TextView
-                        android:id="@+id/tituloPago"
-                        style="@style/Mashup.Seccion"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="24dp" />
-
-                    <TextView
-                        android:id="@+id/lblCuenta"
-                        style="@style/Mashup.Etiqueta"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:labelFor="@id/spCuenta"
-                        tools:ignore="LabelFor" />
-
-                    <Spinner
-                        android:id="@+id/spCuenta"
-                        style="@style/Mashup.Selector"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp" />
-
-                    <TextView
-                        android:id="@+id/lblImporte"
-                        style="@style/Mashup.Etiqueta"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp" />
-
-                    <EditText
-                        android:id="@+id/txtImporte"
-                        style="@style/Mashup.Campo"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:hint="0.00"
-                        android:imeOptions="actionDone"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal"
-                        android:maxLength="17"
-                        tools:ignore="HardcodedText" />
-
-                    <TextView
-                        android:id="@+id/txtRevise"
-                        style="@style/Mashup.Texto"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnConfirmar"
-                        style="@style/Mashup.Boton.Primario"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_horizontal"
-                        android:layout_marginTop="16dp" />
-                </LinearLayout>
+                    android:layout_marginTop="16dp" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCancelar"
-                    style="@style/Mashup.Boton.Secundario"
-                    android:layout_width="match_parent"
+                    android:id="@+id/btnConfirmar"
+                    style="@style/Mashup.Boton.Primario"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
-                    app:icon="@drawable/ic_m_x" />
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp" />
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
-</FrameLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelar"
+                style="@style/Mashup.Boton.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                app:icon="@drawable/ic_m_x" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

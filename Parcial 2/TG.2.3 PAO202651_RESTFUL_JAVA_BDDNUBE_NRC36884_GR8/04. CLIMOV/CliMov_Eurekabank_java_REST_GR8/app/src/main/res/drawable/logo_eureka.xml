@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Logotipo del Grupo 8 (S8): monograma «E» blanco sobre un cuadrado redondeado con degradado indigo -> violeta.
+  Es un vector: no se usa ninguna imagen de mapa de bits.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M14,4 H34 A10,10 0 0 1 44,14 V34 A10,10 0 0 1 34,44 H14 A10,10 0 0 1 4,34 V14 A10,10 0 0 1 14,4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="44"
+                android:endY="44"
+                android:startX="4"
+                android:startY="4"
+                android:type="linear">
+                <item
+                    android:color="@color/graduado_inicio"
+                    android:offset="0.0" />
+                <item
+                    android:color="@color/graduado_fin"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18,14 h4 v20 h-4 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18,14 h13 v4 h-13 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18,22 h9 v4 h-9 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18,30 h13 v4 h-13 z" />
+</vector>

@@ -73,3 +73,7 @@ docs/
 # ==========================================
 ~$*
 *.~lock*#
+!gradle-wrapper.jar
+
+# Group 8: version project READMEs
+!README.md

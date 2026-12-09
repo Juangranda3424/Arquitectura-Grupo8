@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Opción del panel (.opcion del web): botón grande con el ícono encima del texto; el contenido lo pone la actividad. -->
+<!-- Módulo del panel (S8): botón grande con el ícono encima del texto; el contenido lo pone la actividad. -->
 <com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Mashup.Boton.Opcion"
     android:layout_width="match_parent"

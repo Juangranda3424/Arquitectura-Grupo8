@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de resultado (docs/PANTALLAS.md 2.1): titulo centrado, monto con signo, variacion, divisor y pie. -->
+<!-- Tarjeta de resultado (docs/PANTALLAS.md 2.1) con la identidad del Grupo 8 (S8): título, monto con signo, variación,
+  divisor y pie sobre una tarjeta de superficie. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/tarjeta_resultado_fondo"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="18dp">
 
     <TextView
         android:id="@+id/txtTitulo"
@@ -30,8 +31,8 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginTop="12dp"
-        android:background="@color/divisor_tarjeta" />
+        android:layout_marginTop="14dp"
+        android:background="@color/borde" />
 
     <TextView
         android:id="@+id/txtPie"

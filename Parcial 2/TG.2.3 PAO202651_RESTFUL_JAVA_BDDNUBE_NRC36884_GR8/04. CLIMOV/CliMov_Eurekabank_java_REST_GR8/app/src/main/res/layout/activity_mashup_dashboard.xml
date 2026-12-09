@@ -1,68 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Panel principal del Mashup (dashboard.jsp del Mashup web): barra superior, encabezado, bienvenida y la cuadrícula de
-  módulos (una columna en teléfono, dos en pantallas anchas). Los botones los agrega la actividad según el rol.
+  Panel principal del Mashup con la identidad del Grupo 8 (S8): barra superior, tarjeta KPI con la bienvenida y la
+  cuadrícula de módulos (una columna en teléfono, dos en pantallas anchas). Los botones los agrega la actividad según el rol.
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <ImageView
+    <include
+        android:id="@+id/barra"
+        layout="@layout/mashup_barra"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.25"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
+        android:layout_height="wrap_content" />
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <include
-            android:id="@+id/barra"
-            layout="@layout/mashup_barra"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <LinearLayout
+                style="@style/Marca.Panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/txtEncabezado"
-                    style="@style/Mashup.Encabezado"
+                    style="@style/Mashup.Kpi.Etiqueta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:drawableStartCompat="@drawable/ic_m_layout_dashboard"
-                    app:drawableTint="@color/m_primario" />
+                    android:text="@string/marca_nombre" />
 
                 <TextView
                     android:id="@+id/txtBienvenida"
-                    style="@style/Mashup.Texto"
+                    style="@style/Mashup.Kpi.Valor"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp" />
+                    android:layout_marginTop="6dp"
+                    android:textSize="20sp" />
 
-                <GridLayout
-                    android:id="@+id/gridOpciones"
+                <TextView
+                    style="@style/Mashup.Kpi.Texto"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:columnCount="1" />
+                    android:layout_marginTop="6dp"
+                    android:text="@string/marca_integrantes" />
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
-</FrameLayout>
+
+            <TextView
+                android:id="@+id/txtEncabezado"
+                style="@style/Mashup.Encabezado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                app:drawableStartCompat="@drawable/ic_m_layout_dashboard"
+                app:drawableTint="@color/m_primario" />
+
+            <GridLayout
+                android:id="@+id/gridOpciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:columnCount="1" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

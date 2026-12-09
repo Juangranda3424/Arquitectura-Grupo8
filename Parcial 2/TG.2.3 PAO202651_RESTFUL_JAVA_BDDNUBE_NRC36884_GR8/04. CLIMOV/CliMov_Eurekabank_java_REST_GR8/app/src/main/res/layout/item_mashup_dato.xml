@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un dato de un panel de detalle (dt y dd del web): etiqueta en negrita y su valor debajo. -->
+<!-- Un dato de un panel de detalle (S8): etiqueta en versalitas y su valor debajo. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -16,5 +16,5 @@
         style="@style/Mashup.Dato.Valor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="14dp" />
 </LinearLayout>

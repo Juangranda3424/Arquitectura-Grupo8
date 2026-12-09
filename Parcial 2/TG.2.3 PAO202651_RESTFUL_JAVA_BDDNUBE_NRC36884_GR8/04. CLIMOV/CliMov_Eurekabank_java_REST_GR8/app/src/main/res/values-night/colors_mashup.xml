@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens del Mashup, tema OSCURO (mismos nombres que values/colors_mashup.xml). -->
+<resources>
+    <color name="m_fondo">#FF0B1020</color>
+    <color name="m_superficie">#FF121933</color>
+    <color name="m_barra">#FF121933</color>
+    <color name="m_deshabilitado">#FF33406B</color>
+    <color name="m_texto">#FFE5E7F0</color>
+    <color name="m_texto_sec">#FF94A3B8</color>
+    <color name="m_borde">#FF263056</color>
+    <color name="m_error">#FFF87171</color>
+    <color name="m_exito">#FF34D399</color>
+    <color name="m_primario">#FF818CF8</color>
+    <color name="m_primario_p">#FFA5B4FC</color>
+    <color name="m_secundario">#FF1A2242</color>
+    <color name="m_secundario_p">#FF263056</color>
+    <color name="m_sobre_accion">#FF0B1020</color>
+    <color name="m_campo_fondo">#FF1A2242</color>
+    <color name="m_campo_texto">#FFE5E7F0</color>
+    <color name="m_campo_borde">#FF263056</color>
+</resources>

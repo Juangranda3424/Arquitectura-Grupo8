@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Barra superior de las pantallas del Mashup (.barra del web): marca (lleva al panel) y «Cerrar sesión». -->
+<!--
+  Barra superior de las pantallas del Mashup con la identidad del Grupo 8 (S8): logotipo vectorial, marca (lleva al panel),
+  botón de tema claro/oscuro y «Cerrar sesión».
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -7,25 +10,36 @@
     android:background="@drawable/m_barra"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingTop="10dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="10dp">
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:contentDescription="@string/marca_logo"
+        android:src="@drawable/logo_eureka" />
 
     <TextView
         android:id="@+id/txtMarca"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackground"
-        android:minHeight="44dp"
-        app:drawableStartCompat="@drawable/ic_m_landmark"
-        android:drawablePadding="8dp"
-        app:drawableTint="@color/m_primario"
         android:gravity="center_vertical"
+        android:minHeight="44dp"
         android:textColor="@color/m_primario"
         android:textSize="16sp"
         android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTema"
+        style="@style/Boton.Tema"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:icon="@drawable/ic_m_contraste" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCerrarSesion"

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navegación lateral del menú principal: las operaciones del SOA y el cierre de sesión. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/navDeposito"
+            android:icon="@drawable/ic_m_wallet"
+            android:title="@string/nav_deposito" />
+        <item
+            android:id="@+id/navRetiro"
+            android:icon="@drawable/ic_m_coins"
+            android:title="@string/nav_retiro" />
+        <item
+            android:id="@+id/navTransferencia"
+            android:icon="@drawable/ic_m_arrow_left_right"
+            android:title="@string/nav_transferencia" />
+        <item
+            android:id="@+id/navMovimientos"
+            android:icon="@drawable/ic_m_history"
+            android:title="@string/nav_movimientos" />
+    </group>
+    <item
+        android:id="@+id/navCerrarSesion"
+        android:icon="@drawable/ic_m_log_out"
+        android:title="@string/nav_cerrar_sesion" />
+</menu>

@@ -1,98 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Pagar con QR (pago-qr.jsp del Mashup web): instrucción, lectura con la cámara o desde una imagen, y entrada manual del
-  código. Leer un código nunca paga: solo lleva a la confirmación.
--->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Pagar con QR del Mashup con la identidad del Grupo 8 (S8): instrucción, lectura con la cámara o desde una imagen y entrada manual del código. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <ImageView
+    <include
+        android:id="@+id/barra"
+        layout="@layout/mashup_barra"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.25"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
+        android:layout_height="wrap_content" />
 
-    <LinearLayout
+    <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <include
-            android:id="@+id/barra"
-            layout="@layout/mashup_barra"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <ScrollView
-            android:id="@+id/scroll"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtEncabezado"
+                style="@style/Mashup.Encabezado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                app:drawableStartCompat="@drawable/ic_m_qr_code"
+                app:drawableTint="@color/m_primario" />
 
-                <TextView
-                    android:id="@+id/txtEncabezado"
-                    style="@style/Mashup.Encabezado"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:drawableStartCompat="@drawable/ic_m_qr_code"
-                    app:drawableTint="@color/m_primario" />
+            <include
+                android:id="@+id/zonaEstado"
+                layout="@layout/mashup_zona_estado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
 
-                <include
-                    android:id="@+id/zonaEstado"
-                    layout="@layout/mashup_zona_estado"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp" />
+            <TextView
+                android:id="@+id/txtInstruccion"
+                style="@style/Mashup.Panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
 
-                <TextView
-                    android:id="@+id/txtInstruccion"
-                    style="@style/Mashup.Texto"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEscanear"
+                style="@style/Mashup.Boton.Primario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:icon="@drawable/ic_m_qr_code" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnEscanear"
-                    style="@style/Mashup.Boton.Primario"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    app:icon="@drawable/ic_m_qr_code" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnImagen"
+                style="@style/Mashup.Boton.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnImagen"
-                    style="@style/Mashup.Boton.Secundario"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp" />
+            <TextView
+                android:id="@+id/tituloManual"
+                style="@style/Mashup.Seccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" />
 
-                <TextView
-                    android:id="@+id/tituloManual"
-                    style="@style/Mashup.Seccion"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp" />
+            <LinearLayout
+                style="@style/Mashup.Panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblToken"
                     style="@style/Mashup.Etiqueta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:labelFor="@id/txtToken"
                     tools:ignore="LabelFor" />
 
@@ -114,15 +107,15 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="16dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnVolver"
-                    style="@style/Mashup.Boton.Secundario"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
-                    app:icon="@drawable/ic_m_arrow_left" />
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
-</FrameLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVolver"
+                style="@style/Mashup.Boton.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                app:icon="@drawable/ic_m_arrow_left" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Agencias y rutas (agencias.jsp del Mashup web): barra superior, encabezado compacto, zona de estado, la página del mapa
-  (WebView con Leaflet, que ocupa el resto) y «Volver». Sin imagen de fondo: el mapa cubre el área.
+  Agencias y rutas del Mashup con la identidad del Grupo 8 (S8): barra superior, encabezado compacto, zona de estado y la
+  página del mapa (WebView con Leaflet, que ocupa el resto). Sin imagen de fondo: el mapa cubre el área.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/m_fondo"
+    android:background="@color/fondo"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 

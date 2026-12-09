@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Un comercio de la lista del administrador (fila de la tabla del web): nombre y estado, RUC, cuenta receptora y, según el
-  caso, «Ver QR», «Generar QR» o «No disponible».
--->
+<!-- Un comercio de la lista del administrador (S8): tarjeta con nombre, estado como píldora, RUC, cuenta receptora y las acciones del QR. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/m_panel"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
@@ -21,11 +19,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtEstado"
-            style="@style/Mashup.TextoSecundario"
+            style="@style/Mashup.Pildora"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp" />
@@ -36,7 +35,7 @@
         style="@style/Mashup.TextoSecundario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
+        android:layout_marginTop="6dp" />
 
     <TextView
         android:id="@+id/txtCuenta"

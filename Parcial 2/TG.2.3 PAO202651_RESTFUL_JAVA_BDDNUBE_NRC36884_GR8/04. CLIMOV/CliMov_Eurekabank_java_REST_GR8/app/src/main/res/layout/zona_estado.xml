@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Zona de estado (docs/PANTALLAS.md 3): muestra de una en una el indicador de ocupado con su texto, un error o un exito.
+  Zona de estado (docs/PANTALLAS.md 3): muestra de una en una el indicador de ocupado con su texto, un error o un éxito.
   Se incluye bajo los botones; el texto y el fondo los pone vista/ZonaEstado.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:indeterminateTint="@color/acento"
+        android:indeterminateTint="@color/primario"
         android:visibility="gone" />
 
     <TextView
@@ -30,5 +30,6 @@
         style="@style/Mensaje"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:visibility="gone" />
 </LinearLayout>

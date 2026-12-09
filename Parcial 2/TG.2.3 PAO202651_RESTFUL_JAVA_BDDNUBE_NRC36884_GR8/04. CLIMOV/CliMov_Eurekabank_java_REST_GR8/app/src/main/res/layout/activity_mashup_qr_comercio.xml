@@ -1,121 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Código QR de un comercio (panel .qr de comercios.jsp): imagen, texto codificado, y guardar o compartir la imagen. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Código QR de un comercio con la identidad del Grupo 8 (S8): imagen sobre superficie blanca, texto codificado y acciones para guardar o compartir. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <ImageView
+    <include
+        android:id="@+id/barra"
+        layout="@layout/mashup_barra"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.25"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
+        android:layout_height="wrap_content" />
 
-    <LinearLayout
+    <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <include
-            android:id="@+id/barra"
-            layout="@layout/mashup_barra"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <ScrollView
-            android:id="@+id/scroll"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtEncabezado"
+                style="@style/Mashup.Encabezado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:drawableStartCompat="@drawable/ic_m_qr_code"
+                app:drawableTint="@color/m_primario" />
+
+            <include
+                android:id="@+id/zonaEstado"
+                layout="@layout/mashup_zona_estado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/panelQr"
+                style="@style/Mashup.Panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:visibility="gone">
 
                 <TextView
-                    android:id="@+id/txtEncabezado"
-                    style="@style/Mashup.Encabezado"
+                    android:id="@+id/txtComercio"
+                    style="@style/Mashup.Seccion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:drawableStartCompat="@drawable/ic_m_qr_code"
-                    app:drawableTint="@color/m_primario" />
+                    android:gravity="center" />
 
-                <include
-                    android:id="@+id/zonaEstado"
-                    layout="@layout/mashup_zona_estado"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp" />
-
-                <LinearLayout
-                    android:id="@+id/panelQr"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:id="@+id/imgQr"
+                    android:layout_width="280dp"
+                    android:layout_height="280dp"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/m_panel"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:visibility="gone">
+                    android:background="@color/m_superficie"
+                    android:scaleType="fitCenter"
+                    tools:ignore="ContentDescription" />
 
-                    <TextView
-                        android:id="@+id/txtComercio"
-                        style="@style/Mashup.Seccion"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center" />
-
-                    <ImageView
-                        android:id="@+id/imgQr"
-                        tools:ignore="ContentDescription"
-                        android:layout_width="280dp"
-                        android:layout_height="280dp"
-                        android:layout_marginTop="16dp"
-                        android:background="@color/m_superficie"
-                        android:scaleType="fitCenter" />
-
-                    <TextView
-                        android:id="@+id/txtContenido"
-                        style="@style/Mashup.TextoSecundario"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center"
-                        android:textIsSelectable="true" />
-                </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnDescargar"
-                    style="@style/Mashup.Boton.Primario"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:visibility="gone" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCompartir"
-                    style="@style/Mashup.Boton.Secundario"
+                <TextView
+                    android:id="@+id/txtContenido"
+                    style="@style/Mashup.TextoSecundario"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:visibility="gone" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnVolver"
-                    style="@style/Mashup.Boton.Secundario"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
-                    app:icon="@drawable/ic_m_arrow_left" />
+                    android:gravity="center"
+                    android:textIsSelectable="true" />
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
-</FrameLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDescargar"
+                style="@style/Mashup.Boton.Primario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCompartir"
+                style="@style/Mashup.Boton.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVolver"
+                style="@style/Mashup.Boton.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                app:icon="@drawable/ic_m_arrow_left" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

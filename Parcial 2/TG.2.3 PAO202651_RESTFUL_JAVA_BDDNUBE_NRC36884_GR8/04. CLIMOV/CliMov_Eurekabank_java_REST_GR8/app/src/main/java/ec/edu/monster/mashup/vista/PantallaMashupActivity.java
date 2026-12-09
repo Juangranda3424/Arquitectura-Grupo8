@@ -15,6 +15,7 @@ import ec.edu.monster.R;
 import ec.edu.monster.databinding.ItemMashupDatoBinding;
 import ec.edu.monster.databinding.MashupBarraBinding;
 import ec.edu.monster.mashup.controlador.DashboardMashupControlador;
+import ec.edu.monster.vista.Tema;
 
 import java.util.List;
 
@@ -45,11 +46,12 @@ abstract class PantallaMashupActivity extends AppCompatActivity {
         return true;
     }
 
-    /** Barra superior: la marca lleva al panel y «Cerrar sesión» cierra la sesión del Mashup. */
+    /** Barra superior: la marca lleva al panel, el botón de tema cambia claro/oscuro y «Cerrar sesión» cierra la sesión. */
     protected void instalarBarra(MashupBarraBinding barra) {
         sesion = controlador(DashboardMashupControlador.class);
         barra.txtMarca.setText(TextosMashup.NOMBRE_APLICACION);
         barra.btnCerrarSesion.setText(TextosMashup.CERRAR_SESION);
+        Tema.configurarBoton(barra.btnTema);
         barra.txtMarca.setOnClickListener(v -> NavegacionMashup.irAlPanel(this));
         barra.btnCerrarSesion.setOnClickListener(v -> {
             sesion.cerrarSesion();

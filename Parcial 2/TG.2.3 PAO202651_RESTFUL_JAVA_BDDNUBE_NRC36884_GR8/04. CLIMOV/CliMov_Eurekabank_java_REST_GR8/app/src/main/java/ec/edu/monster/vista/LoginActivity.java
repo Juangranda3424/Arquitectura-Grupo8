@@ -38,6 +38,7 @@ public class LoginActivity extends AppCompatActivity {
         binding.lblClave.setText(Textos.CLAVE);
         binding.btnIniciarSesion.setText(Textos.INICIAR_SESION);
         binding.btnMashup.setText(TextosMashup.BOTON_MASHUP);
+        Tema.configurarBoton(binding.btnTema);
 
         AplicacionCliente app = (AplicacionCliente) getApplication();
         controlador = new ViewModelProvider(this, app.getFabrica()).get(LoginControlador.class);

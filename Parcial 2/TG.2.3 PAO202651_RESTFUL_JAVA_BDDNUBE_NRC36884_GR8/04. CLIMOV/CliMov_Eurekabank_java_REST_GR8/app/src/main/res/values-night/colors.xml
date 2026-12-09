@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Identidad compartida del Grupo 8 (S8): «Fintech moderna», tema OSCURO.
+  Mismos nombres que values/colors.xml: el tema DayNight elige esta paleta cuando el modo oscuro está activo.
+  Paleta: fondo #0B1020, superficie #121933, superficie-2 #1A2242, primario #818CF8, acento #A78BFA.
+-->
+<resources>
+    <!-- Superficies y texto -->
+    <color name="fondo">#FF0B1020</color>
+    <color name="superficie">#FF121933</color>
+    <color name="superficie_2">#FF1A2242</color>
+    <color name="borde">#FF263056</color>
+    <color name="texto">#FFE5E7F0</color>
+    <color name="texto_secundario">#FF94A3B8</color>
+
+    <!-- Marca -->
+    <color name="primario">#FF818CF8</color>
+    <color name="primario_presionado">#FFA5B4FC</color>
+    <color name="primario_tenue">#FF1E2A55</color>
+    <color name="acento">#FFA78BFA</color>
+    <!-- El degradado de marca es el mismo en los dos temas: el texto blanco mantiene el contraste. -->
+    <color name="graduado_inicio">#FF4F46E5</color>
+    <color name="graduado_fin">#FF7C3AED</color>
+    <color name="sobre_accion">#FF0B1020</color>
+    <color name="sobre_gradiente">#FFFFFFFF</color>
+    <color name="sobre_gradiente_tenue">#D9FFFFFF</color>
+    <color name="secundario">#FF1A2242</color>
+    <color name="secundario_presionado">#FF263056</color>
+
+    <!-- Campos de formulario -->
+    <color name="campo_fondo">#FF1A2242</color>
+    <color name="campo_texto">#FFE5E7F0</color>
+    <color name="campo_placeholder">#FF94A3B8</color>
+    <color name="campo_borde">#FF263056</color>
+
+    <!-- Semánticos (los mismos del tema claro, aclarados para leerse sobre el fondo oscuro) -->
+    <color name="exito">#FF34D399</color>
+    <color name="exito_claro">#FF6EE7B7</color>
+    <color name="exito_tenue">#FF102B2A</color>
+    <color name="error">#FFF87171</color>
+    <color name="error_claro">#FFFCA5A5</color>
+    <color name="error_tenue">#FF2A1520</color>
+    <color name="advertencia">#FFFBBF24</color>
+
+    <!-- Compatibilidad con los nombres anteriores -->
+    <color name="panel_sobre_imagen">#FF121933</color>
+    <color name="divisor_tarjeta">#FF263056</color>
+    <color name="contorno_tarjeta">#FF818CF8</color>
+</resources>

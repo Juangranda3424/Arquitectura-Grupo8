@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema claro de las pantallas del Mashup. Se aplica por actividad en el manifiesto; el SOA conserva su tema oscuro. -->
-    <style name="Theme.Mashup" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/m_primario</item>
-        <item name="colorOnPrimary">@color/m_sobre_accion</item>
-        <item name="android:windowBackground">@color/m_fondo</item>
-        <item name="android:statusBarColor">@color/m_barra</item>
+    <!--
+      Tema del Mashup, tema CLARO. Hereda la identidad del Grupo 8 (S8): el Mashup ya no tiene paleta propia, solo un
+      nombre de tema distinto porque se aplica por actividad desde el manifiesto.
+    -->
+    <style name="Theme.Mashup" parent="Theme.CliMov_Eurekabank_java_REST_GR8">
+        <item name="android:statusBarColor">@color/fondo</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

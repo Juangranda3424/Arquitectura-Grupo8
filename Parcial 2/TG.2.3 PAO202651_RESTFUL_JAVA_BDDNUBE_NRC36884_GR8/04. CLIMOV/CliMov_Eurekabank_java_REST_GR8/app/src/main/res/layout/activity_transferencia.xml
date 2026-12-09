@@ -1,48 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Transferencia (docs/PANTALLAS.md 5.4): campos apilados con la flecha hacia abajo entre origen y destino. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Transferencia (docs/PANTALLAS.md 5.4) con la identidad del Grupo 8 (S8): campos en tarjeta y la flecha que marca el
+  sentido origen -> destino.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
-    <ImageView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.4"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:fitsSystemWindows="true">
+        <TextView
+            android:id="@+id/txtTitulo"
+            style="@style/Titulo.Pantalla"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
-        <LinearLayout
+        <TextView
+            style="@style/Subtitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:layout_marginTop="2dp"
+            android:text="@string/etiqueta_operacion" />
 
-            <TextView
-                android:id="@+id/txtTitulo"
-                style="@style/Panel.Titulo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="32dp"
-                android:layout_marginEnd="24dp"
-                android:gravity="center" />
+        <LinearLayout
+            style="@style/Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/lblOrigen"
                 style="@style/Etiqueta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginEnd="24dp"
                 android:labelFor="@id/txtOrigen" />
 
             <EditText
@@ -50,17 +48,15 @@
                 style="@style/Campo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="24dp"
+                android:layout_marginTop="6dp"
                 android:imeOptions="actionNext"
                 android:importantForAutofill="no"
                 android:inputType="number" />
 
             <ImageView
                 android:id="@+id/flecha"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
                 android:contentDescription="@null"
@@ -72,9 +68,7 @@
                 style="@style/Etiqueta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
                 android:layout_marginTop="12dp"
-                android:layout_marginEnd="24dp"
                 android:labelFor="@id/txtDestino" />
 
             <EditText
@@ -82,9 +76,7 @@
                 style="@style/Campo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="24dp"
+                android:layout_marginTop="6dp"
                 android:imeOptions="actionNext"
                 android:importantForAutofill="no"
                 android:inputType="number" />
@@ -94,9 +86,7 @@
                 style="@style/Etiqueta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
                 android:layout_marginTop="16dp"
-                android:layout_marginEnd="24dp"
                 android:labelFor="@id/txtImporte" />
 
             <EditText
@@ -104,9 +94,7 @@
                 style="@style/Campo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="24dp"
+                android:layout_marginTop="6dp"
                 android:digits="0123456789.,"
                 android:imeOptions="actionDone"
                 android:importantForAutofill="no"
@@ -117,35 +105,27 @@
                 style="@style/Boton.Primario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginEnd="24dp" />
+                android:layout_marginTop="22dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancelar"
                 style="@style/Boton.Secundario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="24dp" />
+                android:layout_marginTop="12dp" />
 
             <include
                 android:id="@+id/zonaEstado"
                 layout="@layout/zona_estado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="24dp" />
-
-            <LinearLayout
-                android:id="@+id/contenedorTarjetas"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:orientation="vertical" />
+                android:layout_marginTop="16dp" />
         </LinearLayout>
-    </ScrollView>
-</FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/contenedorTarjetas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

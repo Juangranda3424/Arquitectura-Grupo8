@@ -20,6 +20,7 @@ import ec.edu.monster.modelo.Sesion;
 import ec.edu.monster.servicios.AutenticacionServicio;
 import ec.edu.monster.servicios.CuentaServicio;
 import ec.edu.monster.servicios.MovimientoServicio;
+import ec.edu.monster.vista.Tema;
 
 /**
  * Punto de composición: fija la URL base de la API (de {@code res/values/config.xml}), crea UNA {@link Sesion}, los tres
@@ -37,6 +38,8 @@ public class AplicacionCliente extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        // Modo claro/oscuro guardado (S8): se aplica antes de que exista cualquier pantalla.
+        Tema.aplicarGuardado(this);
         ConfiguracionApi.fijarUrlBase(getString(R.string.url_base_api));
         Sesion sesion = new Sesion();
         AutenticacionServicio autenticacion = new AutenticacionServicio(AutenticacionClienteApi.crear(), sesion);

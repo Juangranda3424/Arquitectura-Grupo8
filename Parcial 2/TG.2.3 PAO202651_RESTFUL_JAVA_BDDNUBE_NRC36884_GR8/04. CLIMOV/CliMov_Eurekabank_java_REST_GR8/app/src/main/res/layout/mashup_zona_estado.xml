@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Zona de estado del Mashup (tema claro): indicador de ocupado, error o éxito, de uno en uno. -->
+<!-- Zona de estado del Mashup: indicador de ocupado, error o éxito, de uno en uno. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -27,5 +27,6 @@
         style="@style/Mashup.Mensaje"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:visibility="gone" />
 </LinearLayout>

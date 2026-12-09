@@ -1,53 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Acceso del Mashup (tema claro): igual que login.jsp del Mashup web. Imagen de fondo fija al 25 %, encabezado de la
-  aplicación, usuario, contraseña y dos botones lado a lado: «Iniciar sesión» y «SOA» (vuelve al acceso del SOA).
+  Acceso del Mashup con la identidad del Grupo 8 (S8): panel de marca con degradado y logotipo vectorial, y la tarjeta del
+  formulario con «Iniciar sesión» y «SOA». Sin imágenes de mapa de bits.
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
-    <ImageView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.25"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:fitsSystemWindows="true">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
 
         <LinearLayout
+            style="@style/Marca.Panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/txtTitulo"
-                style="@style/Mashup.Encabezado"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                app:drawableStartCompat="@drawable/ic_m_landmark"
-                app:drawableTint="@color/m_primario"
-                android:gravity="center"
-                android:textSize="26sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@string/marca_logo"
+                    android:src="@drawable/logo_eureka" />
+
+                <TextView
+                    android:id="@+id/txtTitulo"
+                    style="@style/Marca.Titulo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:textSize="24sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTema"
+                    style="@style/Boton.Tema"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_m_contraste"
+                    app:iconTint="@color/sobre_gradiente" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Marca.Subtitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/marca_subtitulo" />
+
+            <TextView
+                style="@style/Marca.Pie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/marca_integrantes" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Mashup.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Subtitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/login_ayuda_mashup" />
 
             <TextView
                 android:id="@+id/lblUsuario"
                 style="@style/Mashup.Etiqueta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="18dp"
                 android:labelFor="@id/txtUsuario"
                 tools:ignore="LabelFor" />
 
@@ -86,7 +127,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="22dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
@@ -113,5 +154,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" />
         </LinearLayout>
-    </ScrollView>
-</FrameLayout>
+
+        <TextView
+            style="@style/Subtitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="@string/marca_curso" />
+    </LinearLayout>
+</ScrollView>

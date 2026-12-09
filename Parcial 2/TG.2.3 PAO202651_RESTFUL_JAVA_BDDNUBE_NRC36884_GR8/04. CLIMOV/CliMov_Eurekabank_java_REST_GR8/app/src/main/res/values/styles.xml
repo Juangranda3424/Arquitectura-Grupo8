@@ -1,33 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Componentes de CLIENT_STYLES.md seccion 5. Los layouts solo referencian estos estilos. -->
+<!--
+  Componentes del SOA con la identidad del Grupo 8 (S8): botones indigo, campos con radio 10, tarjetas con radio 16,
+  píldoras de estado y tarjetas KPI con degradado. Los layouts solo referencian estos estilos.
+-->
 <resources>
 
+    <!-- ===== botones ===== -->
     <style name="Boton.Primario" parent="Widget.Material3.Button">
-        <item name="android:minHeight">48dp</item>
-        <item name="android:paddingStart">24dp</item>
-        <item name="android:paddingEnd">24dp</item>
-        <item name="android:paddingTop">12dp</item>
-        <item name="android:paddingBottom">12dp</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/sobre_accion</item>
+        <item name="android:letterSpacing">0.01</item>
         <item name="backgroundTint">@color/boton_primario_fondo</item>
-        <item name="cornerRadius">8dp</item>
+        <item name="iconTint">@color/sobre_accion</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="cornerRadius">14dp</item>
     </style>
 
-    <style name="Boton.Secundario" parent="Boton.Primario">
-        <item name="backgroundTint">@color/boton_secundario_fondo</item>
+    <style name="Boton.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primario</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="strokeColor">@color/primario</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="iconTint">@color/primario</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Botón redondo de una sola acción (cambiar de tema, abrir el menú). -->
+    <style name="Boton.Tema" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textColor">@color/primario</item>
+        <item name="iconTint">@color/primario</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">22dp</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+
+    <style name="Boton.Menu" parent="Boton.Secundario">
+        <item name="android:minHeight">72dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+    </style>
+
+    <!-- ===== marca ===== -->
+    <!-- Panel de marca con degradado indigo -> violeta (login, tarjetas KPI). -->
+    <style name="Marca.Panel" parent="">
+        <item name="android:background">@drawable/fondo_marca</item>
+        <item name="android:padding">24dp</item>
+    </style>
+
+    <style name="Marca.Titulo" parent="">
+        <item name="android:textColor">@color/sobre_gradiente</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="Marca.Subtitulo" parent="">
+        <item name="android:textColor">@color/sobre_gradiente_tenue</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Marca.Pie" parent="">
+        <item name="android:textColor">@color/sobre_gradiente_tenue</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Tarjeta KPI: degradado de marca y textos claros. -->
+    <style name="Kpi.Etiqueta" parent="">
+        <item name="android:textColor">@color/sobre_gradiente_tenue</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Kpi.Valor" parent="">
+        <item name="android:textColor">@color/sobre_gradiente</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Kpi.Texto" parent="">
+        <item name="android:textColor">@color/sobre_gradiente</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- ===== textos ===== -->
+    <style name="Titulo.Pantalla" parent="">
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="Subtitulo" parent="">
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textSize">13sp</item>
     </style>
 
     <style name="Panel" parent="">
         <item name="android:background">@drawable/tarjeta_fondo</item>
-        <item name="android:padding">12dp</item>
+        <item name="android:padding">18dp</item>
         <item name="android:textColor">@color/texto</item>
         <item name="android:textSize">14sp</item>
     </style>
 
-    <style name="Panel.Titulo">
+    <style name="Panel.Titulo" parent="">
         <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/texto</item>
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -40,14 +136,19 @@
 
     <style name="Etiqueta" parent="">
         <item name="android:textColor">@color/texto</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
     </style>
 
+    <!-- Campos: radio 10, borde visible y foco indigo. -->
     <style name="Campo" parent="">
         <item name="android:background">@drawable/campo_fondo</item>
-        <item name="android:minHeight">48dp</item>
-        <item name="android:padding">12dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
         <item name="android:textColor">@color/campo_texto</item>
         <item name="android:textColorHint">@color/campo_placeholder</item>
         <item name="android:textSize">16sp</item>
@@ -55,70 +156,87 @@
 
     <style name="Selector" parent="">
         <item name="android:background">@drawable/spinner_fondo</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">52dp</item>
     </style>
 
-    <!-- Saludo del menu: texto grande en negrita, sin contenedor (docs/PANTALLAS.md 5.2). -->
+    <!-- Saludo del menú: texto grande en negrita, sin contenedor. -->
     <style name="Saludo" parent="">
         <item name="android:textColor">@color/texto</item>
-        <item name="android:textSize">28sp</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- ===== estado ===== -->
+    <style name="Estado.Indicador" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Mensaje" parent="">
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Píldora de estado (ingreso, salida, activa). -->
+    <style name="Pildora" parent="">
+        <item name="android:background">@drawable/pildora_fondo</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/primario</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <!-- Boton de una opcion del menu: primario de 96dp de alto. -->
-    <style name="Boton.Menu" parent="Boton.Primario">
-        <item name="android:minHeight">96dp</item>
-    </style>
-
-    <!-- Textos de la zona de estado y de la tarjeta de resultado (docs/PANTALLAS.md 2 y 3). -->
-    <style name="Estado.Indicador" parent="">
-        <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/texto</item>
-        <item name="android:textSize">14sp</item>
-    </style>
-
-    <style name="Mensaje" parent="Panel">
-        <item name="android:paddingStart">16dp</item>
-    </style>
-
+    <!-- ===== tarjetas de resultado ===== -->
     <style name="Tarjeta.Titulo" parent="">
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">@color/campo_placeholder</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.04</item>
     </style>
 
     <style name="Tarjeta.Monto" parent="">
-        <item name="android:textSize">24sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">26sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Tarjeta.Variacion" parent="">
-        <item name="android:textColor">@color/campo_texto</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/texto</item>
         <item name="android:textSize">14sp</item>
     </style>
 
     <style name="Tarjeta.Pie" parent="">
         <item name="android:gravity">end</item>
-        <item name="android:textColor">@color/campo_placeholder</item>
+        <item name="android:textColor">@color/texto_secundario</item>
         <item name="android:textSize">13sp</item>
     </style>
 
-    <!-- Lista de movimientos (docs/PANTALLAS.md 5.5). -->
+    <!-- ===== lista de movimientos ===== -->
     <style name="Movimiento.Encabezado" parent="">
         <item name="android:textColor">@color/texto</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Movimiento.Cantidad" parent="">
         <item name="android:textColor">@color/texto_secundario</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">13sp</item>
     </style>
 
     <style name="Movimiento.Numero" parent="">
         <item name="android:textColor">@color/texto</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -127,12 +245,12 @@
     </style>
 
     <style name="Movimiento.Accion" parent="">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Movimiento.Detalle" parent="">
         <item name="android:textColor">@color/texto_secundario</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">13sp</item>
     </style>
 </resources>

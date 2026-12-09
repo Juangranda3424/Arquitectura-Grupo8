@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import ec.edu.monster.AplicacionCliente;
 import ec.edu.monster.databinding.ActivityMashupLoginBinding;
 import ec.edu.monster.mashup.controlador.LoginMashupControlador;
+import ec.edu.monster.vista.Tema;
 
 /**
  * Acceso del Mashup. Solo dibuja el estado del controlador y reenvía los eventos; no conoce {@code api}. Si ya hay una
@@ -37,6 +38,7 @@ public class MashupLoginActivity extends AppCompatActivity {
         binding.lblClave.setText(TextosMashup.CLAVE);
         binding.btnIniciarSesion.setText(TextosMashup.INICIAR_SESION);
         binding.btnSoa.setText(TextosMashup.BOTON_SOA);
+        Tema.configurarBoton(binding.btnTema);
 
         AplicacionCliente app = (AplicacionCliente) getApplication();
         controlador = new ViewModelProvider(this, app.getFabricaMashup()).get(LoginMashupControlador.class);
