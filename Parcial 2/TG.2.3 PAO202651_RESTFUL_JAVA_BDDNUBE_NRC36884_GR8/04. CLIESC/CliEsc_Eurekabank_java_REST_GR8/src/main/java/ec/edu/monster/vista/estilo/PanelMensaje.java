@@ -1,5 +1,6 @@
 package ec.edu.monster.vista.estilo;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -9,49 +10,44 @@ import javax.swing.JLabel;
 import javax.swing.border.EmptyBorder;
 
 /**
- * Panel de mensaje: oculto hasta que haya contenido, con una barra de {@link Tema#BARRA_ESTADO}
+ * Panel de mensaje de la zona de estado: oculto hasta que hay algo que decir, con una barra de {@link Tema#BARRA_ESTADO}
  * a la izquierda que refuerza el estado (error o éxito). El texto se entiende sin el color.
  */
 public class PanelMensaje extends PanelRedondeado {
 
-    private static final int ANCHO_TEXTO = Tema.ANCHO_COLUMNA - 2 * Tema.PADDING_PANEL_MENSAJE - Tema.BARRA_ESTADO - 8;
+    private static final int ANCHO_TEXTO = Tema.ANCHO_CONTENIDO_AMPLIO - 2 * Tema.PADDING_PANEL_MENSAJE
+            - Tema.BARRA_ESTADO - 8;
 
     private final JLabel etiqueta = new JLabel();
-    private Color barra = Tema.ERROR;
+    private Color barra = Tema.error();
     private String texto = "";
     private boolean resultado;
 
-    /** Panel sobre la imagen de fondo de la aplicación (§6). */
     public PanelMensaje() {
-        this(Tema.PANEL_SOBRE_IMAGEN);
-    }
-
-    /** Panel con el fondo indicado ({@code SUPERFICIE} en la pantalla de acceso, que no tiene imagen debajo). */
-    public PanelMensaje(Color fondo) {
-        super(fondo);
-        setLayout(new java.awt.BorderLayout());
+        super(Tema::superficie2, Tema.RADIO, false);
+        setLayout(new BorderLayout());
         setBorder(new EmptyBorder(Tema.PADDING_PANEL_MENSAJE, Tema.PADDING_PANEL_MENSAJE + Tema.BARRA_ESTADO,
                 Tema.PADDING_PANEL_MENSAJE, Tema.PADDING_PANEL_MENSAJE));
-        etiqueta.setForeground(Tema.TEXTO);
         etiqueta.setFont(EstilosUi.fuente(Font.PLAIN, Tema.TAM_MENSAJE));
-        add(etiqueta, java.awt.BorderLayout.CENTER);
+        etiqueta.setForeground(Tema.texto());
+        add(etiqueta, BorderLayout.CENTER);
         setVisible(false);
     }
 
     public void mostrarError(String mensaje) {
         resultado = false;
-        mostrar(mensaje, Tema.ERROR);
+        mostrar(mensaje, Tema.error());
     }
 
     public void mostrarExito(String mensaje) {
         resultado = false;
-        mostrar(mensaje, Tema.EXITO);
+        mostrar(mensaje, Tema.exito());
     }
 
     /** Resultado: tamaño de resultado, centrado, altura mínima 72. */
     public void mostrarResultado(String mensaje) {
         resultado = true;
-        mostrar(mensaje, Tema.EXITO);
+        mostrar(mensaje, Tema.exito());
     }
 
     public void ocultar() {
@@ -67,11 +63,14 @@ public class PanelMensaje extends PanelRedondeado {
     private void mostrar(String mensaje, Color colorBarra) {
         texto = mensaje == null ? "" : mensaje;
         barra = colorBarra;
-        etiqueta.setFont(EstilosUi.fuente(resultado ? Font.BOLD : Font.PLAIN, resultado ? Tema.TAM_RESULTADO : Tema.TAM_MENSAJE));
+        etiqueta.setForeground(Tema.texto());
+        etiqueta.setFont(EstilosUi.fuente(resultado ? Font.BOLD : Font.PLAIN,
+                resultado ? Tema.TAM_RESULTADO : Tema.TAM_MENSAJE));
         // El resultado es una línea corta: texto plano centrado. Los mensajes pueden ser largos: HTML con ancho fijo.
         etiqueta.setHorizontalAlignment(resultado ? javax.swing.SwingConstants.CENTER : javax.swing.SwingConstants.LEFT);
         etiqueta.setText(resultado ? texto
-                : "<html><body style='width:" + EstilosUi.anchoHtml(ANCHO_TEXTO) + "px'>" + escaparHtml(texto) + "</body></html>");
+                : "<html><body style='width:" + EstilosUi.anchoHtml(ANCHO_TEXTO) + "px'>" + escaparHtml(texto)
+                        + "</body></html>");
         setVisible(true);
         revalidate();
         repaint();

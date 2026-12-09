@@ -2,45 +2,139 @@ package ec.edu.monster.vista.estilo;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.FlatDarkLaf;
-import java.awt.BorderLayout;
+import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Window;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 /**
- * Fábrica de componentes. Las vistas crean todos sus componentes
- * aquí y no colorean ni dimensionan nada por su cuenta.
+ * Fábrica de componentes y aplicación del tema (FlatLaf + paleta del Grupo 8). Las vistas no colorean ni dimensionan
+ * nada por su cuenta: piden aquí sus componentes y su estilo.
+ *
+ * <p>El modo claro/oscuro se aplica con {@link FlatDarkLaf}/{@link FlatLightLaf} más las claves de {@link UIManager}
+ * de la identidad; {@link #alternarTema(Window)} cambia el modo, lo recuerda y refresca la ventana entera.</p>
  */
 public final class EstilosUi {
+
+    /** Familia tipográfica preferida (se degrada a la del sistema si no está instalada). */
+    private static final String[] FAMILIAS = {"Segoe UI Variable", "Segoe UI", "Inter", "Dialog"};
 
     private static double factorHtml;
 
     private EstilosUi() {
     }
 
+    // ---------------------------------------------------------------- tema
+
     /** Debe llamarse una vez al arrancar, ANTES de crear cualquier componente. */
     public static void instalarLookAndFeel() {
-        FlatDarkLaf.setup();
+        aplicarTema();
+    }
+
+    /** Instala el look and feel del modo activo con la paleta del Grupo 8. */
+    public static void aplicarTema() {
+        // FlatLaf toma la fuente por defecto de UIManager ANTES de instalarse.
+        UIManager.put("defaultFont", fuenteBase());
+        if (Tema.esOscuro()) {
+            FlatDarkLaf.setup();
+        } else {
+            FlatLightLaf.setup();
+        }
+
         UIManager.put("Component.arc", Tema.RADIO);
         UIManager.put("Button.arc", Tema.RADIO);
         UIManager.put("TextComponent.arc", Tema.RADIO);
-        UIManager.put("Component.focusColor", Tema.ACENTO);
-        UIManager.put("Panel.background", Tema.FONDO);
-        UIManager.put("Label.foreground", Tema.TEXTO);
+        UIManager.put("CheckBox.arc", 6);
+        UIManager.put("ProgressBar.arc", Tema.RADIO);
+        UIManager.put("Component.focusWidth", 1);
+        UIManager.put("Component.focusColor", Tema.acento());
+        UIManager.put("Component.accentColor", Tema.primario());
+        UIManager.put("Component.borderColor", Tema.borde());
+        UIManager.put("Component.disabledBorderColor", Tema.borde());
+
+        UIManager.put("Panel.background", Tema.fondo());
+        UIManager.put("Label.foreground", Tema.texto());
+        UIManager.put("Label.disabledForeground", Tema.textoSuave());
+        UIManager.put("TextField.background", Tema.campoFondo());
+        UIManager.put("TextField.foreground", Tema.campoTexto());
+        UIManager.put("TextField.caretForeground", Tema.campoTexto());
+        UIManager.put("TextField.selectionBackground", Tema.conAlfa(Tema.primario(), 60));
+        UIManager.put("TextField.selectionForeground", Tema.campoTexto());
+        UIManager.put("PasswordField.background", Tema.campoFondo());
+        UIManager.put("PasswordField.foreground", Tema.campoTexto());
+        UIManager.put("PasswordField.selectionBackground", Tema.conAlfa(Tema.primario(), 60));
+        UIManager.put("PasswordField.selectionForeground", Tema.campoTexto());
+        UIManager.put("ToolTip.background", Tema.superficie());
+        UIManager.put("ToolTip.foreground", Tema.texto());
+
+        UIManager.put("Table.background", Tema.superficie());
+        UIManager.put("Table.foreground", Tema.texto());
+        UIManager.put("Table.selectionBackground", Tema.conAlfa(Tema.primario(), 40));
+        UIManager.put("Table.selectionForeground", Tema.texto());
+        UIManager.put("TableHeader.background", Tema.superficie());
+        UIManager.put("TableHeader.foreground", Tema.textoSuave());
+
+        UIManager.put("ScrollBar.thumbArc", 999);
+        UIManager.put("ScrollBar.thumbInsets", new java.awt.Insets(2, 2, 2, 2));
+        UIManager.put("ScrollBar.width", 12);
+        UIManager.put("ScrollBar.track", Tema.fondo());
+        UIManager.put("ScrollBar.thumb", Tema.conAlfa(Tema.textoSuave(), 90));
     }
 
     /**
-     * Valor de {@code width} (en px de HTML) con el que un texto HTML mide {@code ancho} píxeles reales. Swing escala los
-     * px de HTML según la resolución de la pantalla (p. ej. 125 %), así que un ancho fijo en el HTML no coincide con el
-     * del componente y el texto se corta; se mide una vez con una etiqueta de prueba.
+     * Alterna claro/oscuro, recuerda la elección y refresca la ventana. Devuelve {@code true} si queda en modo oscuro.
+     *
+     * @param ventana ventana a refrescar (puede ser {@code null} si aún no hay ninguna)
+     */
+    public static boolean alternarTema(Window ventana) {
+        Tema.alternarModo();
+        refrescar(ventana);
+        return Tema.esOscuro();
+    }
+
+    /** Vuelve a aplicar el tema activo a la ventana (sin cambiar de modo). */
+    public static void refrescar(Window ventana) {
+        aplicarTema();
+        if (ventana != null) {
+            SwingUtilities.updateComponentTreeUI(ventana);
+            ventana.repaint();
+        }
+    }
+
+    // ---------------------------------------------------------------- tipografía
+
+    /** Familia base del sistema, con la preferida primero si está instalada. */
+    private static Font fuenteBase() {
+        for (String familia : FAMILIAS) {
+            Font fuente = new Font(familia, Font.PLAIN, 14);
+            if (familia.equals(fuente.getFamily())) {
+                return fuente;
+            }
+        }
+        return new Font(Font.DIALOG, Font.PLAIN, 14);
+    }
+
+    /** Fuente del tema (familia del look and feel) con el estilo y tamaño del rol. */
+    public static Font fuente(int estilo, float tamano) {
+        Font base = UIManager.getFont("Label.font");
+        if (base == null) {
+            base = fuenteBase();
+        }
+        return base.deriveFont(estilo, tamano);
+    }
+
+    /**
+     * Valor de {@code width} (en px de HTML) con el que un texto HTML mide {@code ancho} píxeles reales. Swing escala
+     * los px de HTML según la resolución de la pantalla (p. ej. 125 %), así que un ancho fijo en el HTML no coincide con
+     * el del componente y el texto se corta; se mide una vez con una etiqueta de prueba.
      */
     public static int anchoHtml(int ancho) {
         if (factorHtml == 0) {
@@ -50,140 +144,124 @@ public final class EstilosUi {
         return (int) Math.floor(ancho / factorHtml);
     }
 
-    /** Fuente del look and feel (no se fuerza otra familia) con el estilo y tamaño del rol. */
-    public static Font fuente(int estilo, float tamano) {
-        Font base = UIManager.getFont("Label.font");
-        return base.deriveFont(estilo, tamano);
-    }
+    // ---------------------------------------------------------------- etiquetas
 
-    // ---- Encabezados y etiquetas ----
-
-    /** Encabezado del login: título de aplicación, centrado. */
-    public static PanelRedondeado encabezadoAplicacion(String texto) {
-        return encabezado(texto, Tema.TAM_TITULO_APLICACION, SwingConstants.CENTER, Tema.SUPERFICIE);
-    }
-
-    /** Encabezado de pantalla: título de pantalla, a la izquierda. */
-    public static PanelRedondeado encabezadoPantalla(String texto) {
-        return encabezado(texto, Tema.TAM_TITULO_PANTALLA, SwingConstants.LEFT, Tema.PANEL_SOBRE_IMAGEN);
-    }
-
-    private static PanelRedondeado encabezado(String texto, float tamano, int alineacion, Color fondo) {
-        PanelRedondeado panel = new PanelRedondeado(fondo);
-        panel.setLayout(new BorderLayout());
-        panel.setBorder(new EmptyBorder(Tema.PADDING_PANEL_TITULO, Tema.PADDING_PANEL_TITULO,
-                Tema.PADDING_PANEL_TITULO, Tema.PADDING_PANEL_TITULO));
-        JLabel titulo = new JLabel(texto, alineacion);
-        titulo.setFont(fuente(Font.BOLD, tamano));
-        titulo.setForeground(Tema.TEXTO);
-        panel.add(titulo, BorderLayout.CENTER);
-        return panel;
-    }
-
-    /** Etiqueta de campo: encima del campo, separada 6 de él. */
-    public static JLabel etiqueta(String texto) {
-        JLabel etiqueta = new JLabel(texto);
-        etiqueta.setFont(fuente(Font.BOLD, Tema.TAM_ETIQUETA));
-        etiqueta.setForeground(Tema.TEXTO);
+    /** Etiqueta de campo: encima del campo, en versalitas discretas. */
+    public static EtiquetaTema etiqueta(String texto) {
+        EtiquetaTema etiqueta = new EtiquetaTema(texto, Font.BOLD, Tema.TAM_ETIQUETA, Tema::textoSuave);
         etiqueta.setBorder(new EmptyBorder(0, 0, Tema.SEPARACION_ETIQUETA, 0));
         return etiqueta;
     }
 
-    // ---- Campos ----
+    /** Título de pantalla o de tarjeta. */
+    public static EtiquetaTema titulo(String texto, float tamano) {
+        return new EtiquetaTema(texto, Font.BOLD, tamano, Tema::texto);
+    }
 
-    /** Campo de texto: con estilo y placeholder. */
+    /** Texto de apoyo: descripciones y ayudas. */
+    public static EtiquetaTema apoyo(String texto) {
+        return new EtiquetaTema(texto, Font.PLAIN, Tema.TAM_MENSAJE, Tema::textoSuave);
+    }
+
+    /** Texto normal en el color principal. */
+    public static EtiquetaTema texto(String texto) {
+        return new EtiquetaTema(texto, Font.PLAIN, Tema.TAM_CUERPO, Tema::texto);
+    }
+
+    // ---------------------------------------------------------------- campos
+
+    /** Campo de texto con texto de ayuda. */
     public static JTextField campoTexto(String placeholder) {
-        JTextField campo = new JTextField();
-        estilizarCampo(campo, placeholder);
-        return campo;
+        return new CampoTema(placeholder);
     }
 
     /** Campo de contraseña: oculta el contenido. */
     public static JPasswordField campoContrasenia() {
-        JPasswordField campo = new JPasswordField();
-        estilizarCampo(campo, null);
-        return campo;
+        return new CampoClaveTema();
     }
 
-    private static void estilizarCampo(JTextField campo, String placeholder) {
-        campo.setFont(fuente(Font.PLAIN, Tema.TAM_CUERPO));
-        if (placeholder != null) {
-            campo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeholder);
-        }
-        // Sin borde visible en reposo (borde del mismo color que el fondo); al enfocar, borde de 2 en acento.
-        campo.putClientProperty(FlatClientProperties.STYLE,
-                "arc:" + Tema.RADIO
-                + "; background:" + Tema.hex(Tema.CAMPO_FONDO)
-                + "; foreground:" + Tema.hex(Tema.CAMPO_TEXTO)
-                + "; caretColor:" + Tema.hex(Tema.CAMPO_TEXTO)
-                + "; placeholderForeground:" + Tema.hex(Tema.CAMPO_PLACEHOLDER)
-                + "; borderWidth:2"
-                + "; borderColor:" + Tema.hex(Tema.CAMPO_FONDO)
-                + "; focusedBorderColor:" + Tema.hex(Tema.ACENTO)
-                + "; focusWidth:0"
+    /** Estilo FlatLaf de los campos, según el modo activo. */
+    public static String estiloCampo() {
+        return "arc:" + Tema.RADIO
+                + "; background:" + Tema.hex(Tema.campoFondo())
+                + "; foreground:" + Tema.hex(Tema.campoTexto())
+                + "; caretColor:" + Tema.hex(Tema.campoTexto())
+                + "; placeholderForeground:" + Tema.hex(Tema.campoPlaceholder())
+                + "; borderWidth:1"
+                + "; borderColor:" + Tema.hex(Tema.campoBorde())
+                + "; focusedBorderColor:" + Tema.hex(Tema.acento())
+                + "; focusWidth:1"
                 + "; margin:" + Tema.PADDING_CAMPO + "," + Tema.PADDING_CAMPO + ","
-                + Tema.PADDING_CAMPO + "," + Tema.PADDING_CAMPO);
-        // La altura mínima de control (36) la garantiza el padding: FlatLaf no admite minimumHeight en campos.
+                + Tema.PADDING_CAMPO + "," + Tema.PADDING_CAMPO;
     }
 
-    /** Selector: lista desplegable con el aspecto de un campo de texto. */
-    public static JComboBox<String> selector() {
-        JComboBox<String> selector = new JComboBox<>();
-        selector.setFont(fuente(Font.PLAIN, Tema.TAM_CUERPO));
-        selector.putClientProperty(FlatClientProperties.STYLE,
-                "arc:" + Tema.RADIO
-                + "; background:" + Tema.hex(Tema.CAMPO_FONDO)
-                + "; foreground:" + Tema.hex(Tema.CAMPO_TEXTO)
-                + "; borderWidth:2"
-                + "; borderColor:" + Tema.hex(Tema.CAMPO_FONDO)
-                + "; focusedBorderColor:" + Tema.hex(Tema.ACENTO)
-                + "; focusWidth:0"
-                + "; buttonBackground:" + Tema.hex(Tema.CAMPO_FONDO)
-                + "; buttonArrowColor:#424242"
-                + "; padding:" + Tema.PADDING_CAMPO + "," + Tema.PADDING_CAMPO + ","
-                + Tema.PADDING_CAMPO + "," + Tema.PADDING_CAMPO);
-        return selector;
-    }
-
-    /** Marca (o desmarca) un campo con el borde de error. */
+    /** Marca (o desmarca) un campo con el contorno de error. */
     public static void marcarError(JComponent campo, boolean conError) {
-        campo.putClientProperty(FlatClientProperties.OUTLINE, conError ? Tema.ERROR : null);
+        campo.putClientProperty(FlatClientProperties.OUTLINE, conError ? Tema.error() : null);
     }
 
-    // ---- Botones ----
+    /** Marca (o desmarca) un campo con el contorno de éxito. */
+    public static void marcarExito(JComponent campo, boolean conExito) {
+        campo.putClientProperty(FlatClientProperties.OUTLINE, conExito ? Tema.exito() : null);
+    }
 
-    /** Botón primario: la acción principal de la pantalla. */
+    // ---------------------------------------------------------------- botones
+
+    /** Botón primario: la acción principal de la pantalla (índigo relleno). */
     public static JButton botonPrimario(String texto) {
-        return boton(texto, Tema.PRIMARIO, Tema.PRIMARIO_PRESIONADO);
+        return new BotonAccion(texto, BotonAccion.Tipo.PRIMARIO);
     }
 
-    /** Botón secundario sólido: acciones de salida o de regreso. */
+    /** Botón secundario: acciones de salida o de regreso (contorno índigo). */
     public static JButton botonSecundario(String texto) {
-        return boton(texto, Tema.SECUNDARIO, Tema.SECUNDARIO_PRESIONADO);
+        return new BotonAccion(texto, BotonAccion.Tipo.SECUNDARIO);
     }
 
-    /** Botón primario grande de la cuadrícula de acciones (§5.11). */
+    /** Botón terciario: enlaces y acciones discretas. */
+    public static JButton botonTerciario(String texto) {
+        return new BotonAccion(texto, BotonAccion.Tipo.TERCIARIO);
+    }
+
+    /** Botón de acción de la cuadrícula del panel: alto cómodo y ancho completo. */
     public static JButton botonPrimarioGrande(String texto) {
         JButton boton = botonPrimario(texto);
         boton.setPreferredSize(new java.awt.Dimension(0, Tema.ALTO_BOTON_CUADRICULA));
         return boton;
     }
 
-    private static JButton boton(String texto, Color relleno, Color presionado) {
-        JButton boton = new JButton(texto);
-        boton.setFont(fuente(Font.BOLD, Tema.TAM_BOTON));
-        boton.setFocusPainted(false);
-        boton.putClientProperty(FlatClientProperties.STYLE,
-                "arc:" + Tema.RADIO
-                + "; background:" + Tema.hex(relleno)
-                + "; foreground:" + Tema.hex(Tema.SOBRE_ACCION)
-                + "; hoverBackground:" + Tema.hex(presionado)
-                + "; pressedBackground:" + Tema.hex(presionado)
-                + "; disabledBackground:" + Tema.hex(Tema.mezclar(relleno, Tema.FONDO, 0.6))
-                + "; disabledText:" + Tema.hex(Tema.mezclar(Tema.SOBRE_ACCION, Tema.FONDO, 0.6))
-                + "; borderWidth:0"
-                + "; margin:8,20,8,20"
-                + "; minimumHeight:" + Tema.ALTURA_CONTROL);
-        return boton;
+    /** Estilo FlatLaf de los botones, según su jerarquía y el modo activo. */
+    public static String estiloBoton(BotonAccion.Tipo tipo) {
+        String comun = "arc:" + Tema.RADIO
+                + "; margin:10,18,10,18"
+                + "; minimumHeight:" + Tema.ALTURA_CONTROL;
+        return switch (tipo) {
+            case PRIMARIO -> comun
+                    + "; borderWidth:0"
+                    + "; background:" + Tema.hex(Tema.primario())
+                    + "; foreground:" + Tema.hex(Tema.sobrePrimario())
+                    + "; hoverBackground:" + Tema.hex(Tema.primarioHover())
+                    + "; pressedBackground:" + Tema.hex(Tema.primarioHover())
+                    + "; disabledBackground:" + Tema.hex(Tema.mezclar(Tema.primario(), Tema.fondo(), 0.45))
+                    + "; disabledText:" + Tema.hex(Tema.mezclar(Tema.sobrePrimario(), Tema.fondo(), 0.45));
+            case SECUNDARIO -> comun
+                    + "; borderWidth:1"
+                    + "; borderColor:" + Tema.hex(Tema.borde())
+                    + "; background:" + Tema.hex(Tema.superficie())
+                    + "; foreground:" + Tema.hex(Tema.primario())
+                    + "; hoverBackground:" + Tema.hex(Tema.superficie2())
+                    + "; pressedBackground:" + Tema.hex(Tema.superficie2())
+                    + "; disabledText:" + Tema.hex(Tema.textoSuave());
+            case TERCIARIO -> comun
+                    + "; borderWidth:0"
+                    + "; background:" + Tema.hex(Tema.superficie())
+                    + "; foreground:" + Tema.hex(Tema.textoSuave())
+                    + "; hoverBackground:" + Tema.hex(Tema.superficie2())
+                    + "; pressedBackground:" + Tema.hex(Tema.superficie2());
+        };
+    }
+
+    /** Formato #RRGGBB de un color del tema (atajo usado por los componentes con estilo propio). */
+    public static String hex(Color color) {
+        return Tema.hex(color);
     }
 }

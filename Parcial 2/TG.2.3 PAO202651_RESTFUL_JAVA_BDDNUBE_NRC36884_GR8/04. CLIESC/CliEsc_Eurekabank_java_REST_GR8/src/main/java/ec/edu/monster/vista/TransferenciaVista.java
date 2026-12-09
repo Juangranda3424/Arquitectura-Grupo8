@@ -2,18 +2,20 @@ package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
 import ec.edu.monster.vista.estilo.FlechaDireccion;
+import ec.edu.monster.vista.estilo.Tarjeta;
 import ec.edu.monster.vista.estilo.Tema;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * Transferencia (docs/PANTALLAS.md §5.4): encabezado · [origen → destino] · Importe · botones · zona de estado ·
- * las dos tarjetas (origen y destino) en fila.
+ * Transferencia: tarjeta con el encabezado, [origen → destino], Importe, botones, zona de estado y las dos tarjetas
+ * de resultado (cuenta de origen y de destino) en fila.
  */
 public class TransferenciaVista extends VistaBase {
 
@@ -26,24 +28,29 @@ public class TransferenciaVista extends VistaBase {
     private final JTextField destino = EstilosUi.campoTexto(null);
     private final JTextField importe = EstilosUi.campoTexto(null);
     private final JButton principal = EstilosUi.botonPrimario(Textos.TRANSFERIR);
-    private final JPanel tarjetas = new JPanel(new FlowLayout(FlowLayout.CENTER, Tema.ESPACIO_BLOQUE, 0));
+    private final JPanel tarjetas = new JPanel(new FlowLayout(FlowLayout.LEFT, Tema.ESPACIO_BLOQUE, 0));
 
     public TransferenciaVista() {
-        super(Tema.ANCHO_CONTENIDO_AMPLIO, Tema.PANEL_SOBRE_IMAGEN);
+        super(Tema.ANCHO_CONTENIDO_AMPLIO);
         registrar(origen, destino, importe, principal, cancelar);
         tarjetas.setOpaque(false);
         tarjetas.setVisible(false);
 
-        add(izquierda(EstilosUi.encabezadoPantalla(Textos.TITULO_TRANSFERENCIA)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(filaCuentas()));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(centrado(campoConEtiqueta(Textos.IMPORTE, importe, ANCHO_IMPORTE)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(filaBotones(principal, cancelar));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
-        add(izquierda(tarjetas));
+        Tarjeta formulario = new Tarjeta();
+        formulario.setLayout(new BoxLayout(formulario, BoxLayout.Y_AXIS));
+        formulario.add(izquierda(cabecera(Textos.TITULO_TRANSFERENCIA, Textos.AYUDA_TRANSFERENCIA)));
+        formulario.add(separacion(Tema.ESPACIO_SECCION));
+        formulario.add(izquierda(filaCuentas()));
+        formulario.add(separacion(Tema.ESPACIO_BLOQUE));
+        formulario.add(izquierda(campoConEtiqueta(Textos.IMPORTE, importe, ANCHO_IMPORTE)));
+        formulario.add(separacion(Tema.ESPACIO_SECCION));
+        formulario.add(izquierda(filaBotones(principal, cancelar)));
+        formulario.add(separacion(Tema.ESPACIO_BLOQUE));
+        formulario.add(izquierda(estado));
+        formulario.add(separacion(Tema.ESPACIO_SECCION));
+        formulario.add(izquierda(tarjetas));
+
+        add(izquierda(formulario));
     }
 
     /** Origen y destino en horizontal, con la flecha entre ambos alineada con los campos. */

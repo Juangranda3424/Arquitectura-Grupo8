@@ -1,29 +1,41 @@
 package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
+import ec.edu.monster.vista.estilo.Tarjeta;
 import ec.edu.monster.vista.estilo.TarjetaResultado;
 import ec.edu.monster.vista.estilo.Tema;
 import java.awt.FlowLayout;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * Depósito y retiro (docs/PANTALLAS.md §5.3): encabezado · Código de cuenta · Importe · botones · zona de estado · tarjeta.
- * Una sola clase para las dos operaciones: cambian el título y el botón principal.
+ * Depósito y retiro: tarjeta con el encabezado, Código de cuenta, Importe, botones, zona de estado y la tarjeta del
+ * movimiento realizado. Una sola clase para las dos operaciones: cambian el título y el botón principal.
  */
 public class CuentaVista extends VistaBase {
 
     public enum Tipo {
-        DEPOSITO(Textos.TITULO_DEPOSITO, Textos.DEPOSITAR),
-        RETIRO(Textos.TITULO_RETIRO, Textos.RETIRAR);
+        DEPOSITO(Textos.TITULO_DEPOSITO, Textos.DEPOSITAR, Textos.AYUDA_DEPOSITO),
+        RETIRO(Textos.TITULO_RETIRO, Textos.RETIRAR, Textos.AYUDA_RETIRO);
 
         private final String titulo;
         private final String boton;
+        private final String ayuda;
 
-        Tipo(String titulo, String boton) {
+        Tipo(String titulo, String boton, String ayuda) {
             this.titulo = titulo;
             this.boton = boton;
+            this.ayuda = ayuda;
+        }
+
+        public String getTitulo() {
+            return titulo;
+        }
+
+        public String getAyuda() {
+            return ayuda;
         }
     }
 
@@ -34,28 +46,33 @@ public class CuentaVista extends VistaBase {
     private final JTextField cuenta = EstilosUi.campoTexto(null);
     private final JTextField importe = EstilosUi.campoTexto(null);
     private final JButton principal;
-    private final JPanel tarjeta = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    private final JPanel tarjeta = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
     public CuentaVista(Tipo tipo) {
-        super(Tema.ANCHO_CONTENIDO_FORMULARIO, Tema.PANEL_SOBRE_IMAGEN);
+        super(Tema.ANCHO_CONTENIDO_FORMULARIO);
         this.tipo = tipo;
         this.principal = EstilosUi.botonPrimario(tipo.boton);
         registrar(cuenta, importe, principal, cancelar);
         tarjeta.setOpaque(false);
         tarjeta.setVisible(false);
 
-        add(izquierda(EstilosUi.encabezadoPantalla(tipo.titulo)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(EstilosUi.etiqueta(Textos.CODIGO_CUENTA)));
-        add(izquierda(cuenta));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(EstilosUi.etiqueta(Textos.IMPORTE)));
-        add(izquierda(importe));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(filaBotones(principal, cancelar));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
-        add(izquierda(tarjeta));
+        Tarjeta formulario = new Tarjeta();
+        formulario.setLayout(new BoxLayout(formulario, BoxLayout.Y_AXIS));
+        formulario.add(izquierda(cabecera(tipo.titulo, tipo.ayuda)));
+        formulario.add(separacion(Tema.ESPACIO_SECCION));
+        formulario.add(izquierda(EstilosUi.etiqueta(Textos.CODIGO_CUENTA)));
+        formulario.add(izquierda(cuenta));
+        formulario.add(separacion(Tema.ESPACIO_BLOQUE));
+        formulario.add(izquierda(EstilosUi.etiqueta(Textos.IMPORTE)));
+        formulario.add(izquierda(importe));
+        formulario.add(separacion(Tema.ESPACIO_SECCION));
+        formulario.add(izquierda(filaBotones(principal, cancelar)));
+        formulario.add(separacion(Tema.ESPACIO_BLOQUE));
+        formulario.add(izquierda(estado));
+        formulario.add(separacion(Tema.ESPACIO_SECCION));
+        formulario.add(izquierda(tarjeta));
+
+        add(izquierda(formulario));
     }
 
     // ---- Lectura ----

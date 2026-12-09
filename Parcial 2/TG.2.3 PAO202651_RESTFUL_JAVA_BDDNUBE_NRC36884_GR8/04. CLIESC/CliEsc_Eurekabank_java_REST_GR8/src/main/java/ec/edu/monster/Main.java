@@ -25,9 +25,10 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 /**
- * Punto de arranque y de composición: crea la sesión (una sola), los clientes de los tres servicios, los servicios, las
- * vistas y los controladores, y decide la navegación entre pantallas (los controladores avisan qué ocurrió; aquí se
- * decide a dónde ir).
+ * Punto de arranque y de composición: instala el tema (claro/oscuro recordado), crea la sesión (una sola), los clientes
+ * de los tres servicios, los servicios, las vistas y los controladores, y decide la navegación entre pantallas (los
+ * controladores avisan qué ocurrió; aquí se decide a dónde ir). La barra lateral y el cierre de sesión se conectan aquí
+ * también.
  */
 public class Main {
 
@@ -66,13 +67,21 @@ public class Main {
         ventana.agregar(Pantalla.TRANSFERENCIA, transferenciaVista);
         ventana.agregar(Pantalla.MOVIMIENTOS, movimientoVista);
 
-        // Navegación
+        // Navegación (barra lateral incluida)
+        ventana.alNavegar(ventana::mostrar);
         Runnable alMenu = () -> ventana.mostrar(Pantalla.MENU);
+        Runnable alLogin = () -> ventana.mostrar(Pantalla.LOGIN);
         Runnable alSesionNoValida = () -> {
             autenticacion.cerrarSesion();
-            ventana.mostrar(Pantalla.LOGIN);
+            ventana.setUsuario(null, null);
+            alLogin.run();
             loginVista.mostrarError(Textos.SESION_NO_VALIDA);
         };
+        ventana.alCerrarSesion(() -> {
+            autenticacion.cerrarSesion();
+            ventana.setUsuario(null, null);
+            alLogin.run();
+        });
 
         MenuControlador menu = new MenuControlador(menuVista, sesion, autenticacion,
                 opcion -> ventana.mostrar(switch (opcion) {
@@ -81,17 +90,18 @@ public class Main {
                     case TRANSFERENCIA -> Pantalla.TRANSFERENCIA;
                     case MOVIMIENTOS -> Pantalla.MOVIMIENTOS;
                 }),
-                () -> ventana.mostrar(Pantalla.LOGIN));
+                alLogin);
         new AutenticacionControlador(loginVista, autenticacion, () -> {
             menu.mostrarSaludo();
-            ventana.mostrar(Pantalla.MENU);
+            ventana.setUsuario(sesion.getNombre(), sesion.getPaterno());
+            alMenu.run();
         });
         new CuentaControlador(depositoVista, cuentas, alMenu, alSesionNoValida);
         new CuentaControlador(retiroVista, cuentas, alMenu, alSesionNoValida);
         new TransferenciaControlador(transferenciaVista, cuentas, alMenu, alSesionNoValida);
         new MovimientoControlador(movimientoVista, movimientos, alMenu, alSesionNoValida);
 
-        ventana.mostrar(Pantalla.LOGIN);
+        alLogin.run();
         return ventana;
     }
 }

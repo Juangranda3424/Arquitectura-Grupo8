@@ -16,71 +16,64 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 /**
- * Tarjeta de resultado (CLIENT_STYLES_JAVA.md §5.12): resume el cambio de un valor. Blanca, plana, de ancho fijo, con un
- * contorno sutil del color primario. De arriba abajo: título centrado (opcional), monto con signo (verde si suma, rojo
- * si resta), variación, un divisor y el pie a la derecha.
+ * Tarjeta de resultado: resume el cambio de un valor (depósito, retiro o cada lado de una transferencia). Superficie
+ * redondeada del tema, monto con signo (verde si suma, rojo si resta), variación, un divisor y el pie a la derecha.
  * Recibe los textos ya preparados: no conoce el dominio ni el formato de los importes.
  */
-public class TarjetaResultado extends PanelRedondeado {
+public class TarjetaResultado extends JPanel {
 
     private static final int ANCHO_TEXTO = Tema.ANCHO_TARJETA - 2 * Tema.PADDING_TARJETA;
 
     public TarjetaResultado(String titulo, boolean suma, String monto, String variacion, String pie) {
-        super(Tema.CAMPO_FONDO);
+        setOpaque(false);
         setLayout(new BorderLayout());
-        setBorder(new EmptyBorder(Tema.PADDING_TARJETA, Tema.PADDING_TARJETA, Tema.PADDING_TARJETA, Tema.PADDING_TARJETA));
+        setBorder(new EmptyBorder(Tema.PADDING_TARJETA, Tema.PADDING_TARJETA,
+                Tema.PADDING_TARJETA, Tema.PADDING_TARJETA));
 
         JPanel cuerpo = new JPanel();
         cuerpo.setOpaque(false);
         cuerpo.setLayout(new BoxLayout(cuerpo, BoxLayout.Y_AXIS));
         if (titulo != null && !titulo.isBlank()) {
-            JLabel encabezado = new JLabel(titulo, SwingConstants.CENTER);
-            encabezado.setFont(fuenteTitulo());
-            encabezado.setForeground(Tema.CAMPO_PLACEHOLDER);
-            encabezado.setAlignmentX(Component.LEFT_ALIGNMENT);
-            Dimension tamano = new Dimension(ANCHO_TEXTO, encabezado.getPreferredSize().height + 4);
-            encabezado.setPreferredSize(tamano);   // ocupa todo el ancho útil para centrar el texto
-            encabezado.setMaximumSize(tamano);
-            cuerpo.add(encabezado);
+            Pastilla.Tono tono = suma ? Pastilla.Tono.EXITO : Pastilla.Tono.ADVERTENCIA;
+            JPanel filaTitulo = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+            filaTitulo.setOpaque(false);
+            filaTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
+            filaTitulo.add(new Pastilla(titulo, tono));
+            cuerpo.add(filaTitulo);
+            cuerpo.add(javax.swing.Box.createVerticalStrut(10));
         }
-        JLabel importe = texto(monto, Tema.TAM_TITULO_PANTALLA, Font.BOLD, suma ? Tema.EXITO_CLARO : Tema.ERROR_CLARO, false);
-        importe.setBorder(new EmptyBorder(8, 0, 8, 0));
+        JLabel importe = texto(monto, Tema.TAM_TITULO_PANTALLA, Font.BOLD,
+                suma ? Tema.exitoTexto() : Tema.errorTexto(), false);
+        importe.setBorder(new EmptyBorder(0, 0, 8, 0));
         cuerpo.add(importe);
-        cuerpo.add(texto(variacion, Tema.TAM_CUERPO, Font.PLAIN, Tema.CAMPO_TEXTO, false));
+        cuerpo.add(texto(variacion, Tema.TAM_CUERPO, Font.PLAIN, Tema.textoSuave(), false));
         add(cuerpo, BorderLayout.CENTER);
 
         JPanel piePanel = new JPanel(new BorderLayout());
         piePanel.setOpaque(false);
-        piePanel.setBorder(new EmptyBorder(12, 0, 0, 0));
+        piePanel.setBorder(new EmptyBorder(14, 0, 0, 0));
         JPanel divisor = new JPanel();
-        divisor.setBackground(Tema.DIVISOR_TARJETA);
+        divisor.setBackground(Tema.borde());
         divisor.setPreferredSize(new Dimension(0, 1));
         piePanel.add(divisor, BorderLayout.NORTH);
         JLabel piePagina = new JLabel(pie, SwingConstants.RIGHT);
         piePagina.setFont(EstilosUi.fuente(Font.PLAIN, Tema.TAM_MENSAJE));
-        piePagina.setForeground(Tema.CAMPO_PLACEHOLDER);
+        piePagina.setForeground(Tema.textoSuave());
         piePagina.setBorder(new EmptyBorder(8, 0, 0, 0));
         piePanel.add(piePagina, BorderLayout.CENTER);
         add(piePanel, BorderLayout.SOUTH);
     }
 
-    /** Texto con ajuste de línea al ancho útil de la tarjeta, centrado o a la izquierda. */
+    /** Texto con ajuste de línea al ancho útil de la tarjeta. */
     private static JLabel texto(String contenido, float tamano, int estilo, Color color, boolean centrado) {
         String alineacion = centrado ? "center" : "left";
-        JLabel etiqueta = new JLabel("<html><div style='width:" + EstilosUi.anchoHtml(ANCHO_TEXTO) + "px; text-align:" + alineacion + "'>"
-                + escapar(contenido) + "</div></html>", centrado ? SwingConstants.CENTER : SwingConstants.LEFT);
+        JLabel etiqueta = new JLabel("<html><div style='width:" + EstilosUi.anchoHtml(ANCHO_TEXTO)
+                + "px; text-align:" + alineacion + "'>" + escapar(contenido) + "</div></html>",
+                centrado ? SwingConstants.CENTER : SwingConstants.LEFT);
         etiqueta.setFont(EstilosUi.fuente(estilo, tamano));
         etiqueta.setForeground(color);
         etiqueta.setAlignmentX(Component.LEFT_ALIGNMENT);
         return etiqueta;
-    }
-
-    /** Peso intermedio (casi negrita): «Segoe UI Semibold» si existe; si no, negrita. */
-    private static Font fuenteTitulo() {
-        Font semibold = new Font("Segoe UI Semibold", Font.PLAIN, 1);
-        return "Segoe UI Semibold".equals(semibold.getFamily())
-                ? semibold.deriveFont(Tema.TAM_CUERPO)
-                : EstilosUi.fuente(Font.BOLD, Tema.TAM_CUERPO);
     }
 
     private static String escapar(String s) {
@@ -89,13 +82,16 @@ public class TarjetaResultado extends PanelRedondeado {
 
     @Override
     protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(Tema.CONTORNO_TARJETA);
-        g2.setStroke(new BasicStroke(1.5f));
-        g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, Tema.RADIO * 2, Tema.RADIO * 2);
+        int arco = Tema.RADIO_TARJETA * 2;
+        g2.setColor(Tema.superficie2());
+        g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arco, arco);
+        g2.setColor(Tema.borde());
+        g2.setStroke(new BasicStroke(1f));
+        g2.drawRoundRect(0, 0, getWidth() - 2, getHeight() - 2, arco, arco);
         g2.dispose();
+        super.paintComponent(g);
     }
 
     @Override

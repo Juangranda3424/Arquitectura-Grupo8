@@ -1,61 +1,52 @@
 package ec.edu.monster.vista.estilo;
 
-import java.awt.AlphaComposite;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-import javax.imageio.ImageIO;
 import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
 
 /**
- * Panel con una imagen decorativa: siempre <b>completa y centrada</b> (nunca deformada ni recortada), sobre el color
- * {@code fondo}, y compacta: ocupa como máximo {@link Tema#ESCALA_IMAGEN} del panel. Se recalcula al cambiar el tamaño. Con opacidad menor que 1 sirve de fondo de la ventana (§6):
- * los hijos no opacos se dibujan encima.
+ * Fondo decorativo vectorial de la marca (antes era una imagen de fondo del Grupo 10): degradado índigo → violeta con
+ * círculos translúcidos y la «E» de Eurekabank como marca de agua. Se usa en la mitad izquierda de la pantalla de
+ * acceso y admite contenido encima.
  */
 public class PanelImagen extends JPanel {
 
-    private final BufferedImage imagen;
-    private final float opacidad;
-
-    /** @param recurso ruta absoluta en el classpath, p. ej. {@code /ec/edu/monster/estaticos/fondo_app.png} */
-    public PanelImagen(String recurso) {
-        this(recurso, 1f);
-    }
-
-    /** @param opacidad 1 = opaca; menor, la imagen se funde con el color de fondo */
-    public PanelImagen(String recurso, float opacidad) {
-        this.imagen = cargar(recurso);
-        this.opacidad = opacidad;
-        setBackground(Tema.FONDO);
-        setOpaque(true);
-    }
-
-    private static BufferedImage cargar(String recurso) {
-        try (InputStream in = PanelImagen.class.getResourceAsStream(recurso)) {
-            return in == null ? null : ImageIO.read(in);
-        } catch (IOException e) {
-            return null;
-        }
+    public PanelImagen() {
+        super(new BorderLayout());
+        setOpaque(false);
+        setBorder(new EmptyBorder(40, 40, 40, 40));
     }
 
     @Override
     protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        if (imagen == null) {
-            return;
-        }
-        double escala = Tema.ESCALA_IMAGEN
-                * Math.min((double) getWidth() / imagen.getWidth(), (double) getHeight() / imagen.getHeight());
-        int ancho = (int) Math.ceil(imagen.getWidth() * escala);
-        int alto = (int) Math.ceil(imagen.getHeight() * escala);
         Graphics2D g2 = (Graphics2D) g.create();
-        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-        g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, opacidad));
-        g2.drawImage(imagen, (getWidth() - ancho) / 2, (getHeight() - alto) / 2, ancho, alto, null);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2.setPaint(new GradientPaint(0, 0, Tema.degradadoInicio(), getWidth(), getHeight(), Tema.degradadoFin()));
+        g2.fillRect(0, 0, getWidth(), getHeight());
+
+        int ancho = getWidth();
+        int alto = getHeight();
+        g2.setColor(new Color(255, 255, 255, 26));
+        g2.fillOval(Math.round(ancho * 0.55f), -Math.round(alto * 0.15f), Math.round(ancho * 0.75f), Math.round(ancho * 0.75f));
+        g2.setColor(new Color(255, 255, 255, 18));
+        g2.fillOval(-Math.round(ancho * 0.30f), Math.round(alto * 0.55f), Math.round(ancho * 0.85f), Math.round(ancho * 0.85f));
+
+        // Marca de agua: la «E» del logotipo, muy tenue, abajo a la derecha.
+        int lado = Math.round(Math.min(ancho, alto) * 0.55f);
+        g2.setFont(EstilosUi.fuente(Font.BOLD, lado));
+        FontMetrics medidas = g2.getFontMetrics();
+        g2.setColor(new Color(255, 255, 255, 30));
+        g2.drawString("E", ancho - medidas.stringWidth("E") - Math.round(lado * 0.18f),
+                alto - Math.round(lado * 0.18f));
         g2.dispose();
+        super.paintComponent(g);
     }
 }

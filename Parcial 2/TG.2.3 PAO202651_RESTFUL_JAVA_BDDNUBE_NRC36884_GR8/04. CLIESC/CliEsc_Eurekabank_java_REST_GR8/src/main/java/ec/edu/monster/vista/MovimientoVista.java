@@ -1,62 +1,72 @@
 package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
+import ec.edu.monster.vista.estilo.Pastilla;
 import ec.edu.monster.vista.estilo.TablaDatos;
+import ec.edu.monster.vista.estilo.Tarjeta;
 import ec.edu.monster.vista.estilo.Tema;
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * Consultar movimientos (docs/PANTALLAS.md §5.5), a todo el ancho: encabezado · Código de cuenta con sus botones ·
- * zona de estado · «Movimientos de la cuenta…» y su cantidad · tabla.
+ * Consultar movimientos, a todo el ancho: tarjeta con el encabezado, Código de cuenta con sus botones, zona de estado,
+ * el rótulo «Movimientos de la cuenta…» con su cantidad y la tabla con las filas alternas y las píldoras de ingreso y
+ * salida.
  */
 public class MovimientoVista extends VistaBase {
 
-    private static final int ANCHO_CAMPO = 420;
+    private static final int ANCHO_CAMPO = 360;
 
     private final JTextField cuenta = EstilosUi.campoTexto(null);
     private final JButton consultar = EstilosUi.botonPrimario(Textos.CONSULTAR);
     private final JLabel titulo = new JLabel();
-    private final JLabel cantidad = new JLabel();
+    private final JPanel pastillaCantidad = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
     private final TablaDatos tabla = new TablaDatos();
     private final JPanel resultado = new JPanel();
 
     public MovimientoVista() {
-        super(0, Tema.PANEL_SOBRE_IMAGEN);
+        super(0);
         registrar(cuenta, consultar, cancelar);
 
         titulo.setFont(EstilosUi.fuente(Font.BOLD, Tema.TAM_CUERPO));
-        titulo.setForeground(Tema.TEXTO);
-        cantidad.setFont(EstilosUi.fuente(Font.PLAIN, Tema.TAM_MENSAJE));
-        cantidad.setForeground(Tema.TEXTO_SECUNDARIO);
-        JPanel cabecera = new JPanel(new BorderLayout());
-        cabecera.setOpaque(false);
-        cabecera.add(titulo, BorderLayout.WEST);
-        cabecera.add(cantidad, BorderLayout.EAST);
+        titulo.setForeground(Tema.texto());
+        pastillaCantidad.setOpaque(false);
+
+        JPanel cabeceraResultado = new JPanel(new BorderLayout());
+        cabeceraResultado.setOpaque(false);
+        cabeceraResultado.add(titulo, BorderLayout.WEST);
+        cabeceraResultado.add(pastillaCantidad, BorderLayout.EAST);
 
         resultado.setOpaque(false);
-        resultado.setLayout(new javax.swing.BoxLayout(resultado, javax.swing.BoxLayout.Y_AXIS));
-        resultado.add(izquierda(cabecera));
-        resultado.add(separacion(Tema.ESPACIO_BLOQUE / 2));
+        resultado.setLayout(new BoxLayout(resultado, BoxLayout.Y_AXIS));
+        resultado.add(izquierda(cabeceraResultado));
+        resultado.add(separacion(Tema.ESPACIO_BLOQUE));
         resultado.add(izquierda(tabla));
         resultado.setVisible(false);
 
-        add(izquierda(EstilosUi.encabezadoPantalla(Textos.TITULO_MOVIMIENTOS)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(filaConsulta()));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(resultado));
+        Tarjeta contenedor = new Tarjeta();
+        contenedor.setLayout(new BoxLayout(contenedor, BoxLayout.Y_AXIS));
+        contenedor.add(izquierda(cabecera(Textos.TITULO_MOVIMIENTOS, Textos.AYUDA_MOVIMIENTOS)));
+        contenedor.add(separacion(Tema.ESPACIO_SECCION));
+        contenedor.add(izquierda(filaConsulta()));
+        contenedor.add(separacion(Tema.ESPACIO_BLOQUE));
+        contenedor.add(izquierda(estado));
+        contenedor.add(separacion(Tema.ESPACIO_SECCION));
+        contenedor.add(izquierda(resultado));
+
+        add(izquierda(contenedor));
     }
 
     /** El campo con sus botones a la derecha, alineados con su base. */
@@ -73,7 +83,7 @@ public class MovimientoVista extends VistaBase {
         fila.add(filaBotones(consultar, cancelar), c);
         c.gridx = 2;
         c.weightx = 1;
-        fila.add(javax.swing.Box.createHorizontalGlue(), c);
+        fila.add(Box.createHorizontalGlue(), c);
         return fila;
     }
 
@@ -105,11 +115,13 @@ public class MovimientoVista extends VistaBase {
 
     /** Cabecera, cantidad y tabla; la columna «Cuenta de referencia» solo aparece si algún movimiento la tiene. */
     public void mostrarMovimientos(String codigoCuenta, List<FilaMovimiento> filas) {
-        boolean conReferencia = filas.stream().anyMatch(f -> f.cuentaReferencia() != null && !f.cuentaReferencia().isBlank());
+        boolean conReferencia = filas.stream()
+                .anyMatch(f -> f.cuentaReferencia() != null && !f.cuentaReferencia().isBlank());
 
         List<String> columnas = new ArrayList<>(List.of(Textos.NUMERO, Textos.FECHA, Textos.TIPO, Textos.ACCION,
                 Textos.IMPORTE, Textos.EMPLEADO_COLUMNA));
         boolean[] derecha = {true, false, false, false, true, false, false};
+        boolean[] pastillas = {false, false, false, true, false, false, false};
         int[] pesos = {6, 10, 16, 9, 12, 22, 15};
         if (conReferencia) {
             columnas.add(Textos.CUENTA_REFERENCIA);
@@ -124,9 +136,12 @@ public class MovimientoVista extends VistaBase {
             datos.add(fila.toArray(new String[0]));
         }
         tabla.setDatos(columnas.toArray(new String[0]), java.util.Arrays.copyOf(derecha, columnas.size()),
-                java.util.Arrays.copyOf(pesos, columnas.size()), datos);
+                java.util.Arrays.copyOf(pesos, columnas.size()),
+                java.util.Arrays.copyOf(pastillas, columnas.size()), datos);
         titulo.setText(Textos.movimientosDe(codigoCuenta));
-        cantidad.setText(Textos.cantidadMovimientos(filas.size()));
+        pastillaCantidad.removeAll();
+        pastillaCantidad.add(new Pastilla(Textos.cantidadMovimientos(filas.size()), Pastilla.Tono.MARCA));
+        pastillaCantidad.revalidate();
         estado.ocultar();
         resultado.setVisible(true);
         revalidate();
