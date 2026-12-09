@@ -133,6 +133,13 @@ Los scripts de `03. BDD` crean la base y su usuario de aplicación; reemplace `<
 - Servidores Java y clientes web Java: `mvn -Prun package` (o en NetBeans, configuración `run`). Servidor en `:8080`, cliente web en `:8081`.
 - Proyectos .NET: `dotnet run` en la carpeta del proyecto; pruebas con `dotnet test` (los `nuget.config` de `Parcial 2/` añaden nuget.org).
 - Android: `gradlew assembleDebug`; clientes MAUI: requieren el workload `maui-android`.
+- **MAUI y rutas largas:** las carpetas de `Parcial 2` tienen nombres largos y `aapt2` de Android falla al superar 260 caracteres (`APT2098 ... failed to open file`). Compile desde una unidad virtual corta:
+
+  ```powershell
+  subst W: "<ruta>\Parcial 2\TG.2.2 PAO202651_SOAP_DOTNET_BDDNUBE_NRC36884_GR8\04. CLIMOV\CliMov_Eurekabank_dotnet_SOAP_GR8"
+  cd W:\ ; dotnet build -f net10.0-android     # o abra W:\*.csproj en Visual Studio
+  subst W: /D
+  ```
 
 ## 🎯 Objetivos del repositorio
 
