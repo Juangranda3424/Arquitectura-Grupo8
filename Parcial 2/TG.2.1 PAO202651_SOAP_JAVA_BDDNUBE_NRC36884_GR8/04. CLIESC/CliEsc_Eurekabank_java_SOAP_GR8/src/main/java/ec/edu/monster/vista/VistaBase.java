@@ -1,10 +1,10 @@
 package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
+import ec.edu.monster.vista.estilo.PanelRedondeado;
 import ec.edu.monster.vista.estilo.Tema;
 import ec.edu.monster.vista.estilo.ZonaEstado;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -22,22 +22,21 @@ import javax.swing.text.JTextComponent;
 
 /**
  * Base de las pantallas: panel pasivo (sin lógica) con la zona de estado, el estado «ocupado» que deshabilita los
- * controles y los auxiliares de disposición. Las vistas solo crean componentes con {@code EstilosUi}.
+ * controles y los auxiliares de disposición. Las vistas solo crean componentes con {@code EstilosUi} y los agrupan en
+ * tarjetas del tema.
  */
 public abstract class VistaBase extends JPanel {
 
     private final List<JComponent> controles = new ArrayList<>();
     private final int ancho;
-    protected final ZonaEstado estado;
+    protected final ZonaEstado estado = new ZonaEstado();
     protected final JButton cancelar = EstilosUi.botonSecundario(Textos.CANCELAR);
 
     /**
      * @param ancho ancho de la columna de contenido; 0 = el que dé el contenedor (ancho completo)
-     * @param fondoPaneles fondo de los paneles de mensaje de la pantalla
      */
-    protected VistaBase(int ancho, Color fondoPaneles) {
+    protected VistaBase(int ancho) {
         this.ancho = ancho;
-        this.estado = new ZonaEstado(fondoPaneles);
         setOpaque(false);
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     }
@@ -119,6 +118,11 @@ public abstract class VistaBase extends JPanel {
 
     // ---- Auxiliares de disposición ----
 
+    /** Tarjeta del tema (superficie redondeada con sombra) con relleno interno y sus hijos en vertical. */
+    protected static PanelRedondeado tarjeta() {
+        return EstilosUi.tarjeta();
+    }
+
     protected static <T extends JComponent> T izquierda(T componente) {
         componente.setAlignmentX(Component.LEFT_ALIGNMENT);
         return componente;
@@ -128,9 +132,9 @@ public abstract class VistaBase extends JPanel {
         return Box.createVerticalStrut(alto);
     }
 
-    /** Fila de botones ajustados a su texto, centrados y separados 16. */
+    /** Fila de botones ajustados a su texto, alineados a la izquierda y separados 16. */
     protected static JPanel filaBotones(JButton... botones) {
-        JPanel fila = new JPanel(new FlowLayout(FlowLayout.CENTER, Tema.ESPACIO_BLOQUE, 0));
+        JPanel fila = new JPanel(new FlowLayout(FlowLayout.LEFT, Tema.ESPACIO_BLOQUE, 0));
         fila.setOpaque(false);
         for (JButton boton : botones) {
             fila.add(boton);

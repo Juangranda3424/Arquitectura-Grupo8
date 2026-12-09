@@ -2,6 +2,7 @@ package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
 import ec.edu.monster.vista.estilo.FlechaDireccion;
+import ec.edu.monster.vista.estilo.PanelRedondeado;
 import ec.edu.monster.vista.estilo.Tema;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
@@ -12,8 +13,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * Transferencia (docs/PANTALLAS.md §5.4): encabezado · [origen → destino] · Importe · botones · zona de estado ·
- * las dos tarjetas (origen y destino) en fila.
+ * Transferencia: tarjeta con [origen → destino] · Importe · botones · zona de estado y, al terminar, las dos tarjetas
+ * de resultado (origen y destino) en fila.
  */
 public class TransferenciaVista extends VistaBase {
 
@@ -21,29 +22,32 @@ public class TransferenciaVista extends VistaBase {
     public enum Campo { ORIGEN, DESTINO, IMPORTE }
 
     private static final int ANCHO_IMPORTE = 280;
+    private static final int ALTO_FLECHA = 24;
 
     private final JTextField origen = EstilosUi.campoTexto(null);
     private final JTextField destino = EstilosUi.campoTexto(null);
     private final JTextField importe = EstilosUi.campoTexto(null);
     private final JButton principal = EstilosUi.botonPrimario(Textos.TRANSFERIR);
-    private final JPanel tarjetas = new JPanel(new FlowLayout(FlowLayout.CENTER, Tema.ESPACIO_BLOQUE, 0));
+    private final JPanel tarjetas = new JPanel(new FlowLayout(FlowLayout.LEFT, Tema.ESPACIO_BLOQUE, 0));
 
     public TransferenciaVista() {
-        super(Tema.ANCHO_CONTENIDO_AMPLIO, Tema.PANEL_SOBRE_IMAGEN);
+        super(Tema.ANCHO_CONTENIDO_AMPLIO);
         registrar(origen, destino, importe, principal, cancelar);
         tarjetas.setOpaque(false);
         tarjetas.setVisible(false);
 
-        add(izquierda(EstilosUi.encabezadoPantalla(Textos.TITULO_TRANSFERENCIA)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(filaCuentas()));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(centrado(campoConEtiqueta(Textos.IMPORTE, importe, ANCHO_IMPORTE)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(filaBotones(principal, cancelar));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
-        add(izquierda(tarjetas));
+        PanelRedondeado panel = tarjeta();
+        panel.add(izquierda(filaCuentas()));
+        panel.add(separacion(Tema.ESPACIO_BLOQUE));
+        panel.add(izquierda(campoConEtiqueta(Textos.IMPORTE, importe, ANCHO_IMPORTE)));
+        panel.add(separacion(18));
+        panel.add(filaBotones(principal, cancelar));
+        panel.add(separacion(14));
+        panel.add(izquierda(estado));
+        panel.add(separacion(12));
+        panel.add(izquierda(tarjetas));
+
+        add(anchoCompleto(panel));
     }
 
     /** Origen y destino en horizontal, con la flecha entre ambos alineada con los campos. */
@@ -63,7 +67,7 @@ public class TransferenciaVista extends VistaBase {
         flecha.gridx = 1;
         flecha.gridy = 0;
         flecha.anchor = GridBagConstraints.SOUTH;
-        flecha.insets = new Insets(0, Tema.ESPACIO_BLOQUE, (Tema.ALTURA_CONTROL - 24) / 2, Tema.ESPACIO_BLOQUE);
+        flecha.insets = new Insets(0, Tema.ESPACIO_BLOQUE, (Tema.ALTURA_CONTROL - ALTO_FLECHA) / 2, Tema.ESPACIO_BLOQUE);
         fila.add(new FlechaDireccion(), flecha);
 
         c.gridx = 2;

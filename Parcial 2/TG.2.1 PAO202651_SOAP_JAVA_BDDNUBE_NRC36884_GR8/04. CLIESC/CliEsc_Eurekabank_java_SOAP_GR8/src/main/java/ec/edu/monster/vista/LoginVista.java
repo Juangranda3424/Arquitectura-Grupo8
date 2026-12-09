@@ -1,14 +1,16 @@
 package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
+import ec.edu.monster.vista.estilo.PanelRedondeado;
 import ec.edu.monster.vista.estilo.Tema;
 import javax.swing.JButton;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 /**
- * Pantalla de acceso (docs/PANTALLAS.md §5.1): encabezado · Usuario · Clave · Iniciar sesión · zona de estado.
- * Pasiva: lee lo escrito y avisa de los eventos. Se muestra en la disposición dividida, sin imagen debajo de los paneles.
+ * Pantalla de acceso: tarjeta centrada con el titular · Usuario · Clave · Iniciar sesión · zona de estado y el pie con
+ * los integrantes del grupo. Se muestra en la disposición dividida, junto al panel de marca.
+ * Pasiva: lee lo escrito y avisa de los eventos.
  */
 public class LoginVista extends VistaBase {
 
@@ -20,20 +22,28 @@ public class LoginVista extends VistaBase {
     private final JButton entrar = EstilosUi.botonPrimario(Textos.INICIAR_SESION);
 
     public LoginVista() {
-        super(Tema.ANCHO_COLUMNA, Tema.SUPERFICIE);
+        super(Tema.ANCHO_COLUMNA);
         registrar(usuario, clave, entrar);
 
-        add(izquierda(EstilosUi.encabezadoAplicacion(Textos.TITULO_LOGIN)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(EstilosUi.etiqueta(Textos.USUARIO)));
-        add(izquierda(usuario));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(EstilosUi.etiqueta(Textos.CLAVE)));
-        add(izquierda(clave));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(centrado(entrar));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
+        PanelRedondeado panel = tarjeta();
+        panel.add(izquierda(EstilosUi.chip(Textos.SUBTITULO_MARCA)));
+        panel.add(separacion(Tema.ESPACIO_BLOQUE));
+        panel.add(izquierda(EstilosUi.titulo(Textos.TITULAR_ACCESO)));
+        panel.add(separacion(2));
+        panel.add(izquierda(EstilosUi.subtitulo(Textos.SUBTITULO_LOGIN)));
+        panel.add(separacion(18));
+        panel.add(izquierda(EstilosUi.etiqueta(Textos.USUARIO)));
+        panel.add(izquierda(usuario));
+        panel.add(separacion(12));
+        panel.add(izquierda(EstilosUi.etiqueta(Textos.CLAVE)));
+        panel.add(izquierda(clave));
+        panel.add(separacion(18));
+        panel.add(anchoCompleto(entrar));
+        panel.add(separacion(12));
+        panel.add(izquierda(estado));
+        panel.add(separacion(16));
+        panel.add(izquierda(EstilosUi.menudo(Textos.MIEMBROS_GRUPO)));
+        add(anchoCompleto(panel));
     }
 
     // ---- Lectura ----
@@ -54,7 +64,6 @@ public class LoginVista extends VistaBase {
         usuario.addActionListener(e -> accion.run());
         clave.addActionListener(e -> accion.run());
     }
-
 
     // ---- Estado ----
 

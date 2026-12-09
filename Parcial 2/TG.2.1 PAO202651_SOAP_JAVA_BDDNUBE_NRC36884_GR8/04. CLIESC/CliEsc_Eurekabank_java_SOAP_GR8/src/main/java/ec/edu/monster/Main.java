@@ -1,33 +1,13 @@
 package ec.edu.monster;
 
-import ec.edu.monster.controlador.AutenticacionControlador;
-import ec.edu.monster.controlador.CuentaControlador;
-import ec.edu.monster.controlador.MenuControlador;
-import ec.edu.monster.controlador.MovimientoControlador;
-import ec.edu.monster.controlador.TransferenciaControlador;
-import ec.edu.monster.modelo.Sesion;
-import ec.edu.monster.servicios.AutenticacionServicio;
-import ec.edu.monster.servicios.CuentaServicio;
-import ec.edu.monster.servicios.MovimientoServicio;
-import ec.edu.monster.vista.CuentaVista;
-import ec.edu.monster.vista.LoginVista;
-import ec.edu.monster.vista.MenuVista;
-import ec.edu.monster.vista.MovimientoVista;
-import ec.edu.monster.vista.Pantalla;
 import ec.edu.monster.vista.Textos;
-import ec.edu.monster.vista.TransferenciaVista;
-import ec.edu.monster.vista.VentanaPrincipal;
 import ec.edu.monster.vista.estilo.EstilosUi;
-import ec.edu.monster.ws.AutenticacionClienteWS;
-import ec.edu.monster.ws.ReporteClienteWS;
-import ec.edu.monster.ws.TransaccionClienteWS;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 /**
- * Punto de arranque y de composición: crea la sesión (una sola), los clientes de los tres servicios, los servicios, las
- * vistas y los controladores, y decide la navegación entre pantallas (los controladores avisan qué ocurrió; aquí se
- * decide a dónde ir).
+ * Punto de arranque: instala el look and feel con la identidad del Grupo 8 (el modo claro/oscuro guardado) y compone
+ * la aplicación. La composición y la navegación viven en {@link Aplicacion}.
  */
 public class Main {
 
@@ -38,60 +18,11 @@ public class Main {
     private static void iniciar() {
         EstilosUi.instalarLookAndFeel();   // antes de crear cualquier componente
         try {
-            componer().setVisible(true);
+            new Aplicacion().iniciar();
         } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(null, Textos.ERROR_INESPERADO, Textos.NOMBRE_APLICACION,
                     JOptionPane.ERROR_MESSAGE);
             System.exit(1);
         }
-    }
-
-    private static VentanaPrincipal componer() {
-        Sesion sesion = new Sesion();
-        AutenticacionServicio autenticacion = new AutenticacionServicio(AutenticacionClienteWS.crear(), sesion);
-        CuentaServicio cuentas = new CuentaServicio(TransaccionClienteWS.crear(), sesion);
-        MovimientoServicio movimientos = new MovimientoServicio(ReporteClienteWS.crear(), sesion);
-
-        VentanaPrincipal ventana = new VentanaPrincipal();
-        LoginVista loginVista = new LoginVista();
-        MenuVista menuVista = new MenuVista();
-        CuentaVista depositoVista = new CuentaVista(CuentaVista.Tipo.DEPOSITO);
-        CuentaVista retiroVista = new CuentaVista(CuentaVista.Tipo.RETIRO);
-        TransferenciaVista transferenciaVista = new TransferenciaVista();
-        MovimientoVista movimientoVista = new MovimientoVista();
-        ventana.agregar(Pantalla.LOGIN, loginVista);
-        ventana.agregar(Pantalla.MENU, menuVista);
-        ventana.agregar(Pantalla.DEPOSITO, depositoVista);
-        ventana.agregar(Pantalla.RETIRO, retiroVista);
-        ventana.agregar(Pantalla.TRANSFERENCIA, transferenciaVista);
-        ventana.agregar(Pantalla.MOVIMIENTOS, movimientoVista);
-
-        // Navegación
-        Runnable alMenu = () -> ventana.mostrar(Pantalla.MENU);
-        Runnable alSesionNoValida = () -> {
-            autenticacion.cerrarSesion();
-            ventana.mostrar(Pantalla.LOGIN);
-            loginVista.mostrarError(Textos.SESION_NO_VALIDA);
-        };
-
-        MenuControlador menu = new MenuControlador(menuVista, sesion, autenticacion,
-                opcion -> ventana.mostrar(switch (opcion) {
-                    case DEPOSITO -> Pantalla.DEPOSITO;
-                    case RETIRO -> Pantalla.RETIRO;
-                    case TRANSFERENCIA -> Pantalla.TRANSFERENCIA;
-                    case MOVIMIENTOS -> Pantalla.MOVIMIENTOS;
-                }),
-                () -> ventana.mostrar(Pantalla.LOGIN));
-        new AutenticacionControlador(loginVista, autenticacion, () -> {
-            menu.mostrarSaludo();
-            ventana.mostrar(Pantalla.MENU);
-        });
-        new CuentaControlador(depositoVista, cuentas, alMenu, alSesionNoValida);
-        new CuentaControlador(retiroVista, cuentas, alMenu, alSesionNoValida);
-        new TransferenciaControlador(transferenciaVista, cuentas, alMenu, alSesionNoValida);
-        new MovimientoControlador(movimientoVista, movimientos, alMenu, alSesionNoValida);
-
-        ventana.mostrar(Pantalla.LOGIN);
-        return ventana;
     }
 }

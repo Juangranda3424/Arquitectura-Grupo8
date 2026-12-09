@@ -1,6 +1,5 @@
 package ec.edu.monster.vista.estilo;
 
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -14,18 +13,16 @@ import javax.swing.JPanel;
  */
 public class ZonaEstado extends JPanel {
 
-    private final PanelMensaje mensaje;
+    private final PanelMensaje mensaje = new PanelMensaje();
     private final IndicadorProgreso progreso = new IndicadorProgreso();
     private final JLabel textoOcupado = new JLabel();
-    private final JPanel filaOcupado = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
+    private final JPanel filaOcupado = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
 
-    /** @param fondo fondo de los paneles de mensaje ({@code PANEL_SOBRE_IMAGEN} o, en el acceso, {@code SUPERFICIE}) */
-    public ZonaEstado(Color fondo) {
+    public ZonaEstado() {
         setOpaque(false);
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        mensaje = new PanelMensaje(fondo);
         textoOcupado.setFont(EstilosUi.fuente(Font.PLAIN, Tema.TAM_MENSAJE));
-        textoOcupado.setForeground(Tema.TEXTO);
+        textoOcupado.setForeground(Tema.TEXTO_SECUNDARIO);
         filaOcupado.setOpaque(false);
         filaOcupado.add(progreso);
         filaOcupado.add(textoOcupado);

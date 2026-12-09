@@ -1,6 +1,7 @@
 package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
+import ec.edu.monster.vista.estilo.PanelRedondeado;
 import ec.edu.monster.vista.estilo.TablaDatos;
 import ec.edu.monster.vista.estilo.Tema;
 import java.awt.BorderLayout;
@@ -10,18 +11,22 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * Consultar movimientos (docs/PANTALLAS.md §5.5), a todo el ancho: encabezado · Código de cuenta con sus botones ·
- * zona de estado · «Movimientos de la cuenta…» y su cantidad · tabla.
+ * Consultar movimientos, a todo el ancho: tarjeta con Código de cuenta y sus botones, la zona de estado y, debajo,
+ * «Movimientos de la cuenta…» con su cantidad y la tabla con filas cebra y la acción como píldora.
  */
 public class MovimientoVista extends VistaBase {
 
     private static final int ANCHO_CAMPO = 420;
+    /** Posición de la columna «Acción» en la tabla, que se muestra como píldora. */
+    private static final int COLUMNA_ACCION = 3;
 
     private final JTextField cuenta = EstilosUi.campoTexto(null);
     private final JButton consultar = EstilosUi.botonPrimario(Textos.CONSULTAR);
@@ -31,8 +36,9 @@ public class MovimientoVista extends VistaBase {
     private final JPanel resultado = new JPanel();
 
     public MovimientoVista() {
-        super(0, Tema.PANEL_SOBRE_IMAGEN);
+        super(0);
         registrar(cuenta, consultar, cancelar);
+        tabla.setColumnaEstado(COLUMNA_ACCION);
 
         titulo.setFont(EstilosUi.fuente(Font.BOLD, Tema.TAM_CUERPO));
         titulo.setForeground(Tema.TEXTO);
@@ -44,18 +50,19 @@ public class MovimientoVista extends VistaBase {
         cabecera.add(cantidad, BorderLayout.EAST);
 
         resultado.setOpaque(false);
-        resultado.setLayout(new javax.swing.BoxLayout(resultado, javax.swing.BoxLayout.Y_AXIS));
+        resultado.setLayout(new BoxLayout(resultado, BoxLayout.Y_AXIS));
         resultado.add(izquierda(cabecera));
-        resultado.add(separacion(Tema.ESPACIO_BLOQUE / 2));
+        resultado.add(separacion(Tema.ESPACIO_BLOQUE));
         resultado.add(izquierda(tabla));
         resultado.setVisible(false);
 
-        add(izquierda(EstilosUi.encabezadoPantalla(Textos.TITULO_MOVIMIENTOS)));
+        PanelRedondeado formulario = tarjeta();
+        formulario.add(izquierda(filaConsulta()));
+        formulario.add(separacion(Tema.ESPACIO_BLOQUE));
+        formulario.add(izquierda(estado));
+
+        add(anchoCompleto(formulario));
         add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(filaConsulta()));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
-        add(separacion(Tema.ESPACIO_BLOQUE));
         add(izquierda(resultado));
     }
 
@@ -73,7 +80,7 @@ public class MovimientoVista extends VistaBase {
         fila.add(filaBotones(consultar, cancelar), c);
         c.gridx = 2;
         c.weightx = 1;
-        fila.add(javax.swing.Box.createHorizontalGlue(), c);
+        fila.add(Box.createHorizontalGlue(), c);
         return fila;
     }
 

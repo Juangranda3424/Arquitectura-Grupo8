@@ -8,11 +8,11 @@ import java.awt.RenderingHints;
 import javax.swing.JComponent;
 import javax.swing.Timer;
 
-/** Indicador de progreso circular e indeterminado (§5.8), color de acento. Oculto salvo que esté activo. */
+/** Indicador de progreso circular e indeterminado, con el color principal de la marca. Oculto salvo que esté activo. */
 public class IndicadorProgreso extends JComponent {
 
-    private static final int DIAMETRO = 40;
-    private static final int GROSOR = 4;
+    private static final int DIAMETRO = 22;
+    private static final int GROSOR = 3;
 
     private int angulo;
     private final Timer reloj = new Timer(30, e -> {
@@ -39,12 +39,19 @@ public class IndicadorProgreso extends JComponent {
     }
 
     @Override
+    public Dimension getMaximumSize() {
+        return getPreferredSize();
+    }
+
+    @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(Tema.ACENTO);
-        g2.setStroke(new BasicStroke(GROSOR, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         int d = DIAMETRO - GROSOR;
+        g2.setColor(Tema.conAlfa(Tema.PRIMARIO, 60));
+        g2.setStroke(new BasicStroke(GROSOR, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.drawArc(GROSOR / 2, GROSOR / 2, d, d, 0, 360);
+        g2.setColor(Tema.PRIMARIO);
         g2.drawArc(GROSOR / 2, GROSOR / 2, d, d, -angulo, 270);
         g2.dispose();
     }

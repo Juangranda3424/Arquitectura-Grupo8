@@ -1,6 +1,7 @@
 package ec.edu.monster.vista;
 
 import ec.edu.monster.vista.estilo.EstilosUi;
+import ec.edu.monster.vista.estilo.PanelRedondeado;
 import ec.edu.monster.vista.estilo.TarjetaResultado;
 import ec.edu.monster.vista.estilo.Tema;
 import java.awt.FlowLayout;
@@ -9,8 +10,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * Depósito y retiro (docs/PANTALLAS.md §5.3): encabezado · Código de cuenta · Importe · botones · zona de estado · tarjeta.
- * Una sola clase para las dos operaciones: cambian el título y el botón principal.
+ * Depósito y retiro: tarjeta con Código de cuenta · Importe · botones · zona de estado y, al terminar, la tarjeta del
+ * movimiento. Una sola clase para las dos operaciones: cambian el título y el botón principal.
  */
 public class CuentaVista extends VistaBase {
 
@@ -34,28 +35,30 @@ public class CuentaVista extends VistaBase {
     private final JTextField cuenta = EstilosUi.campoTexto(null);
     private final JTextField importe = EstilosUi.campoTexto(null);
     private final JButton principal;
-    private final JPanel tarjeta = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    private final JPanel resultado = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
     public CuentaVista(Tipo tipo) {
-        super(Tema.ANCHO_CONTENIDO_FORMULARIO, Tema.PANEL_SOBRE_IMAGEN);
+        super(Tema.ANCHO_CONTENIDO_FORMULARIO);
         this.tipo = tipo;
         this.principal = EstilosUi.botonPrimario(tipo.boton);
         registrar(cuenta, importe, principal, cancelar);
-        tarjeta.setOpaque(false);
-        tarjeta.setVisible(false);
+        resultado.setOpaque(false);
+        resultado.setVisible(false);
 
-        add(izquierda(EstilosUi.encabezadoPantalla(tipo.titulo)));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(izquierda(EstilosUi.etiqueta(Textos.CODIGO_CUENTA)));
-        add(izquierda(cuenta));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(EstilosUi.etiqueta(Textos.IMPORTE)));
-        add(izquierda(importe));
-        add(separacion(Tema.ESPACIO_SECCION));
-        add(filaBotones(principal, cancelar));
-        add(separacion(Tema.ESPACIO_BLOQUE));
-        add(izquierda(estado));
-        add(izquierda(tarjeta));
+        PanelRedondeado panel = tarjeta();
+        panel.add(izquierda(EstilosUi.etiqueta(Textos.CODIGO_CUENTA)));
+        panel.add(izquierda(cuenta));
+        panel.add(separacion(12));
+        panel.add(izquierda(EstilosUi.etiqueta(Textos.IMPORTE)));
+        panel.add(izquierda(importe));
+        panel.add(separacion(18));
+        panel.add(filaBotones(principal, cancelar));
+        panel.add(separacion(14));
+        panel.add(izquierda(estado));
+        panel.add(separacion(12));
+        panel.add(izquierda(resultado));
+
+        add(anchoCompleto(panel));
     }
 
     // ---- Lectura ----
@@ -91,9 +94,9 @@ public class CuentaVista extends VistaBase {
 
     /** Muestra la tarjeta del movimiento realizado y deja los campos vacíos para la siguiente operación. */
     public void mostrarMovimiento(DatosMovimiento datos) {
-        tarjeta.removeAll();
-        tarjeta.add(crearTarjeta(datos));
-        tarjeta.setVisible(true);
+        resultado.removeAll();
+        resultado.add(crearTarjeta(datos));
+        resultado.setVisible(true);
         cuenta.setText("");
         importe.setText("");
         revalidate();
@@ -108,8 +111,8 @@ public class CuentaVista extends VistaBase {
 
     @Override
     protected void ocultarResultado() {
-        tarjeta.setVisible(false);
-        tarjeta.removeAll();
+        resultado.setVisible(false);
+        resultado.removeAll();
     }
 
     @Override

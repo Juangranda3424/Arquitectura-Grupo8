@@ -3,7 +3,8 @@ package ec.edu.monster.vista;
 /**
  * Textos de pantalla: los mismos valores en todos los clientes de EurekaBank (los define
  * {@code context/dominio/ESPECIFICACION_CLIENTES.md}, §8). El usuario ve siempre mensajes, nunca códigos.
- * Copia de los compartidos de la consola, sin lo propio de ella (OPCION, PULSE_ENTER, PORTADA), más los botones de los clientes gráficos.
+ * Copia de los compartidos de la consola, sin lo propio de ella (OPCION, PULSE_ENTER, PORTADA), más los botones de los
+ * clientes gráficos y los textos de la identidad del Grupo 8 (S8).
  * Los mensajes del servidor no están aquí: se muestran tal cual llegan.
  */
 public final class Textos {
@@ -23,6 +24,18 @@ public final class Textos {
     public static final String SESION_NO_VALIDA = "Su sesión ya no es válida, inicie sesión nuevamente";
     private static final String CAMPO_OBLIGATORIO = "El campo %s es obligatorio";
 
+    // ---------------------------------------------------------------- identidad del Grupo 8 (S8)
+    public static final String SUBTITULO_MARCA = "Grupo 8 · Arquitectura de Software";
+    public static final String MIEMBROS_GRUPO = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public static final String NRC = "NRC 36884";
+    public static final String ACERCA_DE = "Acerca de";
+    public static final String TEMA_CLARO = "Modo claro";
+    public static final String TEMA_OSCURO = "Modo oscuro";
+    public static final String SIN_SESION = "Sin sesión";
+    public static final String ROTULO_OPERACIONES = "OPERACIONES";
+    public static final String TITULAR_ACCESO = "Iniciar sesión";
+    public static final String SUBTITULO_LOGIN = "Acceso de empleados";
+
     // ---------------------------------------------------------------- login y menú
     public static final String TITULO_LOGIN = "EUREKABANK";
     public static final String USUARIO = "Usuario";
@@ -39,6 +52,27 @@ public final class Textos {
     public static final String OPCION_RETIRO = "Retiro";
     public static final String OPCION_TRANSFERENCIA = "Transferencia";
     public static final String OPCION_MOVIMIENTOS = "Consultar movimientos";
+
+    public static final String NAV_PANEL = "Panel";
+    public static final String SUBTITULO_PANEL = "Resumen de la sesión y operaciones disponibles";
+    public static final String SUBTITULO_DEPOSITO = "Registra un ingreso en una cuenta";
+    public static final String SUBTITULO_RETIRO = "Registra una salida de una cuenta";
+    public static final String SUBTITULO_TRANSFERENCIA = "Mueve un importe entre dos cuentas";
+    public static final String SUBTITULO_MOVIMIENTOS = "Historial de movimientos de una cuenta";
+    public static final String DESCRIPCION_DEPOSITO = "Ingresa dinero a una cuenta";
+    public static final String DESCRIPCION_RETIRO = "Retira dinero de una cuenta";
+    public static final String DESCRIPCION_TRANSFERENCIA = "Pasa un importe entre cuentas";
+    public static final String DESCRIPCION_MOVIMIENTOS = "Consulta el historial de una cuenta";
+
+    public static final String KPI_OPERACIONES = "Operaciones";
+    public static final String KPI_OPERACIONES_VALOR = "4";
+    public static final String KPI_OPERACIONES_DETALLE = "Depósito · Retiro · Transferencia · Movimientos";
+    public static final String KPI_CONEXION = "Conexión";
+    public static final String KPI_CONEXION_VALOR = "SOAP";
+    public static final String KPI_CONEXION_DETALLE = "Servicios de EurekaBank";
+    public static final String KPI_SESION = "Sesión";
+    public static final String KPI_SESION_VALOR = "Activa";
+    public static final String KPI_SESION_DETALLE = "Empleado autenticado";
 
     // ---------------------------------------------------------------- operaciones
     public static final String TITULO_DEPOSITO = "Depósito";
