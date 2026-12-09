@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Una cuenta de «Mis cuentas» (fila de la tabla del web): número y saldo, tipo y estado, y enlace a sus movimientos. -->
+<!-- Una cuenta de «Mis cuentas» (S8): número y saldo, tipo y estado, y enlace a sus movimientos. Tarjeta de radio 16. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/m_panel"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,6 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:textColor="@color/m_primario"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -42,7 +43,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
         android:minHeight="44dp"
-        android:textSize="14sp" />
+        android:textSize="13sp" />
 </LinearLayout>

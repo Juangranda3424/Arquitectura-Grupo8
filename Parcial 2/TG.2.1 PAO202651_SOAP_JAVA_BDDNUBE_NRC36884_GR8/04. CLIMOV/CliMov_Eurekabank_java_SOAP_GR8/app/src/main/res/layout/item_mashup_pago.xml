@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:background="@drawable/m_panel"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -37,10 +37,12 @@
 
     <TextView
         android:id="@+id/txtEstado"
-        style="@style/Mashup.TextoSecundario"
-        android:layout_width="match_parent"
+        style="@style/Mashup.Pildora"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp" />
+        android:layout_marginTop="6dp"
+        android:background="@drawable/pildora_primaria"
+        android:textColor="@color/m_primario" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnVer"

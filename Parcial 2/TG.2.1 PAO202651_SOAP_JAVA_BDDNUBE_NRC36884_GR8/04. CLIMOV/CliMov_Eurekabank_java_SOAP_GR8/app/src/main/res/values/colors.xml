@@ -1,23 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tokens de CLIENT_STYLES.md (presentacion oscura). -->
+<!--
+  Identidad compartida del Grupo 8 (S8): paleta MODO CLARO «fintech moderna» (índigo/violeta).
+  Los nombres se mantienen porque los usan los estilos, los drawables y las clases de vista; values-night/colors.xml
+  trae los mismos nombres con los valores del modo oscuro, de modo que todo el cliente cambia con el tema.
+-->
 <resources>
-    <color name="fondo">#FF111E2F</color>
-    <color name="panel_sobre_imagen">#99000000</color>
-    <color name="texto">#FFF1F5F9</color>
-    <color name="acento">#FF0EA5E9</color>
-    <color name="primario">#FF0369A1</color>
-    <color name="primario_presionado">#FF075985</color>
-    <color name="secundario">#FF475569</color>
-    <color name="secundario_presionado">#FF334155</color>
+    <!-- Superficies y texto -->
+    <color name="fondo">#FFF5F7FB</color>
+    <color name="superficie">#FFFFFFFF</color>
+    <color name="superficie_2">#FFEEF0F7</color>
+    <color name="borde">#FFE2E8F0</color>
+    <color name="texto">#FF0F172A</color>
+    <color name="texto_secundario">#FF64748B</color>
+    <color name="panel_sobre_imagen">#FFFFFFFF</color>
+
+    <!-- Marca: índigo → violeta -->
+    <color name="primario">#FF4F46E5</color>
+    <color name="primario_presionado">#FF4338CA</color>
+    <color name="acento">#FF7C3AED</color>
+    <color name="degradado_inicio">#FF4F46E5</color>
+    <color name="degradado_fin">#FF7C3AED</color>
+    <color name="sobre_degradado">#FFFFFFFF</color>
+
+    <!-- Acciones -->
     <color name="sobre_accion">#FFFFFFFF</color>
+    <color name="secundario">#FFEEF0F7</color>
+    <color name="secundario_presionado">#FFE2E8F0</color>
+    <color name="foco">#FF4F46E5</color>
+
+    <!-- Campos -->
     <color name="campo_fondo">#FFFFFFFF</color>
     <color name="campo_texto">#FF0F172A</color>
     <color name="campo_placeholder">#FF64748B</color>
-    <color name="texto_secundario">#FF94A3B8</color>
-    <color name="error">#FFF87171</color>
-    <color name="exito">#FF4ADE80</color>
-    <color name="error_claro">#FFB91C1C</color>
-    <color name="exito_claro">#FF15803D</color>
-    <color name="divisor_tarjeta">#FFCBD5E1</color>
-    <color name="contorno_tarjeta">#800369A1</color>
+
+    <!-- Semánticos -->
+    <color name="error">#FFEF4444</color>
+    <color name="error_claro">#FFDC2626</color>
+    <color name="exito">#FF10B981</color>
+    <color name="exito_claro">#FF059669</color>
+    <color name="advertencia">#FFF59E0B</color>
+
+    <!-- Tarjetas -->
+    <color name="divisor_tarjeta">#FFE2E8F0</color>
+    <color name="contorno_tarjeta">#1F4F46E5</color>
 </resources>

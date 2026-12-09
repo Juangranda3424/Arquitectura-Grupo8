@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Marca del Grupo 8 (S8): monograma «E» blanco sobre un cuadrado redondeado con degradado índigo -> violeta. Vectorial,
+  sin mapas de bits; se usa en el login, la barra superior, el panel lateral y los encabezados.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M12,2H36A10,10 0 0 1 46,12V36A10,10 0 0 1 36,46H12A10,10 0 0 1 2,36V12A10,10 0 0 1 12,2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="46"
+                android:endY="46"
+                android:startX="2"
+                android:startY="2"
+                android:type="linear">
+                <item
+                    android:color="#FF4F46E5"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF7C3AED"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16,14H32V18.5H21V21.5H29.5V25.5H21V29.5H32V34H16Z" />
+</vector>

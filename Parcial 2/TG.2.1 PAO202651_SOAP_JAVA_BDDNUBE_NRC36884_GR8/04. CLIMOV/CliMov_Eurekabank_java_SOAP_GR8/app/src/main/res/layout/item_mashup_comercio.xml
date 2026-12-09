@@ -8,7 +8,7 @@
     android:layout_height="wrap_content"
     android:background="@drawable/m_panel"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,10 +25,12 @@
 
         <TextView
             android:id="@+id/txtEstado"
-            style="@style/Mashup.TextoSecundario"
+            style="@style/Mashup.Pildora"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp" />
+            android:layout_marginStart="12dp"
+            android:background="@drawable/pildora_neutra"
+            android:textColor="@color/m_texto_sec" />
     </LinearLayout>
 
     <TextView

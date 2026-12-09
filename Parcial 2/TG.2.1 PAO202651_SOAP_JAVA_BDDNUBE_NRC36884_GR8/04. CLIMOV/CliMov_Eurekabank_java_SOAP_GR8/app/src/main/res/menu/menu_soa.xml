@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opciones del panel de navegación lateral del cliente SOA (S8). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/navDeposito"
+            android:icon="@drawable/ic_m_coins"
+            android:title="@string/menu_deposito" />
+        <item
+            android:id="@+id/navRetiro"
+            android:icon="@drawable/ic_m_wallet"
+            android:title="@string/menu_retiro" />
+        <item
+            android:id="@+id/navTransferencia"
+            android:icon="@drawable/ic_m_arrow_left_right"
+            android:title="@string/menu_transferencia" />
+        <item
+            android:id="@+id/navMovimientos"
+            android:icon="@drawable/ic_m_history"
+            android:title="@string/menu_movimientos" />
+    </group>
+
+    <item
+        android:id="@+id/navSalir"
+        android:icon="@drawable/ic_m_log_out"
+        android:title="@string/menu_salir" />
+</menu>

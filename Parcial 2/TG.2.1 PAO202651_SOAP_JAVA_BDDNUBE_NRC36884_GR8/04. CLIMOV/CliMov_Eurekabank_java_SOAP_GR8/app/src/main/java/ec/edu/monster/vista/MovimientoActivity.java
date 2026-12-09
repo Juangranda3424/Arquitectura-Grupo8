@@ -27,6 +27,7 @@ public class MovimientoActivity extends OperacionActivity {
         }
         binding = ActivityMovimientoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        instalarBarra(binding.barra);
 
         binding.txtTitulo.setText(Textos.TITULO_MOVIMIENTOS);
         binding.lblCuenta.setText(Textos.CODIGO_CUENTA);

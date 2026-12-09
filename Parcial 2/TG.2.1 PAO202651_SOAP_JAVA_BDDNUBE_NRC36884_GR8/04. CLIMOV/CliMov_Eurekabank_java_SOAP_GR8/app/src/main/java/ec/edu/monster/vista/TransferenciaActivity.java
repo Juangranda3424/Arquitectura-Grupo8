@@ -24,6 +24,7 @@ public class TransferenciaActivity extends OperacionActivity {
         }
         binding = ActivityTransferenciaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        instalarBarra(binding.barra);
 
         binding.txtTitulo.setText(Textos.TITULO_TRANSFERENCIA);
         binding.lblOrigen.setText(Textos.CUENTA_ORIGEN);

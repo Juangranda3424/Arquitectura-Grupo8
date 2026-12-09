@@ -19,6 +19,7 @@ import ec.edu.monster.servicios.MovimientoServicio;
 import ec.edu.monster.ws.AutenticacionClienteWS;
 import ec.edu.monster.ws.ReporteClienteWS;
 import ec.edu.monster.ws.TransaccionClienteWS;
+import ec.edu.monster.vista.TemaApp;
 
 /**
  * Punto de composición: crea UNA {@link Sesion}, los tres clientes SOAP y los tres servicios por proceso (más los del Mashup, con su propia sesión) y los comparte
@@ -35,6 +36,8 @@ public class AplicacionCliente extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        // Identidad visual (S8): el modo claro/oscuro elegido se aplica antes de crear cualquier pantalla.
+        TemaApp.aplicar(this);
         Sesion sesion = new Sesion();
         AutenticacionServicio autenticacion = new AutenticacionServicio(
                 new AutenticacionClienteWS(getString(R.string.url_autenticacion)), sesion);

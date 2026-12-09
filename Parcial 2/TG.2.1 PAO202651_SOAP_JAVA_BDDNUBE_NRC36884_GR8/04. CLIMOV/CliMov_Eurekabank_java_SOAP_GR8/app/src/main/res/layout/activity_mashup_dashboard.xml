@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Panel principal del Mashup (dashboard.jsp del Mashup web): barra superior, encabezado, bienvenida y la cuadrícula de
-  módulos (una columna en teléfono, dos en pantallas anchas). Los botones los agrega la actividad según el rol.
+  Panel principal del Mashup (S8): panel de navegación lateral con los módulos del rol, barra superior con marca, tarjeta
+  KPI con la bienvenida y la cuadrícula de módulos como tarjetas (una columna en teléfono, dos en pantallas anchas).
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.25"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:src="@drawable/fondo_app" />
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
         android:orientation="vertical">
 
         <include
@@ -41,28 +33,63 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/txtEncabezado"
-                    style="@style/Mashup.Encabezado"
+                <LinearLayout
+                    style="@style/Mashup.Panel.Kpi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:drawableStartCompat="@drawable/ic_m_layout_dashboard"
-                    app:drawableTint="@color/m_primario" />
+                    android:elevation="6dp">
+
+                    <TextView
+                        android:id="@+id/txtEncabezado"
+                        style="@style/Mashup.Kpi.Titulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="10dp"
+                        app:drawableStartCompat="@drawable/ic_m_layout_dashboard"
+                        app:drawableTint="@color/m_sobre_degradado" />
+
+                    <TextView
+                        android:id="@+id/txtBienvenida"
+                        style="@style/Mashup.Kpi.Texto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/txtBienvenida"
-                    style="@style/Mashup.Texto"
+                    android:id="@+id/txtSeccion"
+                    style="@style/Mashup.Seccion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp" />
+                    android:layout_marginTop="20dp"
+                    android:text="@string/menu_operaciones" />
 
                 <GridLayout
                     android:id="@+id/gridOpciones"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="4dp"
                     android:columnCount="1" />
+
+                <TextView
+                    android:id="@+id/txtPie"
+                    style="@style/Mashup.Marca.Subtitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center" />
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
-</FrameLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navegacionLateral"
+        android:layout_width="304dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@drawable/barra_lateral"
+        android:fitsSystemWindows="true"
+        app:headerLayout="@layout/nav_cabecera"
+        app:itemIconTint="@color/m_primario"
+        app:itemTextColor="@color/m_texto" />
+</androidx.drawerlayout.widget.DrawerLayout>

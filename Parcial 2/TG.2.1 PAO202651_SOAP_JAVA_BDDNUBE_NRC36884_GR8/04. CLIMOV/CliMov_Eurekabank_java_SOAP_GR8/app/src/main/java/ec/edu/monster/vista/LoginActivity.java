@@ -34,6 +34,9 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.txtTitulo.setText(Textos.TITULO_LOGIN);
+        binding.txtSubtitulo.setText(Textos.SUBTITULO_GRUPO);
+        binding.txtIntegrantes.setText(Textos.INTEGRANTES);
+        TemaApp.instalar(binding.btnTema);
         binding.lblUsuario.setText(Textos.USUARIO);
         binding.lblClave.setText(Textos.CLAVE);
         binding.btnIniciarSesion.setText(Textos.INICIAR_SESION);

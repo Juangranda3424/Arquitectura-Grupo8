@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Tokens del Mashup (tema CLARO), los mismos del Mashup web (recursos/mashup/css/estilos.css).
-  Paleta Color Hunt #F8FAFC, #D9EAFD, #BCCCDC y #9AA6B2: muy clara, por eso solo se usa para fondos, barra, bordes y
-  estados deshabilitados. El texto, los botones y el borde de los campos son tonos derivados del mismo matiz.
-  Prefijo m_ para no mezclarlos con los tokens oscuros del SOA (colors.xml).
+  Tokens del Mashup, alineados a la identidad compartida del Grupo 8 (S8). El prefijo m_ se conserva para no mezclarlos
+  con los del SOA (colors.xml); ambos conjuntos comparten la misma paleta y values-night/colors_mashup.xml trae el modo oscuro.
 -->
 <resources>
-    <color name="m_fondo">#FFF8FAFC</color>
+    <color name="m_fondo">#FFF5F7FB</color>
     <color name="m_superficie">#FFFFFFFF</color>
-    <color name="m_barra">#FFD9EAFD</color>
-    <color name="m_deshabilitado">#FF9AA6B2</color>
-    <color name="m_texto">#FF172430</color>
-    <color name="m_texto_sec">#FF495765</color>
-    <color name="m_borde">#FFBCCCDC</color>
-    <color name="m_error">#FFB91C1C</color>
-    <color name="m_exito">#FF15803D</color>
-    <color name="m_primario">#FF264C73</color>
-    <color name="m_primario_p">#FF1C3B59</color>
-    <color name="m_secundario">#FF475766</color>
-    <color name="m_secundario_p">#FF354250</color>
+    <color name="m_barra">#FFFFFFFF</color>
+    <color name="m_deshabilitado">#FFCBD5E1</color>
+    <color name="m_texto">#FF0F172A</color>
+    <color name="m_texto_sec">#FF64748B</color>
+    <color name="m_borde">#FFE2E8F0</color>
+    <color name="m_error">#FFDC2626</color>
+    <color name="m_exito">#FF059669</color>
+    <color name="m_primario">#FF4F46E5</color>
+    <color name="m_primario_p">#FF4338CA</color>
+    <color name="m_secundario">#FFEEF0F7</color>
+    <color name="m_secundario_p">#FFE2E8F0</color>
     <color name="m_sobre_accion">#FFFFFFFF</color>
+    <color name="m_acento">#FF7C3AED</color>
     <color name="m_campo_fondo">#FFFFFFFF</color>
-    <color name="m_campo_texto">#FF172430</color>
-    <color name="m_campo_borde">#FF677583</color>
+    <color name="m_campo_texto">#FF0F172A</color>
+    <color name="m_campo_borde">#FFCBD5E1</color>
+    <color name="m_degradado_inicio">#FF4F46E5</color>
+    <color name="m_degradado_fin">#FF7C3AED</color>
+    <color name="m_sobre_degradado">#FFFFFFFF</color>
 </resources>

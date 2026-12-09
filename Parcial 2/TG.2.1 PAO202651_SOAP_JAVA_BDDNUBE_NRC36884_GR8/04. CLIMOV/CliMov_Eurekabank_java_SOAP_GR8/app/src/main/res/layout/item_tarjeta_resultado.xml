@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de resultado (docs/PANTALLAS.md 2.1): titulo centrado, monto con signo, variacion, divisor y pie. -->
+<!-- Tarjeta de resultado (S8): título, monto con signo, variación, divisor y pie. Radio 16 y contorno índigo suave. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/tarjeta_resultado_fondo"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="18dp">
 
     <TextView
         android:id="@+id/txtTitulo"
@@ -18,7 +18,7 @@
         style="@style/Tarjeta.Monto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="6dp" />
 
     <TextView
         android:id="@+id/txtVariacion"

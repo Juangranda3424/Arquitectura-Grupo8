@@ -29,9 +29,12 @@ final class ListaMovimientos {
             ItemMovimientoBinding b = ItemMovimientoBinding.inflate(inflador, contenedor, false);
             b.txtNumero.setText(Textos.numeroMovimientoItem(f.numero));
             b.txtImporte.setText(Formato.moneda(f.importe));
+            boolean ingreso = "INGRESO".equalsIgnoreCase(f.accion);
             b.txtAccion.setText(Formato.accion(f.accion));
+            // Acción como píldora: verde si es ingreso, roja si es salida (S8).
+            b.txtAccion.setBackgroundResource(ingreso ? R.drawable.pildora_exito : R.drawable.pildora_error);
             b.txtAccion.setTextColor(ContextCompat.getColor(contenedor.getContext(),
-                    "INGRESO".equalsIgnoreCase(f.accion) ? R.color.exito : R.color.error));
+                    ingreso ? R.color.exito_claro : R.color.error_claro));
             b.txtTipo.setText(f.tipo);
             b.txtFechaEmpleado.setText(Textos.fechaEmpleado(Formato.fecha(f.fecha), f.empleado));
             boolean hayReferencia = f.cuentaReferencia != null && !f.cuentaReferencia.isEmpty();

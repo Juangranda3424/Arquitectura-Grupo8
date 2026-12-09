@@ -13,6 +13,14 @@ public final class Textos {
 
     // ---------------------------------------------------------------- generales
     public static final String NOMBRE_APLICACION = "EurekaBank";
+    /** Identidad compartida del Grupo 8 (S8): subtítulo de la marca. */
+    public static final String SUBTITULO_GRUPO = "Grupo 8 · Arquitectura de Software";
+    /** Identidad compartida del Grupo 8 (S8): integrantes, en el acceso, el panel lateral y el pie. */
+    public static final String INTEGRANTES = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    /** Encabezado de la sección de operaciones del menú. */
+    public static final String OPERACIONES = "Operaciones";
+    /** Texto de la tarjeta KPI del menú. */
+    public static final String SESION_ACTIVA = "Sesión activa · EurekaBank";
     public static final String CANCELAR = "Cancelar";
     public static final String SALIR = "Salir";
     public static final String PROCESANDO = "Procesando…";

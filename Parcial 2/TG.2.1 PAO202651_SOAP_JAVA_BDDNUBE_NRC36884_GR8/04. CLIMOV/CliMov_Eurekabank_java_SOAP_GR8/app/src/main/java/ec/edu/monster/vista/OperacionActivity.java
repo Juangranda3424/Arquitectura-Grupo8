@@ -12,6 +12,7 @@ import ec.edu.monster.controlador.ControladorBase;
 import ec.edu.monster.controlador.DatosOperacion;
 import ec.edu.monster.controlador.FabricaControladores;
 import ec.edu.monster.controlador.OperacionControlador;
+import ec.edu.monster.databinding.BarraSoaBinding;
 import ec.edu.monster.databinding.ZonaEstadoBinding;
 
 import java.util.Collections;
@@ -76,6 +77,12 @@ abstract class OperacionActivity extends AppCompatActivity {
                 cancelar();
             }
         });
+    }
+
+    /** Barra superior común (S8): marca del Grupo 8 y el interruptor de tema claro/oscuro. */
+    protected final void instalarBarra(BarraSoaBinding barra) {
+        MarcaEureka.textos(barra.txtMarca, barra.txtSubtitulo);
+        MarcaEureka.tema(barra.btnTema);
     }
 
     /**

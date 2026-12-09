@@ -34,6 +34,7 @@ abstract class CuentaActivity extends OperacionActivity {
         }
         binding = ActivityCuentaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        instalarBarra(binding.barra);
 
         binding.txtTitulo.setText(titulo());
         binding.lblCuenta.setText(Textos.CODIGO_CUENTA);

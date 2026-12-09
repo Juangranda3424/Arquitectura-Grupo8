@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Píldora de marca: fondo índigo translúcido y radio completo (S8). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#264F46E5" />
+    <corners android:radius="100dp" />
+</shape>

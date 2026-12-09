@@ -76,3 +76,4 @@ docs/
 
 # Group 8: version project READMEs
 !README.md
+!gradle-wrapper.jar

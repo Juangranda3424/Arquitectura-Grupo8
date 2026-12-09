@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tema del cliente SOA (S8): Material3 DayNight, sin barra de acción. Los colores salen de values/colors.xml y, en modo
+  oscuro, de values-night/colors.xml; así el mismo tema sirve para claro y oscuro y el interruptor de tema solo cambia
+  el modo de noche de AppCompat.
+-->
 <resources>
 
-    <style name="Theme.ClienteSoap" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.ClienteSoap" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primario</item>
         <item name="colorOnPrimary">@color/sobre_accion</item>
+        <item name="colorSecondary">@color/acento</item>
+        <item name="colorOnSecondary">@color/sobre_accion</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorSurfaceVariant">@color/superficie_2</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorOutline">@color/borde</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/fondo</item>
         <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">@bool/barra_estado_clara</item>
+        <item name="android:textColorPrimary">@color/texto</item>
+        <item name="android:textColorSecondary">@color/texto_secundario</item>
     </style>
 </resources>
