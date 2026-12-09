@@ -7,7 +7,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- * Entrega conexiones abiertas a la base de datos eurekabank.
+ * Entrega conexiones abiertas a la base de datos eurekabank_tg21.
  * La URL, el usuario y la contraseña salen del archivo {@code .env} (ver {@link ConfiguracionBD}), que es
  * el mismo que usa la capa JPA del Mashup. Cada operación pide su propia conexión y quien la pide la cierra.
  */
@@ -26,8 +26,7 @@ public class AccesoDB {
             throw new SQLException("No se encontró el driver JDBC de MySQL", e);
         }
         // Parámetros propios de la capa SOA: zona horaria UTC y tiempo máximo de conexión
-        String url = ConfiguracionBD.conParametros(ConfiguracionBD.url(),
-                "serverTimezone=UTC", "connectTimeout=10000");
+        String url = ConfiguracionBD.urlParaElDriver("serverTimezone=UTC", "connectTimeout=10000");
         return DriverManager.getConnection(url, ConfiguracionBD.usuario(), ConfiguracionBD.clave());
     }
 }

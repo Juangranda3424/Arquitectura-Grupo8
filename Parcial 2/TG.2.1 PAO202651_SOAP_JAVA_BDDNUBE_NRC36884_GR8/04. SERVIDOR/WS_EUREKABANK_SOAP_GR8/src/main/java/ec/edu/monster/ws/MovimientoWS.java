@@ -29,6 +29,17 @@ public class MovimientoWS {
         this.controlador = controlador;
     }
 
+    /**
+     * El contenedor inyecta el campo; el runtime JAX-WS del perfil {@code run} instancia el endpoint sin CDI,
+     * así que en ese caso el controlador se le pide al contenedor (ver {@link ContenedorCDI}).
+     */
+    private MovimientoControlador controlador() {
+        if (controlador == null) {
+            controlador = ContenedorCDI.resolver(MovimientoControlador.class);
+        }
+        return controlador;
+    }
+
     @WebMethod(operationName = "obtenerMovimientos",
             action = ConvencionSoap.ACCION_REPORTE + "obtenerMovimientos")
     @WebResult(name = ConvencionSoap.RETORNO, targetNamespace = ConvencionSoap.TNS)
@@ -37,6 +48,6 @@ public class MovimientoWS {
             @WebParam(name = "usuarioEmpleado", targetNamespace = ConvencionSoap.TNS) String usuarioEmpleado,
             @WebParam(name = "claveEmpleado", targetNamespace = ConvencionSoap.TNS) String claveEmpleado) {
         return MovimientoMapeador.aRespuestaMovimientos(
-                controlador.obtenerMovimientos(codigoCuenta, usuarioEmpleado, claveEmpleado));
+                controlador().obtenerMovimientos(codigoCuenta, usuarioEmpleado, claveEmpleado));
     }
 }

@@ -31,6 +31,17 @@ public class CuentaWS {
         this.controlador = controlador;
     }
 
+    /**
+     * El contenedor inyecta el campo; el runtime JAX-WS del perfil {@code run} instancia el endpoint sin CDI,
+     * así que en ese caso el controlador se le pide al contenedor (ver {@link ContenedorCDI}).
+     */
+    private CuentaControlador controlador() {
+        if (controlador == null) {
+            controlador = ContenedorCDI.resolver(CuentaControlador.class);
+        }
+        return controlador;
+    }
+
     @WebMethod(operationName = "realizarDeposito",
             action = ConvencionSoap.ACCION_TRANSACCION + "realizarDeposito")
     @WebResult(name = ConvencionSoap.RETORNO, targetNamespace = ConvencionSoap.TNS)
@@ -40,7 +51,7 @@ public class CuentaWS {
             @WebParam(name = "usuarioEmpleado", targetNamespace = ConvencionSoap.TNS) String usuarioEmpleado,
             @WebParam(name = "claveEmpleado", targetNamespace = ConvencionSoap.TNS) String claveEmpleado) {
         return CuentaMapeador.aRespuestaDeposito(
-                controlador.depositar(codigoCuenta, importe, usuarioEmpleado, claveEmpleado));
+                controlador().depositar(codigoCuenta, importe, usuarioEmpleado, claveEmpleado));
     }
 
     @WebMethod(operationName = "realizarRetiro",
@@ -52,7 +63,7 @@ public class CuentaWS {
             @WebParam(name = "usuarioEmpleado", targetNamespace = ConvencionSoap.TNS) String usuarioEmpleado,
             @WebParam(name = "claveEmpleado", targetNamespace = ConvencionSoap.TNS) String claveEmpleado) {
         return CuentaMapeador.aRespuestaRetiro(
-                controlador.retirar(codigoCuenta, importe, usuarioEmpleado, claveEmpleado));
+                controlador().retirar(codigoCuenta, importe, usuarioEmpleado, claveEmpleado));
     }
 
     @WebMethod(operationName = "realizarTransferencia",
@@ -64,7 +75,7 @@ public class CuentaWS {
             @WebParam(name = "importe", targetNamespace = ConvencionSoap.TNS) String importe,
             @WebParam(name = "usuarioEmpleado", targetNamespace = ConvencionSoap.TNS) String usuarioEmpleado,
             @WebParam(name = "claveEmpleado", targetNamespace = ConvencionSoap.TNS) String claveEmpleado) {
-        return CuentaMapeador.aRespuestaTransferencia(controlador.transferir(cuentaOrigen, cuentaDestino,
+        return CuentaMapeador.aRespuestaTransferencia(controlador().transferir(cuentaOrigen, cuentaDestino,
                 importe, usuarioEmpleado, claveEmpleado));
     }
 }

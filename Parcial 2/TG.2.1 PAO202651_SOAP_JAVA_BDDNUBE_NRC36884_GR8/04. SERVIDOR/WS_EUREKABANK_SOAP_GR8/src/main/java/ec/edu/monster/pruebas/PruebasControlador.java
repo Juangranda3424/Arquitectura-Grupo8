@@ -70,7 +70,7 @@ public class PruebasControlador {
     /** Réplica de ControladorBaseTest.unaExcepcionInesperadaDevuelveErr500SinFiltrarDetallesInternos */
     private void unaExcepcionInesperadaDevuelveErr500SinFiltrarDetallesInternos() {
         preparar();
-        String detalleInterno = "Table 'eurekabank.cuenta' doesn't exist (usuario eureka)";
+        String detalleInterno = "Table 'eurekabank_tg21.cuenta' doesn't exist (usuario eureka)";
 
         Resultado<String> resultado = controlador.correr(() -> {
             throw new SQLException(detalleInterno);
@@ -79,7 +79,7 @@ public class PruebasControlador {
         igual(Resultado.Estado.ERROR, resultado.estado());
         igual("ERR-500", resultado.codigo());
         igual(CodigoError.ERR_500.getMensaje(), resultado.mensaje());
-        falso(resultado.mensaje().contains("eurekabank"), "el mensaje expone el detalle interno");
+        falso(resultado.mensaje().contains("eurekabank_tg21"), "el mensaje expone el detalle interno");
     }
 
     /** Réplica de ValidadorFormaTest.decimalPositivoRechazaMasDecimalesDeLosPermitidos */

@@ -1,5 +1,6 @@
 package ec.edu.monster.config;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -11,13 +12,32 @@ import java.util.Locale;
  *
  * <p>Variables: {@value #VARIABLE_URL} (URL JDBC sin usuario ni clave), {@value #VARIABLE_USUARIO} y
  * {@value #VARIABLE_CLAVE}. Cada capa añade a la URL los parámetros que necesita (por ejemplo la zona
- * horaria de la sesión), por eso el {@code .env} no debe llevar parámetros de zona horaria.
+ * horaria de la sesión), por eso el {@code .env} no debe llevar parámetros de zona horaria; las dos capas
+ * añaden además el almacén sin claves privadas que necesita el TLS del MySQL de AWS (ver
+ * {@link #PARAMETRO_ALMACEN_SIN_CLAVES}).
  */
 public final class ConfiguracionBD {
 
     public static final String VARIABLE_URL = "EUREKA_DB_URL";
     public static final String VARIABLE_USUARIO = "EUREKA_DB_USER";
     public static final String VARIABLE_CLAVE = "EUREKA_DB_PASSWORD";
+
+    /**
+     * Parámetro que le dice al driver qué almacén usar como certificado de cliente: el de autoridades del
+     * JDK, que no tiene claves privadas.
+     *
+     * <p>Hace falta porque el servidor de aplicaciones arranca con {@code javax.net.ssl.keyStore} apuntando
+     * al almacén del dominio y MySQL Connector/J, si no se le indica otro, lo usa también como certificado
+     * de cliente. El MySQL de AWS rechaza ese certificado en el saludo TLS ({@code unknown_ca}) y la
+     * conexión falla antes de autenticar. Con un almacén sin claves privadas el driver valida el
+     * certificado del servidor y no presenta ninguno propio.
+     */
+    public static final String PARAMETRO_ALMACEN_SIN_CLAVES = "clientCertificateKeyStoreUrl="
+            + Path.of(System.getProperty("java.home"), "lib", "security", "cacerts").toUri();
+
+    /** Clave del almacén de autoridades del JDK; el JDK la documenta como {@code changeit}. */
+    public static final String PARAMETRO_CLAVE_ALMACEN_SIN_CLAVES =
+            "clientCertificateKeyStorePassword=changeit";
 
     private static Entorno entorno;
 
@@ -53,6 +73,17 @@ public final class ConfiguracionBD {
 
     public static String clave() {
         return entorno().obligatorio(VARIABLE_CLAVE);
+    }
+
+    /**
+     * URL de la base lista para el driver: la del {@code .env} con los parámetros de la capa que la pide
+     * ({@code nombre=valor}) y los del almacén sin claves privadas (ver {@link #PARAMETRO_ALMACEN_SIN_CLAVES}).
+     */
+    public static String urlParaElDriver(String... parametrosDeLaCapa) {
+        List<String> todos = new ArrayList<>(List.of(parametrosDeLaCapa));
+        todos.add(PARAMETRO_ALMACEN_SIN_CLAVES);
+        todos.add(PARAMETRO_CLAVE_ALMACEN_SIN_CLAVES);
+        return conParametros(url(), todos.toArray(String[]::new));
     }
 
     /**

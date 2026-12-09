@@ -73,3 +73,6 @@ docs/
 # ==========================================
 ~$*
 *.~lock*#
+
+# Group 8: version project READMEs
+!README.md

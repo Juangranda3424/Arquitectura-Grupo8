@@ -28,7 +28,7 @@ public final class JpaUtil {
     private static synchronized EntityManagerFactory getFabrica() {
         if (fabrica == null || !fabrica.isOpen()) {
             fabrica = Persistence.createEntityManagerFactory("EurekaBankPU", Map.of(
-                    "jakarta.persistence.jdbc.url", ConfiguracionBD.conParametros(ConfiguracionBD.url(),
+                    "jakarta.persistence.jdbc.url", ConfiguracionBD.urlParaElDriver(
                             "connectionTimeZone=America/Guayaquil", "forceConnectionTimeZoneToSession=true"),
                     "jakarta.persistence.jdbc.user", ConfiguracionBD.usuario(),
                     "jakarta.persistence.jdbc.password", ConfiguracionBD.clave(),

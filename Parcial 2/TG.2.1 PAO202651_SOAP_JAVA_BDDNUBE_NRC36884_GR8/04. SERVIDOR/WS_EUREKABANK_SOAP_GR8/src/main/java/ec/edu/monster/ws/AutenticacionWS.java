@@ -29,11 +29,22 @@ public class AutenticacionWS {
         this.controlador = controlador;
     }
 
+    /**
+     * El contenedor inyecta el campo; el runtime JAX-WS del perfil {@code run} instancia el endpoint sin CDI,
+     * así que en ese caso el controlador se le pide al contenedor (ver {@link ContenedorCDI}).
+     */
+    private AutenticacionControlador controlador() {
+        if (controlador == null) {
+            controlador = ContenedorCDI.resolver(AutenticacionControlador.class);
+        }
+        return controlador;
+    }
+
     @WebMethod(operationName = "login", action = ConvencionSoap.ACCION_AUTENTICACION + "login")
     @WebResult(name = ConvencionSoap.RETORNO, targetNamespace = ConvencionSoap.TNS)
     public RespuestaLogin login(
             @WebParam(name = "usuario", targetNamespace = ConvencionSoap.TNS) String usuario,
             @WebParam(name = "clave", targetNamespace = ConvencionSoap.TNS) String clave) {
-        return AutenticacionMapeador.aRespuestaLogin(controlador.login(usuario, clave));
+        return AutenticacionMapeador.aRespuestaLogin(controlador().login(usuario, clave));
     }
 }

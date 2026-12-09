@@ -54,7 +54,7 @@ class ControladorBaseTest {
 
     @Test
     void unaExcepcionInesperadaDevuelveErr500SinFiltrarDetallesInternos() {
-        String detalleInterno = "Table 'eurekabank.cuenta' doesn't exist (usuario eureka)";
+        String detalleInterno = "Table 'eurekabank_tg21.cuenta' doesn't exist (usuario eureka)";
 
         Resultado<String> resultado = controlador.correr(() -> {
             throw new SQLException(detalleInterno);
@@ -63,7 +63,7 @@ class ControladorBaseTest {
         assertEquals(Resultado.Estado.ERROR, resultado.estado());
         assertEquals("ERR-500", resultado.codigo());
         assertEquals(CodigoError.ERR_500.getMensaje(), resultado.mensaje());
-        assertFalse(resultado.mensaje().contains("eurekabank"));
+        assertFalse(resultado.mensaje().contains("eurekabank_tg21"));
     }
 
     @Test
