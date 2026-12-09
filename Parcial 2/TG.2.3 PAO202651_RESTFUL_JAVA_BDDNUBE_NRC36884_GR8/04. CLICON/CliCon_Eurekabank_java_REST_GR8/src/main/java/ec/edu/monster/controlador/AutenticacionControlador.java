@@ -49,7 +49,7 @@ public class AutenticacionControlador extends ControladorBase {
 
     public Resultado cerrarSesion() {
         servicio.cerrarSesion();
-        vista.mostrar(Textos.SESION_CERRADA);
+        vista.mostrarExito(Textos.SESION_CERRADA);
         return Resultado.SESION_CERRADA;
     }
 

@@ -24,4 +24,12 @@ class TextosTest {
     void elSaludoLlevaElNombreYElPaternoEntreSignosDeExclamacion() {
         assertEquals("¡Hola de nuevo Carlos Alberto Romero!", Textos.saludo("Carlos Alberto", "Romero"));
     }
+
+    @Test
+    void laMarcaEsLaIdentidadCompartidaDelGrupoOcho() {
+        assertEquals("EUREKABANK · GRUPO 8", Textos.MARCA);
+        assertEquals("Grupo 8 · Arquitectura de Software", Textos.SUBTITULO);
+        assertEquals("Kevin Asmal · Josué Guallichico · Juan Granda", Textos.INTEGRANTES);
+        assertEquals("Cliente de consola · REST · Java", Textos.CLIENTE);
+    }
 }

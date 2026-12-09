@@ -4,7 +4,8 @@ import java.util.List;
 
 /**
  * Formularios y resultados de depósito, retiro y transferencia. Solo captura y dibuja: no valida ni decide.
- * Recibe y devuelve texto; los resultados llegan ya formateados por el controlador.
+ * Recibe y devuelve texto; los resultados llegan ya formateados por el controlador y se muestran como una ficha de
+ * recuadro verde con las etiquetas alineadas (identidad S8).
  */
 public class CuentaVista extends VistaBase {
 
@@ -26,11 +27,6 @@ public class CuentaVista extends VistaBase {
 
     /** Mensaje de éxito seguido de las líneas del resultado (cada una puede traer su propia sangría). */
     public void mostrarResultado(String mensaje, List<String> lineas) {
-        mostrar("");
-        mostrar(mensaje);
-        for (String linea : lineas) {
-            mostrar("  " + linea);
-        }
-        mostrar("");
+        Consola.ficha(Consola.simbolo("✔", "[OK]") + " " + mensaje, lineas);
     }
 }

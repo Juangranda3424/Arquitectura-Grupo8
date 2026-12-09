@@ -7,18 +7,31 @@ import java.util.Locale;
 
 /**
  * Textos de pantalla: los mismos valores en todos los clientes de EurekaBank (los define
- * {@code context/dominio/ESPECIFICACION_CLIENTES.md}, §8). El usuario ve siempre mensajes, nunca códigos.
- * Los mensajes del servidor no están aquí: se muestran tal cual llegan.
+ * {@code context/dominio/ESPECIFICACION_CLIENTES.md}, §8) con la identidad del Grupo 8 de la portada
+ * compartida S8. El usuario ve siempre mensajes, nunca códigos. Los mensajes del servidor no están aquí: se
+ * muestran tal cual llegan.
  */
 public final class Textos {
 
-    // ---------------------------------------------------------------- generales
+    // ---------------------------------------------------------------- marca (identidad compartida S8)
+    /** Cabecera de la aplicación en la consola: {@code EUREKABANK · GRUPO 8}. */
+    public static final String MARCA = "EUREKABANK · GRUPO 8";
     public static final String NOMBRE_APLICACION = "EurekaBank";
+    public static final String SUBTITULO = "Grupo 8 · Arquitectura de Software";
+    public static final String INTEGRANTES = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public static final String CLIENTE = "Cliente de consola · REST · Java";
+    public static final String TEMA = "Tema";
+    public static final String OPCION_TEMA = "Cambiar tema (claro/oscuro)";
+    public static final String AYUDA_COLOR = "Colores: EUREKA_COLOR=1 los activa y NO_COLOR=1 los apaga";
+
+    // ---------------------------------------------------------------- generales
     public static final String OPCION = "Opción";
+    public static final String OPCIONES = "Opciones";
     public static final String OPCION_INVALIDA = "Opción inválida";
     public static final String CANCELAR = "Cancelar";
     public static final String SALIR = "Salir";
     public static final String PULSE_ENTER = "Presione Enter para continuar";
+    public static final String AYUDA_MENU = "Escriba el número de la opción y presione Enter";
     public static final String PROCESANDO = "Procesando…";
     public static final String CONSULTANDO = "Consultando…";
     public static final String INICIANDO_SESION = "Iniciando sesión…";
@@ -26,32 +39,15 @@ public final class Textos {
     public static final String SESION_NO_VALIDA = "Su sesión ya no es válida, inicie sesión nuevamente";
     private static final String CAMPO_OBLIGATORIO = "El campo %s es obligatorio";
 
-    /**
-     * Arte ASCII que se muestra una sola vez al iniciar la aplicación
-     */
-    public static final String PORTADA = """
-         _____                                                                                                      _____ 
-        ( ___ )----------------------------------------------------------------------------------------------------( ___ )
-         |   |                                                                                                      |   | 
-         |   | $$$$$$$$\\ $$\\   $$\\ $$$$$$$\\  $$$$$$$$\\ $$\\   $$\\  $$$$$$\\  $$$$$$$\\   $$$$$$\\  $$\\   $$\\ $$\\   $$\\  |   | 
-         |   | $$  _____|$$ |  $$ |$$  __$$\\ $$  _____|$$ | $$  |$$  __$$\\ $$  __$$\\ $$  __$$\\ $$$\\  $$ |$$ | $$  | |   | 
-         |   | $$ |      $$ |  $$ |$$ |  $$ |$$ |      $$ |$$  / $$ /  $$ |$$ |  $$ |$$ /  $$ |$$$$\\ $$ |$$ |$$  /  |   | 
-         |   | $$$$$\\    $$ |  $$ |$$$$$$$  |$$$$$\\    $$$$$  /  $$$$$$$$ |$$$$$$$\\ |$$$$$$$$ |$$ $$\\$$ |$$$$$  /   |   | 
-         |   | $$  __|   $$ |  $$ |$$  __$$< $$  __|   $$  $$<   $$  __$$ |$$  __$$\\ $$  __$$ |$$ \\$$$$ |$$  $$<    |   | 
-         |   | $$ |      $$ |  $$ |$$ |  $$ |$$ |      $$ |\\$$\\  $$ |  $$ |$$ |  $$ |$$ |  $$ |$$ |\\$$$ |$$ |\\$$\\   |   | 
-         |   | $$$$$$$$\\ \\$$$$$$  |$$ |  $$ |$$$$$$$$\\ $$ | \\$$\\ $$ |  $$ |$$$$$$$  |$$ |  $$ |$$ | \\$$ |$$ | \\$$\\  |   | 
-         |   | \\________| \\______/ \\__|  \\__|\\________|\\__|  \\__|\\__|  \\__|\\_______/ \\__|  \\__|\\__|  \\__|\\__|  \\__| |   | 
-         |___|                                                                                                      |___| 
-        (_____)----------------------------------------------------------------------------------------------------(_____)
-            """;
-
     // ---------------------------------------------------------------- login y menú
     public static final String TITULO_LOGIN = "Inicio de sesión";
+    public static final String AYUDA_LOGIN = "Ingrese su usuario y clave de empleado";
     public static final String USUARIO = "Usuario";
     public static final String CLAVE = "Clave";
     public static final String INICIAR_SESION = "Iniciar sesión";
     public static final String CERRAR_SESION = "Cerrar sesión";
     public static final String SESION_CERRADA = "Sesión cerrada";
+    public static final String SESION_ACTIVA = "Sesión activa";
     private static final String SALUDO = "¡Hola de nuevo %s %s!";
 
     public static final String TITULO_MENU = "Menú principal";
