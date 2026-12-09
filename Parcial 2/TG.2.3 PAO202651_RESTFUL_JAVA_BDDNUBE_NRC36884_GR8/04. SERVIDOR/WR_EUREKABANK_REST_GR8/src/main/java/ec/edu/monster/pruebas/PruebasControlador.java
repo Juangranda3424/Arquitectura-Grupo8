@@ -70,7 +70,7 @@ public class PruebasControlador {
     /** Réplica de ControladorBaseTest.unaExcepcionInesperadaDevuelveErr500SinFiltrarDetallesInternos */
     private void unaExcepcionInesperadaDevuelveErr500SinFiltrarDetallesInternos() {
         preparar();
-        String detalleInterno = "Table 'eurekabank.cuenta' doesn't exist (usuario eureka)";
+        String detalleInterno = "Table 'eurekabank_tg23.cuenta' doesn't exist (usuario eureka)";
 
         Resultado<String> resultado = controlador.correr(() -> {
             throw new SQLException(detalleInterno);
