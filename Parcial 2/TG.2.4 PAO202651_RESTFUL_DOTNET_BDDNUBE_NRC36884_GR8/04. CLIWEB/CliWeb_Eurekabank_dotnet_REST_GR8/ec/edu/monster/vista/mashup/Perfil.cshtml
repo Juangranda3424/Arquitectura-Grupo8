@@ -1,0 +1,15 @@
+@model PerfilDto
+@{
+    ViewData["Titulo"] = "Mi perfil";
+    ViewData["Icono"] = "user";
+}
+<dl class="panel datos">
+    <dt>Nombre</dt>
+    <dd>@Model.NombreCompleto</dd>
+    <dt>Identificación</dt>
+    <dd>@Model.Identificacion</dd>
+    <dt>Correo</dt>
+    <dd>@Model.Correo</dd>
+    <dt>Teléfono</dt>
+    <dd>@(string.IsNullOrEmpty(Model.Telefono) ? "No registrado" : Model.Telefono)</dd>
+</dl>

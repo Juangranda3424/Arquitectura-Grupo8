@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.CampoTexto"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Name="Raiz">
+    <!-- Campo de texto (S8): el Entry de MAUI no tiene radio ni borde, así que va dentro de un Border de radio 10.
+         Foco: anillo índigo de 2; error: anillo de 2 en Error (lo fija el código con los colores del tema). -->
+    <Border x:Name="Marco"
+            BackgroundColor="{AppThemeBinding Light={StaticResource ClaroSuperficie2}, Dark={StaticResource OscuroSuperficie2}}"
+            Stroke="{AppThemeBinding Light={StaticResource ClaroBorde}, Dark={StaticResource OscuroBorde}}"
+            StrokeShape="RoundRectangle 10"
+            StrokeThickness="1"
+            Padding="12,0"
+            MinimumHeightRequest="46">
+        <Entry x:Name="Caja"
+               BackgroundColor="Transparent"
+               TextColor="{AppThemeBinding Light={StaticResource ClaroTexto}, Dark={StaticResource OscuroTexto}}"
+               PlaceholderColor="{AppThemeBinding Light={StaticResource ClaroTextoSecundario}, Dark={StaticResource OscuroTextoSecundario}}"
+               FontSize="15"
+               VerticalOptions="Center"
+               Text="{Binding Text, Source={x:Reference Raiz}}"
+               Placeholder="{Binding Placeholder, Source={x:Reference Raiz}}"
+               IsPassword="{Binding EsClave, Source={x:Reference Raiz}}"
+               Keyboard="{Binding Teclado, Source={x:Reference Raiz}}"
+               Focused="AlEnfocar"
+               Unfocused="AlDesenfocar" />
+    </Border>
+</ContentView>

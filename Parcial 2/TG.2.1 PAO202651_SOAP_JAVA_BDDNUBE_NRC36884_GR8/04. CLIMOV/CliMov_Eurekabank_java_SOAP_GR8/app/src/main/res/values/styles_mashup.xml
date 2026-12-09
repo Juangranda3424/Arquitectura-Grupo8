@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Componentes del Mashup con la identidad del Grupo 8 (S8): mismas tarjetas de radio 16, botones índigo, campos de radio
+  10 y textos de marca que el cliente SOA. Los layouts solo referencian estos estilos.
+-->
+<resources>
+
+    <!-- ============================================================ marca -->
+    <style name="Mashup.Barra" parent="">
+        <item name="android:background">@drawable/barra_superior</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Mashup.Marca" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Marca.Subtitulo" parent="">
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="Mashup.Marca.SobreDegradado" parent="">
+        <item name="android:textColor">@color/m_sobre_degradado</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Marca.Subtitulo.SobreDegradado" parent="">
+        <item name="android:alpha">0.9</item>
+        <item name="android:textColor">@color/m_sobre_degradado</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Mashup.Boton.Icono" parent="">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/m_texto_sec</item>
+    </style>
+
+    <style name="Mashup.Boton.Icono.SobreDegradado" parent="Mashup.Boton.Icono">
+        <item name="android:tint">@color/m_sobre_degradado</item>
+    </style>
+
+    <!-- ============================================================ botones -->
+    <style name="Mashup.Boton.Primario" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/m_sobre_accion</item>
+        <item name="backgroundTint">@color/m_boton_primario_fondo</item>
+        <item name="iconTint">@color/m_sobre_accion</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Secundario: contorneado en índigo, sin relleno. -->
+    <style name="Mashup.Boton.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/m_primario</item>
+        <item name="strokeColor">@color/m_primario</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="iconTint">@color/m_primario</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Opción del panel: tarjeta grande con el ícono encima del texto (.opcion). -->
+    <style name="Mashup.Boton.Opcion" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">104dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:gravity">center</item>
+        <item name="backgroundTint">@color/m_superficie</item>
+        <item name="strokeColor">@color/m_borde</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="iconTint">@color/m_primario</item>
+        <item name="iconGravity">top</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">30dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- ============================================================ tarjetas y paneles -->
+    <style name="Mashup.Panel" parent="">
+        <item name="android:background">@drawable/m_panel</item>
+        <item name="android:elevation">1dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Tarjeta KPI: degradado índigo → violeta con texto blanco. -->
+    <style name="Mashup.Panel.Kpi" parent="">
+        <item name="android:background">@drawable/fondo_degradado</item>
+        <item name="android:elevation">6dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">20dp</item>
+    </style>
+
+    <style name="Mashup.Kpi.Titulo" parent="">
+        <item name="android:textColor">@color/m_sobre_degradado</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Kpi.Texto" parent="">
+        <item name="android:alpha">0.9</item>
+        <item name="android:textColor">@color/m_sobre_degradado</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Encabezado de pantalla (.encabezado): panel con ícono y título grande. -->
+    <style name="Mashup.Encabezado" parent="Mashup.Panel">
+        <item name="android:drawablePadding">12dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ============================================================ textos -->
+    <style name="Mashup.Etiqueta" parent="">
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Texto" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Mashup.TextoSecundario" parent="">
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Mashup.Estado.Indicador" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Mashup.Mensaje" parent="">
+        <item name="android:background">@drawable/m_mensaje_exito</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Título de sección (.titulo-seccion). -->
+    <style name="Mashup.Seccion" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ============================================================ formularios -->
+    <style name="Mashup.Campo" parent="">
+        <item name="android:background">@drawable/m_campo</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">@color/m_campo_texto</item>
+        <item name="android:textColorHint">@color/m_campo_borde</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Selector (select.campo del web): campo con la flecha a la derecha. -->
+    <style name="Mashup.Selector" parent="">
+        <item name="android:background">@drawable/m_spinner</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingEnd">28dp</item>
+    </style>
+
+    <!-- ============================================================ tarjeta de resultado -->
+    <style name="Mashup.Tarjeta.Titulo" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Mashup.Tarjeta.Monto" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Tarjeta.Texto" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Mashup.Tarjeta.Pie" parent="">
+        <item name="android:gravity">end</item>
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- ============================================================ datos de detalle -->
+    <style name="Mashup.Dato.Etiqueta" parent="">
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Dato.Valor" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- ============================================================ píldoras de estado -->
+    <style name="Mashup.Pildora" parent="">
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

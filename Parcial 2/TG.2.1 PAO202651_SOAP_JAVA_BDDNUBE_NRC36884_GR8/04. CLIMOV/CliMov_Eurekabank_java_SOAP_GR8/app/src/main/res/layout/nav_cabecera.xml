@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cabecera del panel de navegación lateral (S8): logo vectorial, marca, grupo e integrantes sobre el degradado índigo.
+  Los textos los pone MarcaEureka desde vista/Textos.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/fondo_degradado"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <ImageView
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_marca_eureka" />
+
+    <TextView
+        android:id="@+id/txtMarcaCabecera"
+        style="@style/Marca.SobreDegradado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/txtSubtituloCabecera"
+        style="@style/Marca.Subtitulo.SobreDegradado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" />
+
+    <TextView
+        android:id="@+id/txtIntegrantesCabecera"
+        style="@style/Marca.Integrantes.SobreDegradado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" />
+</LinearLayout>

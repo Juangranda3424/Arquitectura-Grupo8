@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      URL base COMPLETA de la API REST de EurekaBank (R1): host, puerto, contexto y prefijo "api", con "/" final.
+      Servidor Payara local (WR_EUREKABANK_REST_GR8). 10.0.2.2 es la PC anfitriona vista desde el emulador.
+      AplicacionCliente la entrega a ConfiguracionApi al arrancar.
+    -->
+    <string name="url_base_api" translatable="false">http://10.0.2.2:8080/WR_EUREKABANK_REST_GR8/api/</string>
+</resources>

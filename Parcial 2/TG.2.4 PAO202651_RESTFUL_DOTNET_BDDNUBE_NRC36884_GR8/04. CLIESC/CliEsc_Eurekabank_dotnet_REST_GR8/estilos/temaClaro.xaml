@@ -1,0 +1,106 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <!-- Tema claro de la identidad compartida Grupo 8 (§S8): índigo/violeta sobre fondo claro.
+         Este diccionario y temaOscuro.xaml declaran EXACTAMENTE las mismas claves: Tema los intercambia en caliente
+         dentro de Application.Current.Resources.MergedDictionaries, por eso todo lo que los consume usa
+         DynamicResource. Aquí solo hay colores, medidas y tipografía: los estilos están en controles.xaml. -->
+
+    <!-- Paleta (§S8) -->
+    <SolidColorBrush x:Key="Fondo" Color="#F5F7FB" />
+    <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Superficie2" Color="#EEF0F7" />
+    <SolidColorBrush x:Key="Texto" Color="#0F172A" />
+    <SolidColorBrush x:Key="TextoSecundario" Color="#64748B" />
+    <SolidColorBrush x:Key="Borde" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="BordeFuerte" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="Divisor" Color="#E2E8F0" />
+
+    <!-- Marca y acción -->
+    <SolidColorBrush x:Key="Primario" Color="#4F46E5" />
+    <SolidColorBrush x:Key="PrimarioPresionado" Color="#4338CA" />
+    <SolidColorBrush x:Key="PrimarioSuave" Color="#EEF2FF" />
+    <SolidColorBrush x:Key="Acento" Color="#7C3AED" />
+    <SolidColorBrush x:Key="SobreAccion" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Foco" Color="#6366F1" />
+
+    <!-- Semánticos -->
+    <SolidColorBrush x:Key="Exito" Color="#10B981" />
+    <SolidColorBrush x:Key="Aviso" Color="#F59E0B" />
+    <SolidColorBrush x:Key="Error" Color="#EF4444" />
+    <SolidColorBrush x:Key="ExitoSuave" Color="#ECFDF5" />
+    <SolidColorBrush x:Key="AvisoSuave" Color="#FFFBEB" />
+    <SolidColorBrush x:Key="ErrorSuave" Color="#FEF2F2" />
+
+    <!-- Campos de formulario -->
+    <SolidColorBrush x:Key="CampoFondo" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CampoTexto" Color="#0F172A" />
+    <SolidColorBrush x:Key="CampoPlaceholder" Color="#94A3B8" />
+    <SolidColorBrush x:Key="CampoBorde" Color="#E2E8F0" />
+
+    <!-- Barra lateral (siempre sobre el degradado de marca) -->
+    <SolidColorBrush x:Key="NavTexto" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="NavTextoSuave" Color="#E0E7FF" />
+    <SolidColorBrush x:Key="NavHover" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="NavActivo" Color="#3DFFFFFF" />
+    <SolidColorBrush x:Key="TextoSobreDegradado" Color="#FFFFFF" />
+
+    <!-- Degradados de marca (§S8: #4F46E5 → #7C3AED) -->
+    <LinearGradientBrush x:Key="Degradado" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4F46E5" Offset="0" />
+        <GradientStop Color="#7C3AED" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DegradadoBarra" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#4F46E5" Offset="0" />
+        <GradientStop Color="#6D28D9" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DegradadoKpi" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4338CA" Offset="0" />
+        <GradientStop Color="#7C3AED" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Sombra suave de tarjeta (x:Shared=False: cada tarjeta recibe su propia instancia) -->
+    <Color x:Key="SombraColor">#1F0B1020</Color>
+    <DropShadowEffect x:Key="SombraTarjeta" x:Shared="False" BlurRadius="26" ShadowDepth="6"
+                      Direction="270" Color="{StaticResource SombraColor}" Opacity="0.9" />
+    <DropShadowEffect x:Key="SombraFlotante" x:Shared="False" BlurRadius="40" ShadowDepth="12"
+                      Direction="270" Color="{StaticResource SombraColor}" Opacity="0.9" />
+
+    <!-- Medidas (unidad base 4, radios y espaciados de §S8) -->
+    <CornerRadius x:Key="RadioTarjeta">14</CornerRadius>
+    <CornerRadius x:Key="RadioControl">10</CornerRadius>
+    <CornerRadius x:Key="RadioPildora">999</CornerRadius>
+    <Thickness x:Key="MargenPantalla">28</Thickness>
+    <Thickness x:Key="PaddingTarjeta">24</Thickness>
+    <Thickness x:Key="PaddingCampo">14,9</Thickness>
+    <Thickness x:Key="PaddingBoton">20,10</Thickness>
+    <Thickness x:Key="PaddingPildora">10,3</Thickness>
+    <system:Double x:Key="AlturaControl">40</system:Double>
+    <system:Double x:Key="AltoFilaTabla">44</system:Double>
+    <system:Double x:Key="AltoBotonCuadricula">116</system:Double>
+    <GridLength x:Key="AnchoBarraLateral">248</GridLength>
+    <GridLength x:Key="AltoEncabezado">68</GridLength>
+    <system:Double x:Key="SeparacionEtiqueta">6</system:Double>
+    <system:Double x:Key="AltoBarraEstado">4</system:Double>
+    <GridLength x:Key="BarraEstado">4</GridLength>
+
+    <!-- Ventana -->
+    <system:Double x:Key="VentanaAncho">1280</system:Double>
+    <system:Double x:Key="VentanaAlto">820</system:Double>
+    <system:Double x:Key="VentanaAnchoMinimo">1040</system:Double>
+    <system:Double x:Key="VentanaAltoMinimo">680</system:Double>
+    <GridLength x:Key="AnchoPanelMarca">460</GridLength>
+
+    <!-- Tipografía (§S8): Segoe UI Variable en Windows 11, Segoe UI como respaldo -->
+    <FontFamily x:Key="FuenteBase">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <system:Double x:Key="TamTituloAplicacion">26</system:Double>
+    <system:Double x:Key="TamTituloPantalla">22</system:Double>
+    <system:Double x:Key="TamKpi">26</system:Double>
+    <system:Double x:Key="TamResultado">18</system:Double>
+    <system:Double x:Key="TamMarca">19</system:Double>
+    <system:Double x:Key="TamCuerpo">14</system:Double>
+    <system:Double x:Key="TamEtiqueta">12.5</system:Double>
+    <system:Double x:Key="TamMensaje">13</system:Double>
+    <system:Double x:Key="TamBoton">14</system:Double>
+    <system:Double x:Key="TamMini">11.5</system:Double>
+</ResourceDictionary>

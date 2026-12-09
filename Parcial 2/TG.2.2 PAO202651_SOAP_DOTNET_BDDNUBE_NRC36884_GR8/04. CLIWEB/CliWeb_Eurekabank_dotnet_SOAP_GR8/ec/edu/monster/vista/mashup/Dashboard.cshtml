@@ -1,0 +1,24 @@
+@model DashboardModelo
+@{
+    ViewData["Titulo"] = "Panel principal";
+    ViewData["Icono"] = "layout-dashboard";
+    ViewData["SinVolver"] = true;
+}
+<section class="hero">
+    <p class="hero__etiqueta">EurekaBank Mashup · Grupo 8</p>
+    <strong>Bienvenido, @Model.Usuario.Nombre@(Model.Usuario.EsAdmin ? " (administrador)" : "").</strong>
+    <p>@(Model.Usuario.EsAdmin
+        ? "Registre comercios y genere sus códigos QR de pago."
+        : "Elija uno de los servicios disponibles para continuar.")</p>
+</section>
+<h2 class="titulo-seccion">Servicios disponibles</h2>
+<nav class="cuadricula" aria-label="Servicios disponibles">
+    @foreach (var opcion in Model.Opciones)
+    {
+        <a class="boton opcion" href="@Url.Content("~" + opcion.Ruta)">
+            @await Html.PartialAsync("mashup/_Icono", opcion.Icono)
+            <span>@opcion.Titulo</span>
+            <small>@opcion.Descripcion</small>
+        </a>
+    }
+</nav>

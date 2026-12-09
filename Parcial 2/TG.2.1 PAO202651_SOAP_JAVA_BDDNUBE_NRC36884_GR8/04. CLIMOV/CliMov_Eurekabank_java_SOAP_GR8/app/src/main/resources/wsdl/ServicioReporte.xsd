@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is Eclipse Metro/4.0.4.payara-p1 (FISH-10142-Metro-4.0.4-fa01c0b; 2025-07-11T17:44:37+0100) XMLWS-Impl/4.0.3 XMLWS-API/4.0.2 XMLB-Impl/4.0.5 XMLB-API/4.0.2 git-revision#fa01c0b. --><xs:schema xmlns:tns="http://ws.monster.edu.ec/" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="1.0" targetNamespace="http://ws.monster.edu.ec/">
+
+<xs:element name="obtenerMovimientos" type="tns:obtenerMovimientos"/>
+
+<xs:element name="obtenerMovimientosResponse" type="tns:obtenerMovimientosResponse"/>
+
+<xs:complexType name="obtenerMovimientos">
+<xs:sequence>
+<xs:element name="codigoCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="usuarioEmpleado" type="xs:string" minOccurs="0"/>
+<xs:element name="claveEmpleado" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerMovimientosResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMovimientos" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMovimientos">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="movimientos" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="movimiento" type="tns:MovimientoDetalle" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="RespuestaBase">
+<xs:sequence>
+<xs:element name="estado" type="xs:string" minOccurs="0"/>
+<xs:element name="codigo" type="xs:string" minOccurs="0"/>
+<xs:element name="mensaje" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="MovimientoDetalle">
+<xs:sequence>
+<xs:element name="codigoCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroMovimiento" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="tipoMovimiento" type="xs:string" minOccurs="0"/>
+<xs:element name="accion" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="empleadoNombre" type="xs:string" minOccurs="0"/>
+<xs:element name="cuentaReferencia" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

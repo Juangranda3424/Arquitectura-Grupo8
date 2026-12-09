@@ -1,0 +1,42 @@
+<UserControl x:Class="ec.edu.monster.vista.LoginVista"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista">
+    <!-- Acceso (S8): tarjeta con el formulario · Usuario · Clave · Iniciar sesión · zona de estado.
+         Mismos campos y mismo orden que antes; el panel de marca lo pone la ventana principal. -->
+    <Grid IsEnabled="{Binding NoOcupado}">
+        <Border Style="{StaticResource TarjetaEstilo}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <vista:MarcaEureka Width="40" Height="40" VerticalAlignment="Center" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static vista:Textos.TituloLogin}" Style="{StaticResource TituloPantalla}"
+                                   FontSize="20" />
+                        <TextBlock Text="{x:Static vista:Textos.SubtituloLogin}"
+                                   Style="{StaticResource TextoSecundarioEstilo}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Style="{StaticResource DivisorEstilo}" Margin="0,20,0,0" />
+
+                <TextBlock Text="{x:Static vista:Textos.Usuario}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="2,20,0,6" />
+                <TextBox x:Name="Usuario" Style="{StaticResource CajaTexto}"
+                         Text="{Binding Usuario, UpdateSourceTrigger=PropertyChanged}"
+                         vista:AyudaCampo.Invalido="{Binding UsuarioInvalido}" />
+
+                <TextBlock Text="{x:Static vista:Textos.Clave}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="2,16,0,6" />
+                <PasswordBox x:Name="Clave" Style="{StaticResource CajaContrasenia}"
+                             vista:AyudaCampo.Invalido="{Binding ClaveInvalida}"
+                             PasswordChanged="AlCambiarClave" />
+
+                <Button Content="{x:Static vista:Textos.IniciarSesion}" Style="{StaticResource BotonPrimario}"
+                        Command="{Binding IniciarSesionCommand}" IsDefault="True"
+                        HorizontalAlignment="Stretch" Margin="0,22,0,0" />
+
+                <vista:ZonaEstado Fondo="{DynamicResource Superficie2}" Margin="0,16,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,6 @@
+@model ErrorMashupModelo
+@{
+    ViewData["Titulo"] = "No se pudo completar";
+    ViewData["Icono"] = "triangle-alert";
+}
+<p class="mensaje mensaje--error" role="alert">@Model.Detalle</p>

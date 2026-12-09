@@ -1,0 +1,35 @@
+<UserControl x:Class="ec.edu.monster.vista.TarjetaResultado"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Tarjeta de resultado (S8). DataContext: un DatosMovimiento. El monto va en verde si el saldo sube y en rojo si
+         baja; el resto usa los colores del tema. -->
+    <Border Margin="0,0,0,12" Padding="16" CornerRadius="{StaticResource RadioTarjeta}"
+            Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Borde}"
+            BorderThickness="1">
+        <StackPanel>
+            <TextBlock Text="{Binding Estado}" TextWrapping="Wrap"
+                       FontSize="{StaticResource TamPequenio}" FontWeight="Bold"
+                       Foreground="{DynamicResource TextoSecundario}" />
+
+            <TextBlock Text="{Binding Monto}" Margin="0,6,0,0" TextWrapping="Wrap">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextoResultado}">
+                        <Setter Property="Foreground" Value="{DynamicResource ExitoTexto}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Suma}" Value="False">
+                                <Setter Property="Foreground" Value="{DynamicResource ErrorTexto}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <TextBlock Text="{Binding Variacion}" Margin="0,6,0,0" Style="{StaticResource TextoCuerpo}" />
+
+            <Border Style="{StaticResource DivisorEstilo}" Margin="0,12,0,0" />
+
+            <TextBlock Text="{Binding Pie}" Margin="0,10,0,0" HorizontalAlignment="Right"
+                       Style="{StaticResource TextoSecundarioEstilo}" />
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selector del Mashup: campo con borde y flecha a la derecha (S8). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/campo_base" />
+    <item
+        android:drawable="@drawable/ic_flecha_abajo"
+        android:end="14dp"
+        android:gravity="end|center_vertical" />
+</layer-list>

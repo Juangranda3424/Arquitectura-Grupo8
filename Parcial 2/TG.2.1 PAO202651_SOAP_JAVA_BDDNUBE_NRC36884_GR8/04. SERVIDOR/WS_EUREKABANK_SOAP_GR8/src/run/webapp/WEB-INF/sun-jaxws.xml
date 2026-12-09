@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Descriptor de endpoints de JAX-WS RI (Metro).
+
+    Solo se empaqueta con el perfil `run`: Payara Micro no trae runtime JAX-WS, y el RI
+    lo lee (su ServletContainerInitializer lo detecta en /WEB-INF/sun-jaxws.xml) para
+    publicar cada servicio en la misma URL que usa un Payara Server / GlassFish completo.
+-->
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
+    <endpoint name="ServicioAutenticacion"
+              implementation="ec.edu.monster.ws.AutenticacionWS"
+              url-pattern="/ServicioAutenticacion"/>
+    <endpoint name="ServicioTransaccion"
+              implementation="ec.edu.monster.ws.CuentaWS"
+              url-pattern="/ServicioTransaccion"/>
+    <endpoint name="ServicioReporte"
+              implementation="ec.edu.monster.ws.MovimientoWS"
+              url-pattern="/ServicioReporte"/>
+    <endpoint name="ServicioMashup"
+              implementation="ec.edu.monster.mashup.ws.MashupWS"
+              url-pattern="/ServicioMashup"/>
+</endpoints>

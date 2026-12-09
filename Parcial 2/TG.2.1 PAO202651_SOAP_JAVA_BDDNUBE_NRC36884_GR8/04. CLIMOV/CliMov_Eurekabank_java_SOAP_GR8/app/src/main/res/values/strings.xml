@@ -1,0 +1,20 @@
+<resources>
+    <!--
+      Android exige el nombre de la aplicación como recurso (etiqueta del manifiesto). Los demás textos de pantalla
+      viven en vista/Textos.java, no aquí: son los mismos en todos los clientes del proyecto.
+      Debe coincidir con Textos.NOMBRE_APLICACION.
+    -->
+    <string name="app_name">EurekaBank</string>
+
+    <!-- Identidad del Grupo 8 y textos del armazón de la interfaz (barra, panel lateral). -->
+    <string name="marca_subtitulo">Grupo 8 · Arquitectura de Software</string>
+    <string name="cambiar_tema">Cambiar tema</string>
+    <string name="abrir_menu">Abrir el menú de navegación</string>
+    <string name="menu_operaciones">Operaciones</string>
+    <string name="menu_deposito">Depósito</string>
+    <string name="menu_retiro">Retiro</string>
+    <string name="menu_transferencia">Transferencia</string>
+    <string name="menu_movimientos">Consultar movimientos</string>
+    <string name="menu_salir">Cerrar sesión</string>
+    <string name="menu_inicio">Inicio</string>
+</resources>

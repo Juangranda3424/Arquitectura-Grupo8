@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.PagoQrMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
+             xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
+             x:Name="Raiz">
+    <VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+        <Border Style="{StaticResource MPanel}" Padding="14">
+            <HorizontalStackLayout Spacing="12">
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_qr_code.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
+                <Label Text="{x:Static vista:TextosMashup.TituloPagoQr}" Style="{StaticResource MTitulo}" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <vista:ZonaEstadoMashup />
+
+        <Border Style="{StaticResource MPanel}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{x:Static vista:TextosMashup.InstruccionQr}" Style="{StaticResource MTextoBase}" />
+                <Button x:Name="BotonEscanear" Text="{x:Static vista:TextosMashup.Escanear}"
+                        Style="{StaticResource MBoton}" ImageSource="mb_qr_code.png" Clicked="AlEscanear" />
+                <VerticalStackLayout x:Name="PanelCamara" Spacing="12" IsVisible="False">
+                    <Border Style="{StaticResource MPanel}" Padding="0" HeightRequest="320">
+                        <ContentView x:Name="Camara" />
+                    </Border>
+                    <Button Text="{x:Static vista:TextosMashup.Cancelar}" Style="{StaticResource MBotonSecundario}"
+                            HorizontalOptions="Center" Clicked="AlCancelarCamara" />
+                </VerticalStackLayout>
+                <Button Text="{x:Static vista:TextosMashup.CargarImagen}" Style="{StaticResource MBotonSecundario}"
+                        Clicked="AlCargarImagen" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource MPanel}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{x:Static vista:TextosMashup.ManualTitulo}" Style="{StaticResource MTitulo}" FontSize="17" />
+                <Label Text="{x:Static vista:TextosMashup.CodigoEstablecimiento}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Codigo, Mode=TwoWay}" MaxLength="60"
+                           IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
+                </Border>
+                <Button Text="{x:Static vista:TextosMashup.BuscarEstablecimiento}" Style="{StaticResource MBoton}"
+                        HorizontalOptions="Center" Command="{Binding BuscarCommand}" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

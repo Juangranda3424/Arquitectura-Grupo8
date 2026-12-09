@@ -1,0 +1,80 @@
+@model ConversionModelo
+@{
+    ViewData["Titulo"] = "Conversión monetaria";
+    ViewData["Icono"] = "coins";
+}
+@if (Model.Error is not null)
+{
+    <p class="mensaje mensaje--error" role="alert">@Model.Error</p>
+}
+@if (Model.Seleccionada is { } s)
+{
+    <div class="panel saldo">
+        Saldo de la cuenta @s.Numero
+        <strong>@s.Moneda @s.SaldoTexto</strong>
+    </div>
+}
+@if (Model.Conversion is { } c)
+{
+    <div class="panel resultado" role="status">
+        <p>@c.ImporteTexto equivale a</p>
+        <p class="resultado__valor">@c.ResultadoTexto</p>
+        <p>@c.TasaTexto</p>
+        <p class="resultado__fecha">@(c.FechaTexto is null ? "Misma moneda: no se consultó la tasa" : "Tasa de referencia del " + c.FechaTexto)</p>
+    </div>
+}
+@if (Model.Cuentas.Count > 0)
+{
+    <h2 class="titulo-seccion">Convertir el saldo de una cuenta</h2>
+    <form method="get" action="@Url.Content("~/mashup/conversion")">
+        <div class="grupo">
+            <label for="cuenta">Cuenta</label>
+            <select class="campo" id="cuenta" name="cuenta">
+                @foreach (var cuenta in Model.Cuentas)
+                {
+                    <option value="@cuenta.Id" selected="@(cuenta.Id == Model.Seleccionada?.Id)">@cuenta.Numero - @cuenta.Moneda @cuenta.SaldoTexto</option>
+                }
+            </select>
+        </div>
+        <div class="grupo">
+            <label for="destinoCuenta">Moneda de destino</label>
+            <select class="campo" id="destinoCuenta" name="destino">
+                @foreach (var moneda in BancaMashupControlador.Monedas)
+                {
+                    <option value="@moneda" selected="@(moneda == Model.Destino)">@moneda</option>
+                }
+            </select>
+        </div>
+        <div class="acciones">
+            <button type="submit" class="boton boton--primario">Convertir saldo</button>
+        </div>
+    </form>
+}
+<h2 class="titulo-seccion">Convertir un importe</h2>
+<form method="get" action="@Url.Content("~/mashup/conversion")">
+    <div class="grupo">
+        <label for="importe">Importe</label>
+        <input class="campo" id="importe" name="importe" type="text" inputmode="decimal" maxlength="17" placeholder="0.00" value="@Model.Importe" required />
+    </div>
+    <div class="grupo">
+        <label for="origen">Moneda de origen</label>
+        <select class="campo" id="origen" name="origen">
+            @foreach (var moneda in BancaMashupControlador.Monedas)
+            {
+                <option value="@moneda" selected="@(moneda == Model.Origen)">@moneda</option>
+            }
+        </select>
+    </div>
+    <div class="grupo">
+        <label for="destino">Moneda de destino</label>
+        <select class="campo" id="destino" name="destino">
+            @foreach (var moneda in BancaMashupControlador.Monedas)
+            {
+                <option value="@moneda" selected="@(moneda == Model.Destino)">@moneda</option>
+            }
+        </select>
+    </div>
+    <div class="acciones">
+        <button type="submit" class="boton boton--secundario">Convertir importe</button>
+    </div>
+</form>

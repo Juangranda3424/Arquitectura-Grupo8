@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Tema CLARO de la identidad Grupo 8 (S8). El tema oscuro vive en estilos/tema-oscuro.xaml con exactamente las
+         mismas claves; ec/edu/monster/vista/Tema.cs cambia uno por otro en Application.Current.Resources.MergedDictionaries.
+         Aquí solo hay pinceles: la tipografía y las medidas están en estilos/controles.xaml.
+         Las vistas y los estilos referencian estos nombres con DynamicResource (nunca con StaticResource). -->
+
+    <!-- Marca y acción -->
+    <SolidColorBrush x:Key="Primario" Color="#4F46E5" />
+    <SolidColorBrush x:Key="PrimarioHover" Color="#4338CA" />
+    <SolidColorBrush x:Key="PrimarioSuave" Color="#EEF2FF" />
+    <SolidColorBrush x:Key="SobrePrimario" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Acento" Color="#7C3AED" />
+    <LinearGradientBrush x:Key="DegradadoMarca" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4F46E5" Offset="0" />
+        <GradientStop Color="#7C3AED" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DegradadoKpi" StartPoint="0,1" EndPoint="1,0">
+        <GradientStop Color="#4F46E5" Offset="0" />
+        <GradientStop Color="#6366F1" Offset="0.55" />
+        <GradientStop Color="#7C3AED" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SobreDegradado" Color="#FFFFFF" />
+
+    <!-- Superficies -->
+    <SolidColorBrush x:Key="Fondo" Color="#F5F7FB" />
+    <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Superficie2" Color="#EEF0F7" />
+    <SolidColorBrush x:Key="Texto" Color="#0F172A" />
+    <SolidColorBrush x:Key="TextoSecundario" Color="#64748B" />
+    <SolidColorBrush x:Key="Borde" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="BordeFuerte" Color="#CBD5E1" />
+
+    <!-- Semánticos -->
+    <SolidColorBrush x:Key="Exito" Color="#10B981" />
+    <SolidColorBrush x:Key="ExitoSuave" Color="#D1FAE5" />
+    <SolidColorBrush x:Key="ExitoTexto" Color="#047857" />
+    <SolidColorBrush x:Key="Advertencia" Color="#F59E0B" />
+    <SolidColorBrush x:Key="Error" Color="#EF4444" />
+    <SolidColorBrush x:Key="ErrorSuave" Color="#FEE2E2" />
+    <SolidColorBrush x:Key="ErrorTexto" Color="#B91C1C" />
+
+    <!-- Campos de formulario -->
+    <SolidColorBrush x:Key="CampoFondo" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CampoBorde" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="CampoTexto" Color="#0F172A" />
+    <SolidColorBrush x:Key="Anillo" Color="#4F46E5" />
+    <SolidColorBrush x:Key="Seleccion" Color="#664F46E5" />
+
+    <!-- Navegación lateral -->
+    <SolidColorBrush x:Key="NavegacionActiva" Color="#EEF2FF" />
+    <SolidColorBrush x:Key="NavegacionTexto" Color="#64748B" />
+    <SolidColorBrush x:Key="NavegacionTextoActivo" Color="#4F46E5" />
+</ResourceDictionary>

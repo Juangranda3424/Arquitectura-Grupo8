@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!-- Identidad compartida del Grupo 8 (S8): paleta fintech índigo/violeta con tema claro y oscuro.
+     Cada token existe dos veces (Claro… y Oscuro…); los estilos los combinan con AppThemeBinding y el
+     código los resuelve con ec.edu.monster.vista.Tema.Color("Nombre"). -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ================================================================ tema claro -->
+    <Color x:Key="ClaroFondo">#F5F7FB</Color>
+    <Color x:Key="ClaroSuperficie">#FFFFFF</Color>
+    <Color x:Key="ClaroSuperficie2">#EEF0F7</Color>
+    <Color x:Key="ClaroTexto">#0F172A</Color>
+    <Color x:Key="ClaroTextoSecundario">#64748B</Color>
+    <Color x:Key="ClaroBorde">#E2E8F0</Color>
+    <Color x:Key="ClaroPrimario">#4F46E5</Color>
+    <Color x:Key="ClaroPrimarioPresionado">#4338CA</Color>
+    <Color x:Key="ClaroAcento">#7C3AED</Color>
+    <Color x:Key="ClaroSobreAccion">#FFFFFF</Color>
+    <Color x:Key="ClaroVioletaSuave">#EDE9FE</Color>
+    <Color x:Key="ClaroSombra">#312E81</Color>
+
+    <!-- ================================================================ tema oscuro -->
+    <Color x:Key="OscuroFondo">#0B1020</Color>
+    <Color x:Key="OscuroSuperficie">#121933</Color>
+    <Color x:Key="OscuroSuperficie2">#1A2242</Color>
+    <Color x:Key="OscuroTexto">#E5E7F0</Color>
+    <Color x:Key="OscuroTextoSecundario">#94A3B8</Color>
+    <Color x:Key="OscuroBorde">#263056</Color>
+    <Color x:Key="OscuroPrimario">#818CF8</Color>
+    <Color x:Key="OscuroPrimarioPresionado">#6366F1</Color>
+    <Color x:Key="OscuroAcento">#A78BFA</Color>
+    <Color x:Key="OscuroSobreAccion">#0B1020</Color>
+    <Color x:Key="OscuroVioletaSuave">#232A52</Color>
+    <Color x:Key="OscuroSombra">#000000</Color>
+
+    <!-- ================================================================ semánticos (ambos temas) -->
+    <Color x:Key="ClaroExito">#10B981</Color>
+    <Color x:Key="OscuroExito">#10B981</Color>
+    <Color x:Key="ClaroAdvertencia">#F59E0B</Color>
+    <Color x:Key="OscuroAdvertencia">#F59E0B</Color>
+    <Color x:Key="ClaroError">#EF4444</Color>
+    <Color x:Key="OscuroError">#EF4444</Color>
+    <Color x:Key="ExitoSuave">#3310B981</Color>
+    <Color x:Key="AdvertenciaSuave">#33F59E0B</Color>
+    <Color x:Key="ErrorSuave">#33EF4444</Color>
+    <Color x:Key="Blanco">#FFFFFF</Color>
+    <Color x:Key="Veladura">#66000000</Color>
+
+    <!-- ================================================================ degradado de marca -->
+    <!-- El mismo índigo→violeta en los dos temas: el texto blanco de las tarjetas KPI siempre tiene contraste. -->
+    <LinearGradientBrush x:Key="DegradadoMarca" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4F46E5" Offset="0.0" />
+        <GradientStop Color="#7C3AED" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- ================================================================ medidas -->
+    <x:Double x:Key="RadioTarjeta">16</x:Double>
+    <x:Double x:Key="RadioCampo">10</x:Double>
+    <x:Double x:Key="AnchoBarraLateral">264</x:Double>
+</ResourceDictionary>

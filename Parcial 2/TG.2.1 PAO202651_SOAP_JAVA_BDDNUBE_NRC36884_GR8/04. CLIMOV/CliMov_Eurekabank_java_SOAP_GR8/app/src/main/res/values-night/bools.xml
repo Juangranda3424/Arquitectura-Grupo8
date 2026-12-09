@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modo oscuro: los íconos de la barra de estado van claros. -->
+<resources>
+    <bool name="barra_estado_clara">false</bool>
+</resources>

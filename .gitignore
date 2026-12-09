@@ -20,3 +20,15 @@ Parcial 1/CONBDD/**/local.properties
 Parcial 1/CONBDD/**/*.iml
 Parcial 1/CONBDD/**/.cxx/
 Parcial 1/CONBDD/**/captures/
+
+# Reference projects (Group 10) that Parcial 2 recreates (not versioned)
+proys_parcial2_ref/
+
+# Parcial 2 - local AWS credentials (never committed)
+Parcial 2/**/*.local
+Parcial 2/*.local
+
+# Parcial 2 - .NET server connection strings stay local (copy appsettings.example.json)
+Parcial 2/**/04. SERVIDOR/**/appsettings.json
+Parcial 2/**/04. SERVIDOR/**/appsettings.*.json
+!Parcial 2/**/04. SERVIDOR/**/appsettings.example.json

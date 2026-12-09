@@ -1,0 +1,28 @@
+@model PagoDto
+@{
+    ViewData["Titulo"] = "Comprobante de pago";
+    ViewData["Icono"] = "receipt-text";
+}
+<dl class="panel datos">
+    <dt>Institución</dt>
+    <dd>EurekaBank</dd>
+    <dt>Referencia</dt>
+    <dd>@Model.Referencia</dd>
+    <dt>Cliente</dt>
+    <dd>@Model.Cliente</dd>
+    <dt>Establecimiento</dt>
+    <dd>@Model.Comercio</dd>
+    <dt>Importe</dt>
+    <dd>@Model.ImporteTexto</dd>
+    <dt>Tipo de operación</dt>
+    <dd>Pago QR</dd>
+    <dt>Cuenta de origen</dt>
+    <dd>@Model.CuentaOrigen</dd>
+    <dt>Estado</dt>
+    <dd>@Model.Estado</dd>
+    <dt>Fecha</dt>
+    <dd>@Model.FechaTexto</dd>
+</dl>
+<div class="acciones">
+    <a class="boton boton--primario" href="~/mashup/pagos/historial">Historial de pagos</a>
+</div>

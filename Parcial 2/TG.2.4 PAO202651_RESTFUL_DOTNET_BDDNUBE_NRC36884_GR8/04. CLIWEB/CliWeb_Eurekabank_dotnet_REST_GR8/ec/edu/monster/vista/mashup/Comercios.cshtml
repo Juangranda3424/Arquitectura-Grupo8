@@ -1,0 +1,87 @@
+@model ComerciosModelo
+@{
+    ViewData["Titulo"] = "Comercios";
+    ViewData["Icono"] = "store";
+    ViewData["Ancho"] = "completo";
+}
+@if (Model.Exito is not null)
+{
+    <p class="mensaje mensaje--exito" role="status">@Model.Exito</p>
+}
+@if (Model.Error is not null)
+{
+    <p class="mensaje mensaje--error" role="alert">@Model.Error</p>
+}
+@if (Model.Seleccionado is { } s)
+{
+    var imagen = Url.Content("~/mashup/admin/qr/imagen") + "?id=" + s.IdQR;
+    <div class="panel qr">
+        <h2 class="titulo-seccion">@s.Nombre</h2>
+        <img src="@imagen" width="300" height="300" alt="Código QR de pago del comercio" />
+        <p class="qr__texto">@s.ContenidoQr</p>
+        <a class="boton boton--secundario" href="@imagen" download="qr-comercio-@(s.Id).png">Descargar imagen</a>
+    </div>
+}
+<div class="tabla">
+    <table>
+        <thead>
+            <tr><th>Nombre</th><th>RUC</th><th>Cuenta receptora</th><th>Estado</th><th>Código QR</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var comercio in Model.Comercios)
+            {
+                <tr>
+                    <td>@comercio.Nombre</td>
+                    <td>@comercio.Ruc</td>
+                    <td>@comercio.NumeroCuenta</td>
+                    <td><span class="pastilla @(comercio.Activo ? "pastilla--exito" : "pastilla--error")">@comercio.Estado</span></td>
+                    <td>
+                        @if (comercio.IdQR is not null)
+                        {
+                            <a href="@Url.Content("~/mashup/admin/comercios")?qr=@comercio.IdQR">Ver QR</a>
+                        }
+                        else if (comercio.Activo)
+                        {
+                            <form method="post" action="@Url.Content("~/mashup/admin/qr/generar")">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="idComercio" value="@comercio.Id" />
+                                <button type="submit" class="boton boton--secundario">Generar QR</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <text>No disponible</text>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<h2 class="titulo-seccion">Registrar comercio</h2>
+<form class="formulario" method="post" action="@Url.Content("~/mashup/admin/comercios")">
+    @Html.AntiForgeryToken()
+    <div class="grupo">
+        <label for="nombre">Nombre del comercio</label>
+        <input class="campo" id="nombre" name="nombre" type="text" maxlength="80" value="@Model.Solicitud.Nombre" required />
+    </div>
+    <div class="grupo">
+        <label for="ruc">RUC (13 dígitos)</label>
+        <input class="campo" id="ruc" name="ruc" type="text" maxlength="13" value="@Model.Solicitud.Ruc" required />
+    </div>
+    <div class="grupo">
+        <label for="direccion">Dirección</label>
+        <input class="campo" id="direccion" name="direccion" type="text" maxlength="200" value="@Model.Solicitud.Direccion" required />
+    </div>
+    <div class="grupo">
+        <label for="telefono">Teléfono (opcional)</label>
+        <input class="campo" id="telefono" name="telefono" type="tel" maxlength="15" value="@Model.Solicitud.Telefono" />
+    </div>
+    <div class="grupo">
+        <label for="correo">Correo</label>
+        <input class="campo" id="correo" name="correo" type="email" maxlength="120" value="@Model.Solicitud.Correo" required />
+    </div>
+    <div class="acciones">
+        <button type="submit" class="boton boton--primario">Registrar comercio</button>
+    </div>
+</form>

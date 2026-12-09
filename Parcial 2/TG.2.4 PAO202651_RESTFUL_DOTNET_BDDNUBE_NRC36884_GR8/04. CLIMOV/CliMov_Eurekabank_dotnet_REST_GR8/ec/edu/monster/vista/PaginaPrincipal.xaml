@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage x:Class="ec.edu.monster.vista.PaginaPrincipal"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista"
+             Title="{x:Static vista:Textos.NombreAplicacion}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource ClaroFondo}, Dark={StaticResource OscuroFondo}}">
+    <!-- Página única (S8): barra lateral fija en pantalla ancha, cajón en pantalla angosta; cabecera con el título de la
+         pantalla y el cambio de tema; el contenido es una tarjeta redondeada por pantalla. En el acceso no hay barra:
+         la propia pantalla trae el panel de marca. -->
+    <Grid x:Name="Raiz" RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+        <vista:BarraNavegacion x:Name="BarraAncha" Grid.RowSpan="2" Grid.Column="0" VerticalOptions="Fill" />
+
+        <Grid Grid.Column="1" Grid.RowSpan="2" RowDefinitions="Auto,*">
+            <Border Style="{StaticResource Cabecera}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                    <Button x:Name="BotonCajon" Text="☰" Style="{StaticResource BotonIcono}" IsVisible="False"
+                            Clicked="AlAbrirCajon" SemanticProperties.Description="Abrir navegación" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                        <Label x:Name="TituloPantalla" Text="{x:Static vista:Textos.TituloMenu}"
+                               Style="{StaticResource TituloSeccion}" />
+                        <Label Text="{x:Static vista:Textos.SubtituloGrupo}" Style="{StaticResource TextoAyuda}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" x:Name="BotonTema" Text="☾" Style="{StaticResource BotonIcono}"
+                            Clicked="AlCambiarTema" SemanticProperties.Description="Cambiar tema claro u oscuro" />
+                    <Border Grid.Column="3" Style="{StaticResource Pastilla}">
+                        <Label Text="GR8" Style="{StaticResource PastillaTexto}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <ScrollView x:Name="Desplazamiento" Grid.Row="1" HorizontalScrollBarVisibility="Never">
+                <Grid x:Name="Marco" Padding="20">
+                    <ContentView x:Name="Contenedor" VerticalOptions="Center" />
+                </Grid>
+            </ScrollView>
+        </Grid>
+
+        <!-- Cajón de navegación de la pantalla angosta: se cierra al tocar fuera o al elegir una pantalla. -->
+        <Grid x:Name="CapaCajon" Grid.RowSpan="2" Grid.ColumnSpan="2" IsVisible="False">
+            <BoxView Color="{StaticResource Veladura}">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="AlCerrarCajon" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <vista:BarraNavegacion x:Name="BarraCajon" HorizontalOptions="Start" VerticalOptions="Fill" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.BarraNavegacion"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista"
+             x:Name="Raiz">
+    <!-- Barra lateral de la ventanilla (S8): marca, navegación entre las pantallas y los integrantes del Grupo 8.
+         La misma pieza se usa fija en pantalla ancha y como cajón en pantalla angosta. -->
+    <Border Style="{StaticResource BarraLateral}">
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="14">
+            <vista:MarcaEureka />
+
+            <BoxView Grid.Row="1" Style="{StaticResource Divisor}" />
+
+            <ScrollView Grid.Row="2" VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{x:Static vista:Textos.SeccionOperaciones}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="4,0,0,4" />
+                    <Button x:Name="BotonInicio" Text="{x:Static vista:Textos.Inicio}"
+                            Style="{StaticResource ItemNavegacion}" Clicked="AlElegirInicio" />
+                    <Button x:Name="BotonDeposito" Text="{x:Static vista:Textos.OpcionDeposito}"
+                            Style="{StaticResource ItemNavegacion}" Clicked="AlElegirDeposito" />
+                    <Button x:Name="BotonRetiro" Text="{x:Static vista:Textos.OpcionRetiro}"
+                            Style="{StaticResource ItemNavegacion}" Clicked="AlElegirRetiro" />
+                    <Button x:Name="BotonTransferencia" Text="{x:Static vista:Textos.OpcionTransferencia}"
+                            Style="{StaticResource ItemNavegacion}" Clicked="AlElegirTransferencia" />
+                    <Button x:Name="BotonMovimientos" Text="{x:Static vista:Textos.OpcionMovimientos}"
+                            Style="{StaticResource ItemNavegacion}" Clicked="AlElegirMovimientos" />
+
+                    <Label Text="{x:Static vista:Textos.SeccionMashup}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="4,14,0,4" />
+                    <Button x:Name="BotonMashup" Text="{x:Static vista:Textos.AbrirMashup}"
+                            Style="{StaticResource ItemNavegacion}" Clicked="AlElegirMashup" />
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <BoxView Grid.Row="3" Style="{StaticResource Divisor}" />
+
+            <VerticalStackLayout Grid.Row="4" Spacing="8">
+                <Label Text="{x:Static vista:Textos.Integrantes}" Style="{StaticResource MarcaDetalle}" />
+                <Button Text="{x:Static vista:Textos.CerrarSesion}" Style="{StaticResource BotonEnlace}"
+                        Clicked="AlCerrarSesion" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

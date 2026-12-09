@@ -1,0 +1,102 @@
+@model HistorialMashupModelo
+@{
+    ViewData["Titulo"] = "Movimientos";
+    ViewData["Icono"] = "arrow-left-right";
+    ViewData["Ancho"] = "completo";
+    var actual = Model.Seleccionada;
+}
+@if (actual is not null)
+{
+    <div class="panel saldo saldo--destacado">
+        Saldo disponible
+        <strong>@actual.Moneda @actual.SaldoTexto</strong>
+    </div>
+}
+@if (Model.Cuentas.Count == 0)
+{
+    <p class="panel">No tiene cuentas registradas.</p>
+}
+else
+{
+    <form method="get" action="@Url.Content("~/mashup/movimientos")">
+        <div class="grupo">
+            <label for="cuenta">Cuenta</label>
+            <select class="campo" id="cuenta" name="cuenta">
+                @foreach (var c in Model.Cuentas)
+                {
+                    <option value="@c.Id" selected="@(c.Id == actual?.Id)">@c.Numero - @c.Tipo (@c.Moneda)</option>
+                }
+            </select>
+        </div>
+        <div class="acciones">
+            <button type="submit" class="boton boton--secundario">Consultar</button>
+        </div>
+    </form>
+}
+@if (Model.Error is not null)
+{
+    <p class="mensaje mensaje--error" role="alert">@Model.Error</p>
+}
+@if (actual is not null)
+{
+    if (Model.Resultado is { } r)
+    {
+        <div class="tarjeta" role="status">
+            <p class="tarjeta__titulo">@r.Titulo</p>
+            <p class="tarjeta__monto @(r.Salida ? "resta" : "suma")">@r.MontoTexto</p>
+            <p>@r.VariacionTexto</p>
+            <p class="tarjeta__pie">Cuenta @r.NumeroCuenta</p>
+        </div>
+    }
+    <h2 class="titulo-seccion">Registrar operación</h2>
+    if (!actual.Activa)
+    {
+        <p class="mensaje mensaje--error" role="alert">Esta cuenta está inactiva y no admite operaciones</p>
+    }
+    <form method="post" action="@Url.Content("~/mashup/movimientos")">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="idCuenta" value="@actual.Id" />
+        <div class="grupo">
+            <label for="tipo">Operación</label>
+            <select class="campo" id="tipo" name="tipo">
+                <option value="DEPOSITO">Depósito</option>
+                <option value="RETIRO">Retiro</option>
+            </select>
+        </div>
+        <div class="grupo">
+            <label for="valor">Valor</label>
+            <input class="campo" id="valor" name="valor" type="text" inputmode="decimal" maxlength="17" placeholder="0.00" value="@Model.Valor" required />
+        </div>
+        <div class="acciones">
+            <button type="submit" class="boton boton--primario">Registrar</button>
+        </div>
+    </form>
+
+    <h2 class="titulo-seccion">Historial</h2>
+    if (Model.Movimientos.Count == 0)
+    {
+        <p class="panel">La cuenta no tiene movimientos.</p>
+    }
+    else
+    {
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th class="numero">Valor</th><th class="numero">Saldo</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model.Movimientos)
+                    {
+                        <tr>
+                            <td>@m.FechaTexto</td>
+                            <td>@m.TipoTexto</td>
+                            <td>@m.Descripcion</td>
+                            <td class="numero @(m.Salida ? "resta" : "suma")">@m.ValorTexto</td>
+                            <td class="numero">@m.SaldoTexto</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

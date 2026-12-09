@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.PanelMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista">
+    <!-- Panel principal (S8): tarjeta KPI con el saludo y una tarjeta por módulo (las dibuja el código como botones con
+         el degradado de la marca). -->
+    <VerticalStackLayout Spacing="16">
+        <Border Style="{StaticResource MPanelDestacado}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="{x:Static vista:TextosMashup.TituloPanel}" Style="{StaticResource TarjetaKpiTitulo}" />
+                <Label Text="{Binding Saludo}" Style="{StaticResource TarjetaKpiValor}" FontSize="20" />
+            </VerticalStackLayout>
+        </Border>
+        <VerticalStackLayout x:Name="Opciones" Spacing="12" />
+    </VerticalStackLayout>
+</ContentView>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.MarcaEureka"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Name="Raiz">
+    <!-- Marca compartida del Grupo 8 (S8): monograma "E" vectorial sobre el degradado índigo→violeta, el nombre y el
+         subtítulo. Se reutiliza en la barra lateral y en la cabecera del Mashup. -->
+    <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+        <Border Style="{StaticResource Monograma}">
+            <Image Source="logo_eureka.png" Style="{StaticResource MonogramaImagen}" />
+        </Border>
+        <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+            <Label Text="EurekaBank" Style="{StaticResource MarcaNombre}" />
+            <Label Text="{Binding Subtitulo, Source={x:Reference Raiz}}" Style="{StaticResource MarcaSubtitulo}" />
+        </VerticalStackLayout>
+    </HorizontalStackLayout>
+</ContentView>

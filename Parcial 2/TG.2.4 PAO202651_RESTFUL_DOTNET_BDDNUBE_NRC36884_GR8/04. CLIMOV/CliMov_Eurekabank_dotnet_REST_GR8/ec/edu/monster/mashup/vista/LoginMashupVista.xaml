@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.LoginMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
+             xmlns:comun="clr-namespace:ec.edu.monster.vista">
+    <!-- Acceso del Mashup (S8): panel de marca con degradado y tarjeta del formulario. -->
+    <VerticalStackLayout IsEnabled="{Binding NoOcupado}" Spacing="14" Margin="0,12,0,0" MaximumWidthRequest="460"
+                         HorizontalOptions="Center">
+        <Border Style="{StaticResource MPanelDestacado}">
+            <VerticalStackLayout Spacing="10">
+                <Border Style="{StaticResource MonogramaGrande}" HorizontalOptions="Center">
+                    <Image Source="logo_eureka.png" HeightRequest="38" WidthRequest="38"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="{x:Static vista:TextosMashup.NombreAplicacion}" FontSize="22" FontAttributes="Bold"
+                       TextColor="{StaticResource Blanco}" HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static comun:Textos.SubtituloGrupo}" FontSize="12" TextColor="{StaticResource Blanco}"
+                       Opacity="0.92" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource MPanel}">
+            <VerticalStackLayout Spacing="0">
+                <Label Text="{x:Static vista:TextosMashup.Usuario}" Style="{StaticResource MEtiqueta}"
+                       Margin="0,0,0,6" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Usuario, Mode=TwoWay}"
+                           IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
+                </Border>
+
+                <Label Text="{x:Static vista:TextosMashup.Clave}" Style="{StaticResource MEtiqueta}"
+                       Margin="0,14,0,6" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Clave, Mode=TwoWay}" IsPassword="True" />
+                </Border>
+
+                <Button Text="{x:Static vista:TextosMashup.IniciarSesion}" Style="{StaticResource MBoton}"
+                        Margin="0,20,0,0" Command="{Binding IniciarSesionCommand}" />
+
+                <vista:ZonaEstadoMashup Margin="0,12,0,0" />
+
+                <BoxView Style="{StaticResource MDivisor}" Margin="0,16,0,0" />
+                <Button Text="{x:Static vista:TextosMashup.BotonSoa}" Style="{StaticResource MBotonSecundario}"
+                        Margin="0,12,0,0" Command="{Binding SoaCommand}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Text="{x:Static comun:Textos.Integrantes}" Style="{StaticResource MarcaDetalle}" />
+    </VerticalStackLayout>
+</ContentView>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.CuentaVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista">
+    <!-- Depósito y retiro (S8): tarjeta con el formulario (cuenta, importe, acciones y zona de estado) y, debajo, una
+         tarjeta de resultado por operación. Una sola vista para las dos operaciones: cambian el título y el botón. -->
+    <Grid IsEnabled="{Binding NoOcupado}">
+        <VerticalStackLayout Spacing="16">
+            <Border Style="{StaticResource PanelSuperficie}">
+                <VerticalStackLayout Spacing="0">
+                    <HorizontalStackLayout Spacing="12" Margin="0,0,0,18">
+                        <Border Style="{StaticResource IconoTile}">
+                            <Image Source="mb_coins.png" Style="{StaticResource IconoTileImagen}" />
+                        </Border>
+                        <Label Text="{Binding Titulo}" Style="{StaticResource TituloPantalla}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{x:Static vista:Textos.CodigoCuenta}" Style="{StaticResource EtiquetaCampo}" />
+                    <vista:CampoTexto x:Name="Cuenta" Text="{Binding Cuenta, Mode=TwoWay}"
+                                      Invalido="{Binding CuentaInvalida}" />
+
+                    <Label Text="{x:Static vista:Textos.Importe}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="0,14,0,6" />
+                    <vista:CampoTexto x:Name="Importe" Teclado="Numeric" Text="{Binding Importe, Mode=TwoWay}"
+                                      Invalido="{Binding ImporteInvalido}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,20,0,0">
+                        <Button Text="{Binding TextoBotonPrincipal}" Style="{StaticResource BotonPrimario}"
+                                Command="{Binding AceptarCommand}" />
+                        <Button Grid.Column="1" Text="{x:Static vista:Textos.Cancelar}"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding CancelarCommand}" />
+                    </Grid>
+
+                    <vista:ZonaEstado Margin="0,14,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Tarjetas}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <vista:TarjetaResultado />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

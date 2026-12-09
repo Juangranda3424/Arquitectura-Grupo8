@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens del Mashup en el MODO OSCURO de la identidad compartida del Grupo 8 (S8). -->
+<resources>
+    <color name="m_fondo">#FF0B1020</color>
+    <color name="m_superficie">#FF121933</color>
+    <color name="m_barra">#FF121933</color>
+    <color name="m_deshabilitado">#FF263056</color>
+    <color name="m_texto">#FFE5E7F0</color>
+    <color name="m_texto_sec">#FF94A3B8</color>
+    <color name="m_borde">#FF263056</color>
+    <color name="m_error">#FFFCA5A5</color>
+    <color name="m_exito">#FF6EE7B7</color>
+    <color name="m_primario">#FF818CF8</color>
+    <color name="m_primario_p">#FF6366F1</color>
+    <color name="m_secundario">#FF1A2242</color>
+    <color name="m_secundario_p">#FF263056</color>
+    <color name="m_sobre_accion">#FF0B1020</color>
+    <color name="m_acento">#FFA78BFA</color>
+    <color name="m_campo_fondo">#FF121933</color>
+    <color name="m_campo_texto">#FFE5E7F0</color>
+    <color name="m_campo_borde">#FF263056</color>
+    <color name="m_degradado_inicio">#FF4F46E5</color>
+    <color name="m_degradado_fin">#FF7C3AED</color>
+    <color name="m_sobre_degradado">#FFFFFFFF</color>
+</resources>

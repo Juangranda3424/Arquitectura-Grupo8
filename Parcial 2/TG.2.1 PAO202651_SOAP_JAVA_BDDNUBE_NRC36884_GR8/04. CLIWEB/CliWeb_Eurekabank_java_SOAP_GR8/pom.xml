@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- DOMINIO: nombre del proyecto (renombrar artifactId y name; el groupId/paquete ec.edu.monster no se cambia).
+         Si se renombra, actualizar también el context root en WEB-INF/glassfish-web.xml -->
+    <groupId>ec.edu.monster</groupId>
+    <artifactId>CliWeb_Eurekabank_java_SOAP_GR8</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+    <name>EurekaBank - Cliente web SOAP</name>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <jakartaee>11.0.0</jakartaee>
+    </properties>
+    <dependencies>
+        <!-- Servlet, CDI, etc.: los aporta Payara 7 -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>${jakartaee}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- JAX-WS no viene en jakartaee-api 11: hace falta para compilar jakarta.jws / jakarta.xml.ws (y JAXB).
+             Con provided NO entra en el WAR: Payara aporta la implementación en ejecución. No quitarlo:
+             sin él, NetBeans deja de reconocer esos paquetes. (Al contrario que en escritorio, aquí no va jaxws-rt.) -->
+        <dependency>
+            <groupId>org.glassfish.metro</groupId>
+            <artifactId>webservices-rt</artifactId>
+            <version>4.0.6</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Mashup: el servlet de agencias escribe JSON para el mapa del navegador; Gson SÍ va en el WAR (Payara no lo aporta) -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <!-- wsimport (proxy generado). El WSDL va empaquetado en el classpath: NO se descarga en ejecución. Ver README §4.
+                 Proxy del PROYECTO: una ejecución por servicio del servidor, cada una en SU PROPIO paquete: los tres WSDL definen
+                    el tipo RespuestaBase en el mismo namespace y en un paquete común las clases generadas chocarían.
+                    Cuando el servidor cambia su contrato: copiar el WSDL y el .xsd nuevos a src/main/resources/wsdl y ejecutar mvn generate-sources. -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>4.0.2</version>
+                <executions>
+                    <execution>
+                        <id>generar-proxy-autenticacion</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles>
+                                <wsdlFile>ServicioAutenticacion.wsdl</wsdlFile>
+                            </wsdlFiles>
+                            <packageName>ec.edu.monster.ws.generado.autenticacion</packageName>
+                            <wsdlLocation>/wsdl/ServicioAutenticacion.wsdl</wsdlLocation>
+                            <xnocompile>true</xnocompile>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>generar-proxy-transaccion</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles>
+                                <wsdlFile>ServicioTransaccion.wsdl</wsdlFile>
+                            </wsdlFiles>
+                            <packageName>ec.edu.monster.ws.generado.transaccion</packageName>
+                            <wsdlLocation>/wsdl/ServicioTransaccion.wsdl</wsdlLocation>
+                            <xnocompile>true</xnocompile>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>generar-proxy-reporte</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles>
+                                <wsdlFile>ServicioReporte.wsdl</wsdlFile>
+                            </wsdlFiles>
+                            <packageName>ec.edu.monster.ws.generado.reporte</packageName>
+                            <wsdlLocation>/wsdl/ServicioReporte.wsdl</wsdlLocation>
+                            <xnocompile>true</xnocompile>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>generar-proxy-mashup</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles>
+                                <wsdlFile>ServicioMashup.wsdl</wsdlFile>
+                            </wsdlFiles>
+                            <packageName>ec.edu.monster.ws.generado.mashup</packageName>
+                            <wsdlLocation>/wsdl/ServicioMashup.wsdl</wsdlLocation>
+                            <xnocompile>true</xnocompile>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
+    <profiles>
+        <!--
+            Arranque local con Payara Micro (Jakarta EE 11). Opt-in: no afecta al build normal.
+
+                mvn -Prun package     compila, empaqueta y arranca el cliente web en http://localhost:8081
+
+            El boton Run de NetBeans ejecuta `package`; con la configuracion `run` elegida el
+            cliente levanta solo. Payara Micro no trae el runtime JAX-WS, por eso el perfil
+            mete `jaxws-rt` en el WAR. El servidor SOAP debe estar arriba en el puerto 8080.
+        -->
+        <profile>
+            <id>run</id>
+            <properties>
+                <payara.micro.version>7.2026.10</payara.micro.version>
+                <payara.micro.port>8081</payara.micro.port>
+                <payara.micro.jar>${project.build.directory}/payara-micro-${payara.micro.version}.jar</payara.micro.jar>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>com.sun.xml.ws</groupId>
+                    <artifactId>jaxws-rt</artifactId>
+                    <version>4.0.3</version>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <version>3.8.1</version>
+                        <executions>
+                            <execution>
+                                <id>copiar-payara-micro</id>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>copy</goal>
+                                </goals>
+                                <configuration>
+                                    <artifactItems>
+                                        <artifactItem>
+                                            <groupId>fish.payara.extras</groupId>
+                                            <artifactId>payara-micro</artifactId>
+                                            <version>${payara.micro.version}</version>
+                                            <type>jar</type>
+                                            <outputDirectory>${project.build.directory}</outputDirectory>
+                                            <destFileName>payara-micro-${payara.micro.version}.jar</destFileName>
+                                        </artifactItem>
+                                    </artifactItems>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.5.0</version>
+                        <configuration>
+                            <executable>java</executable>
+                            <arguments>
+                                <argument>-jar</argument>
+                                <argument>${payara.micro.jar}</argument>
+                                <argument>--port</argument>
+                                <argument>${payara.micro.port}</argument>
+                                <argument>--noCluster</argument>
+                                <argument>--rootDir</argument>
+                                <argument>${project.build.directory}/payara-micro</argument>
+                                <argument>--deploy</argument>
+                                <argument>${project.build.directory}/${project.build.finalName}.war</argument>
+                            </arguments>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>arrancar-payara-micro</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

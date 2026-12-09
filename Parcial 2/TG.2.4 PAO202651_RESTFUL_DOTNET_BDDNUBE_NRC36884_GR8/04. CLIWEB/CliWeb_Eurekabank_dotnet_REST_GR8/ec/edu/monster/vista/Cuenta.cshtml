@@ -1,0 +1,25 @@
+@model CuentaModelo
+@* Depósito y retiro (480). Lo entrega CuentaControlador: lo fijo de la pantalla (título, botón, ruta) y lo que dejó el POST
+   anterior (se muestra una sola vez): el mensaje, el campo con error, lo escrito y la tarjeta del movimiento. *@
+@{
+    ViewData["Titulo"] = Model.Titulo;
+    ViewData["Modo"] = "aplicacion";
+}
+<ui-formulario accion="@Model.Accion" ocupado="@Textos.Procesando">
+    <ui-encabezado>@Model.Titulo</ui-encabezado>
+    <ui-campo id="cuenta" etiqueta="@Textos.CodigoCuenta" valor="@Model.Cuenta"
+              autofocus="@(Model.Invalido != "importe")" invalido="@(Model.Invalido == "cuenta")" />
+    <ui-campo id="importe" etiqueta="@Textos.Importe" valor="@Model.Importe" inputmode="decimal"
+              autofocus="@(Model.Invalido == "importe")" invalido="@(Model.Invalido == "importe")" />
+    <ui-fila-botones>
+        <ui-boton>@Model.Boton</ui-boton>
+        <ui-boton tipo="secundario" href="/menu" cancelar="true">@Textos.Cancelar</ui-boton>
+    </ui-fila-botones>
+    <ui-mensaje mensaje="@Model.Error" />
+</ui-formulario>
+@if (Model.Tarjeta is { } tarjeta)
+{
+    <ui-tarjetas>
+        <ui-tarjeta titulo="@tarjeta.Estado" suma="@tarjeta.Suma" monto="@tarjeta.Monto" variacion="@tarjeta.Variacion" pie="@tarjeta.Pie" />
+    </ui-tarjetas>
+}

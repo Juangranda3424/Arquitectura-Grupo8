@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Identidad compartida del Grupo 8 (S8): mismos nombres de colors.xml con la paleta del MODO OSCURO. -->
+<resources>
+    <!-- Superficies y texto -->
+    <color name="fondo">#FF0B1020</color>
+    <color name="superficie">#FF121933</color>
+    <color name="superficie_2">#FF1A2242</color>
+    <color name="borde">#FF263056</color>
+    <color name="texto">#FFE5E7F0</color>
+    <color name="texto_secundario">#FF94A3B8</color>
+    <color name="panel_sobre_imagen">#FF121933</color>
+
+    <!-- Marca: índigo → violeta -->
+    <color name="primario">#FF818CF8</color>
+    <color name="primario_presionado">#FF6366F1</color>
+    <color name="acento">#FFA78BFA</color>
+    <color name="degradado_inicio">#FF4F46E5</color>
+    <color name="degradado_fin">#FF7C3AED</color>
+    <color name="sobre_degradado">#FFFFFFFF</color>
+
+    <!-- Acciones -->
+    <color name="sobre_accion">#FF0B1020</color>
+    <color name="secundario">#FF1A2242</color>
+    <color name="secundario_presionado">#FF263056</color>
+    <color name="foco">#FF818CF8</color>
+
+    <!-- Campos -->
+    <color name="campo_fondo">#FF121933</color>
+    <color name="campo_texto">#FFE5E7F0</color>
+    <color name="campo_placeholder">#FF94A3B8</color>
+
+    <!-- Semánticos -->
+    <color name="error">#FFEF4444</color>
+    <color name="error_claro">#FFFCA5A5</color>
+    <color name="exito">#FF10B981</color>
+    <color name="exito_claro">#FF6EE7B7</color>
+    <color name="advertencia">#FFF59E0B</color>
+
+    <!-- Tarjetas -->
+    <color name="divisor_tarjeta">#FF263056</color>
+    <color name="contorno_tarjeta">#33818CF8</color>
+</resources>

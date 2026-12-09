@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Barra superior de las pantallas del Mashup (S8): marca (logo vectorial + nombre + grupo) que lleva al panel, el
+  interruptor de tema claro/oscuro y «Cerrar sesión». El panel principal muestra además el botón del menú lateral.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Mashup.Barra"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageButton
+        android:id="@+id/btnMenu"
+        style="@style/Mashup.Boton.Icono"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/abrir_menu"
+        android:src="@drawable/ic_menu"
+        android:visibility="gone" />
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="4dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_marca_eureka" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:minHeight="44dp"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/txtMarca"
+            style="@style/Mashup.Marca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp" />
+
+        <TextView
+            android:id="@+id/txtSubtitulo"
+            style="@style/Mashup.Marca.Subtitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnTema"
+        style="@style/Mashup.Boton.Icono"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/cambiar_tema"
+        android:src="@drawable/ic_tema_oscuro" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCerrarSesion"
+        style="@style/Mashup.Boton.Secundario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textSize="13sp"
+        app:icon="@drawable/ic_m_log_out"
+        app:iconSize="18dp" />
+</LinearLayout>

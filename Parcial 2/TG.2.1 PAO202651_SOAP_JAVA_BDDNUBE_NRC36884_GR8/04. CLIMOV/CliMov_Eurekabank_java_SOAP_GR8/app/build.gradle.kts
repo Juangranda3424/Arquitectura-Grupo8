@@ -1,0 +1,49 @@
+plugins {
+  alias(libs.plugins.android.application)
+}
+
+android {
+  namespace = "ec.edu.monster"
+  compileSdk {
+    version = release(37)
+  }
+
+  defaultConfig {
+    applicationId = "ec.edu.monster"
+    minSdk = 24
+    targetSdk = 37
+    versionCode = 1
+    versionName = "1.0"
+  }
+
+  buildTypes {
+    release {
+      optimization {
+        enable = false
+      }
+    }
+  }
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+  }
+  buildFeatures {
+    viewBinding = true
+  }
+}
+
+dependencies {
+  implementation(libs.androidx.appcompat)
+  implementation(libs.material)
+  implementation(libs.androidx.constraintlayout)
+  implementation(libs.androidx.activity)
+  implementation(libs.androidx.lifecycle.viewmodel)
+  implementation(libs.androidx.lifecycle.livedata)
+  // Mashup: JSON de las agencias para el mapa (Java puro: también corre en las pruebas locales)
+  implementation(libs.gson)
+  // Mashup: lectura de códigos QR con la cámara (ZXing embebido) y desde una imagen (ZXing core)
+  implementation(libs.zxing.embedded)
+  implementation(libs.zxing.core)
+  testImplementation(libs.junit)
+  testImplementation(libs.androidx.arch.core.testing)
+}

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="./04. CLICON/CliCon_Eurekabank_dotnet_REST_GR8/CliCon_Eurekabank_dotnet_REST_GR8.csproj" />
+  <Project Path="./04. CLIESC/CliEsc_Eurekabank_dotnet_REST_GR8/CliEsc_Eurekabank_dotnet_REST_GR8.csproj" />
+  <Project Path="./04. CLIMOV/CliMov_Eurekabank_dotnet_REST_GR8/CliMov_Eurekabank_dotnet_REST_GR8.csproj" />
+  <Project Path="./04. CLIWEB/CliWeb_Eurekabank_dotnet_REST_GR8/CliWeb_Eurekabank_dotnet_REST_GR8.csproj" />
+  <Project Path="./04. SERVIDOR/WR_EUREKABANK_REST_GR8/WR_EUREKABANK_REST_GR8.csproj" />
+</Solution>

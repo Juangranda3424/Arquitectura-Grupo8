@@ -1,0 +1,104 @@
+<UserControl x:Class="ec.edu.monster.vista.MenuVista"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista"
+             xmlns:ctrl="clr-namespace:ec.edu.monster.controlador">
+    <!-- Menú principal (S8): tarjetas KPI de la sesión · cuadrícula 2 × 2 de operaciones · cerrar sesión.
+         Mismo saludo y mismos comandos que antes; solo cambia la presentación. -->
+    <StackPanel>
+        <Grid Margin="-8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Tarjeta KPI con el degradado de la marca -->
+            <Border Grid.Column="0" Style="{StaticResource TarjetaGradienteEstilo}" Margin="8,0">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.EtiquetaSesion}"
+                               Style="{StaticResource KpiEtiqueta}" />
+                    <TextBlock Text="{Binding Saludo}" Style="{StaticResource KpiValor}" FontSize="22"
+                               Margin="0,10,0,0" />
+                    <TextBlock Text="{x:Static vista:Textos.TextoSesionActiva}"
+                               Style="{StaticResource TextoMarcaSecundario}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource TarjetaEstilo}" Margin="8,0">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.EtiquetaOperaciones}"
+                               Style="{StaticResource EtiquetaCampo}" />
+                    <TextBlock Text="{x:Static vista:Textos.ValorOperaciones}"
+                               Style="{StaticResource TextoResultado}" Margin="0,6,0,0" />
+                    <TextBlock Text="{x:Static vista:Textos.TextoOperaciones}"
+                               Style="{StaticResource TextoSecundarioEstilo}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource TarjetaEstilo}" Margin="8,0">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.EtiquetaBanco}"
+                               Style="{StaticResource EtiquetaCampo}" />
+                    <TextBlock Text="{x:Static vista:Textos.NombreAplicacion}"
+                               Style="{StaticResource TextoResultado}" Margin="0,6,0,0" />
+                    <TextBlock Text="{x:Static vista:Textos.SubtituloGrupo}"
+                               Style="{StaticResource TextoSecundarioEstilo}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <TextBlock Text="{x:Static vista:Textos.SeccionOperaciones}" Style="{StaticResource TituloSeccion}"
+                   Margin="0,28,0,0" />
+
+        <!-- UniformGrid no tiene espaciado: Margin 8 en cada tarjeta y -8 en el contenedor dan 16 entre ellas -->
+        <UniformGrid Columns="2" Margin="-8,10,-8,0">
+            <Button x:Name="Deposito" Style="{StaticResource BotonTarjeta}"
+                    Command="{Binding ElegirCommand}"
+                    CommandParameter="{x:Static ctrl:Operacion.Deposito}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.OpcionDeposito}"
+                               Style="{StaticResource TituloTarjeta}" />
+                    <TextBlock Text="{x:Static vista:Textos.DescripcionDeposito}"
+                               Style="{StaticResource TextoSecundarioEstilo}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource BotonTarjeta}" Command="{Binding ElegirCommand}"
+                    CommandParameter="{x:Static ctrl:Operacion.Retiro}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.OpcionRetiro}"
+                               Style="{StaticResource TituloTarjeta}" />
+                    <TextBlock Text="{x:Static vista:Textos.DescripcionRetiro}"
+                               Style="{StaticResource TextoSecundarioEstilo}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource BotonTarjeta}" Command="{Binding ElegirCommand}"
+                    CommandParameter="{x:Static ctrl:Operacion.Transferencia}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.OpcionTransferencia}"
+                               Style="{StaticResource TituloTarjeta}" />
+                    <TextBlock Text="{x:Static vista:Textos.DescripcionTransferencia}"
+                               Style="{StaticResource TextoSecundarioEstilo}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource BotonTarjeta}" Command="{Binding ElegirCommand}"
+                    CommandParameter="{x:Static ctrl:Operacion.Movimientos}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static vista:Textos.OpcionMovimientos}"
+                               Style="{StaticResource TituloTarjeta}" />
+                    <TextBlock Text="{x:Static vista:Textos.DescripcionMovimientos}"
+                               Style="{StaticResource TextoSecundarioEstilo}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Button>
+        </UniformGrid>
+
+        <StackPanel Orientation="Horizontal" Margin="0,28,0,0">
+            <Border Style="{StaticResource PildoraSuave}">
+                <TextBlock Text="{x:Static vista:Textos.SelloOperacion}"
+                           Style="{StaticResource TextoPildoraSuave}" />
+            </Border>
+            <Button Content="{x:Static vista:Textos.CerrarSesion}" Style="{StaticResource BotonSecundario}"
+                    Command="{Binding CerrarSesionCommand}" Margin="16,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

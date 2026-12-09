@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Border x:Class="ec.edu.monster.vista.TarjetaResultado"
+        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        Style="{StaticResource Tarjeta}">
+    <!-- Tarjeta de resultado de una operación que cambia un saldo (S8). Su BindingContext es un DatosMovimiento. En el
+         móvil ocupa el ancho completo y varias se apilan. El signo acompaña siempre al color. -->
+    <VerticalStackLayout Spacing="10">
+        <Label Text="{Binding Estado}" Style="{StaticResource TarjetaTitulo}" />
+        <Label Text="{Binding Monto}" FontSize="26" FontAttributes="Bold" HorizontalTextAlignment="Center"
+               TextColor="{AppThemeBinding Light={StaticResource ClaroExito}, Dark={StaticResource OscuroExito}}">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding Suma}" Value="False">
+                    <Setter Property="TextColor"
+                            Value="{AppThemeBinding Light={StaticResource ClaroError}, Dark={StaticResource OscuroError}}" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+        <Label Text="{Binding Variacion}" Style="{StaticResource TarjetaTexto}" />
+        <BoxView Style="{StaticResource TarjetaDivisor}" />
+        <Label Text="{Binding Pie}" Style="{StaticResource TarjetaPie}" />
+    </VerticalStackLayout>
+</Border>

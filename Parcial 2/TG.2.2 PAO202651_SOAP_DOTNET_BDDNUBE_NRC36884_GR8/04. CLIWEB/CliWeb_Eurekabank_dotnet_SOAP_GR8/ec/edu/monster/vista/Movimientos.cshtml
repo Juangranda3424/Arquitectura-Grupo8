@@ -1,0 +1,25 @@
+@model MovimientosModelo
+@* Consultar movimientos (ancho completo). Lo entrega MovimientoControlador: la cuenta escrita, el mensaje con el campo
+   marcado, el aviso de «sin movimientos» o la tabla de la cuenta consultada. *@
+@{
+    ViewData["Titulo"] = Textos.TituloMovimientos;
+    ViewData["Modo"] = "aplicacion";
+    ViewData["Ancho"] = "completo";
+}
+<ui-formulario accion="/movimientos" ocupado="@Textos.Consultando">
+    <ui-encabezado>@Textos.TituloMovimientos</ui-encabezado>
+    <ui-campo-con-acciones>
+        <ui-campo id="cuenta" etiqueta="@Textos.CodigoCuenta" valor="@Model.Cuenta" autofocus="true" invalido="@(Model.Invalido == "cuenta")" />
+        <ui-fila-botones>
+            <ui-boton>@Textos.Consultar</ui-boton>
+            <ui-boton tipo="secundario" href="/menu" cancelar="true">@Textos.Cancelar</ui-boton>
+        </ui-fila-botones>
+    </ui-campo-con-acciones>
+    <ui-mensaje mensaje="@Model.Error" />
+    <ui-mensaje mensaje="@Model.SinMovimientos" tipo="exito" />
+</ui-formulario>
+@if (Model.Tabla is { } tabla)
+{
+    <ui-tabla titulo="@Textos.MovimientosDe(Model.CuentaConsultada ?? "")" cantidad="@Textos.CantidadMovimientos(tabla.Cantidad)"
+              columnas="@tabla.Columnas" al-derecha="@tabla.AlDerecha" filas="@tabla.Filas" />
+}

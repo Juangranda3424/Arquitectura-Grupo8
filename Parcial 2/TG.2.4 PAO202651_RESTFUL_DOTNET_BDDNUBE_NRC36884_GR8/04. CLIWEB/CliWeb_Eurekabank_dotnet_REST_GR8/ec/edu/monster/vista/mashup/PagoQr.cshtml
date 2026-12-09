@@ -1,0 +1,27 @@
+@model EscanerModelo
+@{
+    ViewData["Titulo"] = "Pagar con QR";
+    ViewData["Icono"] = "qr-code";
+}
+@if (Model.Error is not null)
+{
+    <p class="mensaje mensaje--error" role="alert">@Model.Error</p>
+}
+<p>Enfoque el código QR del establecimiento con la cámara o cargue una imagen del código.</p>
+<div id="lector" class="panel lector" data-destino="@Url.Content("~/mashup/pago/qr")"></div>
+<p id="mensajeLector" class="mensaje mensaje--error" role="alert" hidden></p>
+
+<h2 class="titulo-seccion">O introduzca el código manualmente</h2>
+<form method="get" action="@Url.Content("~/mashup/pago/qr")">
+    <div class="grupo">
+        <label for="token">Código del establecimiento</label>
+        <input class="campo" id="token" name="token" type="text" maxlength="60" required />
+    </div>
+    <div class="acciones">
+        <button type="submit" class="boton boton--primario">Buscar establecimiento</button>
+    </div>
+</form>
+<script src="https://unpkg.com/html5-qrcode@@2.3.8/html5-qrcode.min.js"
+        integrity="sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+"
+        crossorigin="anonymous"></script>
+<script src="~/mashup/js/pago-qr.js" asp-append-version="true"></script>

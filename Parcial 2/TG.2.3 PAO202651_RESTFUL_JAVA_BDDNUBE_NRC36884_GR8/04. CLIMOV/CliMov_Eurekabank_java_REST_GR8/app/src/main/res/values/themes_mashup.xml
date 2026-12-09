@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Tema del Mashup, tema CLARO. Hereda la identidad del Grupo 8 (S8): el Mashup ya no tiene paleta propia, solo un
+      nombre de tema distinto porque se aplica por actividad desde el manifiesto.
+    -->
+    <style name="Theme.Mashup" parent="Theme.CliMov_Eurekabank_java_REST_GR8">
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

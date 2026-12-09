@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.CuentasMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
+             xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
+             x:Name="Raiz">
+    <VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+        <Border Style="{StaticResource MPanel}" Padding="14">
+            <HorizontalStackLayout Spacing="12">
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_wallet.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
+                <Label Text="{x:Static vista:TextosMashup.TituloCuentas}" Style="{StaticResource MTitulo}" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <vista:ZonaEstadoMashup />
+        <Label Text="{x:Static vista:TextosMashup.SinCuentas}" Style="{StaticResource MTextoBase}"
+               IsVisible="{Binding SinCuentas}" />
+
+        <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Cuentas}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="modelo:CuentaDto">
+                    <Border Style="{StaticResource MPanel}">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
+                            <Label Text="{Binding Numero}" Style="{StaticResource MTituloSeccion}" FontSize="16" />
+                            <Label Grid.Column="1" Text="{Binding SaldoCompleto}" Style="{StaticResource MTituloSeccion}"
+                                   FontSize="16" HorizontalTextAlignment="End"
+                                   TextColor="{AppThemeBinding Light={StaticResource ClaroPrimario}, Dark={StaticResource OscuroPrimario}}" />
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Detalle}"
+                                   Style="{StaticResource MTextoBase}" FontSize="13" />
+                            <Button Grid.Row="2" Grid.Column="1" Text="{x:Static vista:TextosMashup.TituloMovimientos}"
+                                    Style="{StaticResource MBotonSecundario}" FontSize="13"
+                                    Command="{Binding BindingContext.VerMovimientosCommand, Source={x:Reference Raiz}, x:DataType=ContentView}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

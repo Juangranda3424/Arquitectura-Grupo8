@@ -1,0 +1,31 @@
+<resources>
+    <!--
+      Android exige el nombre de la aplicación como recurso (etiqueta del manifiesto). Los textos de pantalla viven en
+      vista/Textos.java y mashup/vista/TextosMashup.java, no aquí. Aquí solo están la marca del Grupo 8 (S8) y las
+      etiquetas que necesita la navegación lateral, que el framework pide como recurso.
+    -->
+    <string name="app_name">EurekaBank</string>
+
+    <!-- Marca compartida del Grupo 8 -->
+    <string name="marca_nombre">EurekaBank</string>
+    <string name="marca_subtitulo">Grupo 8 · Arquitectura de Software</string>
+    <string name="marca_integrantes">Kevin Asmal · Josué Guallichico · Juan Granda</string>
+    <string name="marca_curso">NRC 36884 · GR8</string>
+    <string name="marca_logo">EurekaBank, Grupo 8</string>
+
+    <!-- Navegación lateral del menú principal -->
+    <string name="nav_deposito">Depósito</string>
+    <string name="nav_retiro">Retiro</string>
+    <string name="nav_transferencia">Transferencia</string>
+    <string name="nav_movimientos">Movimientos</string>
+    <string name="nav_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Acciones y descripciones -->
+    <string name="accion_tema">Cambiar entre modo claro y oscuro</string>
+    <string name="accion_abrir_menu">Abrir el menú</string>
+    <string name="etiqueta_seccion">Operaciones</string>
+    <string name="etiqueta_sesion_activa">Sesión activa</string>
+    <string name="etiqueta_operacion">Operación</string>
+    <string name="login_ayuda">Ingrese sus credenciales de empleado</string>
+    <string name="login_ayuda_mashup">Ingrese sus credenciales de cliente</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campo de texto: borde normal y anillo índigo de foco (S8). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/campo_enfocado" android:state_focused="true" />
+    <item android:drawable="@drawable/campo_base" />
+</selector>

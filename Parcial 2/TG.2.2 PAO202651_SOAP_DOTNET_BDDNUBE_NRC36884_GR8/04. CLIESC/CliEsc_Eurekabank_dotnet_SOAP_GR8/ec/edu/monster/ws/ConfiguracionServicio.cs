@@ -1,0 +1,59 @@
+using System.ServiceModel;
+
+namespace ec.edu.monster.ws;
+
+/// <summary>
+/// Configuración del transporte de los proxies generados: URL completa de cada servicio, binding y tiempos límite.
+/// No usa la URL que trae cada <c>Reference.cs</c>
+/// </summary>
+public static class ConfiguracionServicio
+{
+    /// <summary>
+    /// URLs completas por defecto de los tres servicios: el servidor .NET local (perfil http).
+    /// Cada una se puede sobrescribir sin recompilar con la variable de entorno <c>WS_URL_&lt;SERVICIO&gt;</c>
+    /// (<c>AUTENTICACION</c>, <c>TRANSACCION</c> o <c>REPORTE</c>).
+    /// </summary>
+    public const string UrlAutenticacionPorDefecto = "http://localhost:5267/ServicioAutenticacion";
+    public const string UrlTransaccionPorDefecto = "http://localhost:5267/ServicioTransaccion";
+    public const string UrlReportePorDefecto = "http://localhost:5267/ServicioReporte";
+
+    /// <summary>Tiempo límite de apertura, envío, recepción y cierre.</summary>
+    public static readonly TimeSpan TiempoLimite = TimeSpan.FromSeconds(10);
+
+    public static string UrlAutenticacion() => UrlConfigurada("autenticacion", UrlAutenticacionPorDefecto);
+
+    public static string UrlTransaccion() => UrlConfigurada("transaccion", UrlTransaccionPorDefecto);
+
+    public static string UrlReporte() => UrlConfigurada("reporte", UrlReportePorDefecto);
+
+    public static string UrlConfigurada(string servicio, string urlPorDefecto) =>
+        UrlConfigurada(servicio, urlPorDefecto, Environment.GetEnvironmentVariable);
+
+    internal static string UrlConfigurada(string servicio, string urlPorDefecto, Func<string, string?> variable)
+    {
+        string? url = variable("WS_URL_" + servicio.ToUpperInvariant());
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            url = urlPorDefecto;
+        }
+        return NormalizarUrl(url);
+    }
+
+    internal static string NormalizarUrl(string url) => url.Trim().TrimEnd('/');
+
+    /// <summary>
+    /// El esquema de la URL decide el modo: <c>https</c> usa seguridad de transporte; <c>http</c>, ninguna.
+    /// El servidor local solo publica HTTP.
+    /// </summary>
+    public static BasicHttpBinding CrearBinding(string url)
+    {
+        bool https = url.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+        return new BasicHttpBinding(https ? BasicHttpSecurityMode.Transport : BasicHttpSecurityMode.None)
+        {
+            OpenTimeout = TiempoLimite,
+            SendTimeout = TiempoLimite,
+            ReceiveTimeout = TiempoLimite,
+            CloseTimeout = TiempoLimite
+        };
+    }
+}

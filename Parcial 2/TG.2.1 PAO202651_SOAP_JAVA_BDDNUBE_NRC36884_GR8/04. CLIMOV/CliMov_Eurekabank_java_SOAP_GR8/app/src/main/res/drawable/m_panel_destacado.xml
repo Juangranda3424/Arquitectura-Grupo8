@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel con borde de 2dp en el índigo de marca (.saldo-destacado). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/m_superficie" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/m_primario" />
+    <corners android:radius="16dp" />
+</shape>

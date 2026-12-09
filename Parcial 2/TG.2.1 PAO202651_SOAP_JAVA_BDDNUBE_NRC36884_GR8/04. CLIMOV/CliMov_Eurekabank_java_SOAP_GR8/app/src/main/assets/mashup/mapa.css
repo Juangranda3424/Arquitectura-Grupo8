@@ -1,0 +1,151 @@
+/*
+ * Estilos de la página del mapa dentro del WebView del Mashup. Mismos tokens y componentes del Mashup web
+ * (estilos.css y mapa.css, tema claro); solo se incluye lo que esta página usa. Disposición de teléfono: el mapa queda fijo
+ * arriba y los controles se desplazan debajo.
+ */
+:root {
+    --radio: 8px;
+    --primario: #264C73;
+    --primario-p: #1C3B59;
+    --secundario: #475766;
+    --secundario-p: #354250;
+    --sobre-accion: #FFFFFF;
+    --campo-fondo: #FFFFFF;
+    --campo-texto: #172430;
+    --campo-borde: #677583;
+
+    --fondo: #F8FAFC;
+    --superficie: #FFFFFF;
+    --barra: #D9EAFD;
+    --deshabilitado: #9AA6B2;
+    --texto: #172430;
+    --texto-sec: #495765;
+    --borde: #BCCCDC;
+    --error: #B91C1C;
+    --exito: #15803D;
+    --foco: #264C73;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font: 16px/1.4 Roboto, "Segoe UI", system-ui, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Mapa: fijo arriba, los controles pasan por debajo ---------- */
+.mapa-marco {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--fondo);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--borde);
+}
+#mapa {
+    width: 100%;
+    height: 42vh;
+    min-height: 240px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.localizador { padding: 12px; }
+
+/* Teléfono en horizontal: el mapa fijo ocuparía toda la altura y taparía los controles; se ponen lado a lado */
+@media (orientation: landscape) and (max-height: 600px) {
+    body { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .mapa-marco { height: 100vh; border-bottom: 0; border-right: 1px solid var(--borde); }
+    #mapa { height: calc(100vh - 16px); min-height: 0; }
+}
+
+/* ---------- Paneles y mensajes ---------- */
+.panel, .mensaje {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+.panel { padding: 16px; }
+.mensaje { margin: 16px 0; padding: 12px; font-size: 14px; border-left-width: 4px; }
+.mensaje--error { border-left-color: var(--error); }
+.mensaje--exito { border-left-color: var(--exito); }
+.mensaje[hidden] { display: none; }
+
+.localizador__panel h2 { margin: 24px 0 12px; font-size: 18px; }
+.localizador__panel h2:first-child { margin-top: 0; }
+
+/* ---------- Formularios ---------- */
+.grupo { margin-bottom: 16px; }
+label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.campo {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid var(--campo-borde);
+    border-radius: var(--radio);
+    background: var(--campo-fondo);
+    color: var(--campo-texto);
+    font: inherit;
+}
+.campo:focus, .boton:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+select.campo {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 40px;
+    background: var(--campo-fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23424242' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") right 12px center no-repeat;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: var(--radio);
+    color: var(--sobre-accion);
+    font: inherit;
+    font-weight: 700;
+}
+.boton--primario { background: var(--primario); }
+.boton--primario:active { background: var(--primario-p); }
+.boton--secundario { background: var(--secundario); }
+.boton--secundario:active { background: var(--secundario-p); }
+.boton:disabled { background: var(--deshabilitado); color: var(--texto); }
+.bloque { width: 100%; margin-bottom: 8px; }
+
+/* ---------- Acordeón (details/summary) ---------- */
+.acordeon { margin: 0 0 8px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.acordeon summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 40px 10px 12px;
+    font-weight: 700;
+    list-style: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23424242' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") right 12px center no-repeat;
+}
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon[open] summary { border-bottom: 1px solid var(--borde); background-color: var(--barra); border-radius: var(--radio) var(--radio) 0 0; }
+.acordeon__contenido { padding: 12px; }
+.acordeon__contenido .grupo { margin-bottom: 8px; }
+.aviso { color: var(--texto-sec); font-size: 14px; }
+
+/* ---------- Agencia y rutas ---------- */
+#datosAgencia p, #instrucciones li { margin: 4px 0; font-size: 14px; overflow-wrap: anywhere; }
+#instrucciones h2 { margin: 24px 0 12px; font-size: 18px; }
+
+.ruta {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+.ruta--elegida { border: 2px solid var(--primario); }
+.ruta p { margin: 0 0 8px; }

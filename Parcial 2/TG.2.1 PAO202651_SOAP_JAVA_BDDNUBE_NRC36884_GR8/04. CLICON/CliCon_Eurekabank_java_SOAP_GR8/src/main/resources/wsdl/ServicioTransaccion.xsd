@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is Eclipse Metro/4.0.4.payara-p1 (FISH-10142-Metro-4.0.4-fa01c0b; 2025-07-11T17:44:37+0100) XMLWS-Impl/4.0.3 XMLWS-API/4.0.2 XMLB-Impl/4.0.5 XMLB-API/4.0.2 git-revision#fa01c0b. --><xs:schema xmlns:tns="http://ws.monster.edu.ec/" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="1.0" targetNamespace="http://ws.monster.edu.ec/">
+
+<xs:element name="realizarDeposito" type="tns:realizarDeposito"/>
+
+<xs:element name="realizarDepositoResponse" type="tns:realizarDepositoResponse"/>
+
+<xs:element name="realizarRetiro" type="tns:realizarRetiro"/>
+
+<xs:element name="realizarRetiroResponse" type="tns:realizarRetiroResponse"/>
+
+<xs:element name="realizarTransferencia" type="tns:realizarTransferencia"/>
+
+<xs:element name="realizarTransferenciaResponse" type="tns:realizarTransferenciaResponse"/>
+
+<xs:complexType name="realizarDeposito">
+<xs:sequence>
+<xs:element name="codigoCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="usuarioEmpleado" type="xs:string" minOccurs="0"/>
+<xs:element name="claveEmpleado" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="realizarDepositoResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaDeposito" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaDeposito">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="codigoCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoAnterior" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoNuevo" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroMovimiento" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="RespuestaBase">
+<xs:sequence>
+<xs:element name="estado" type="xs:string" minOccurs="0"/>
+<xs:element name="codigo" type="xs:string" minOccurs="0"/>
+<xs:element name="mensaje" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="realizarRetiro">
+<xs:sequence>
+<xs:element name="codigoCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="usuarioEmpleado" type="xs:string" minOccurs="0"/>
+<xs:element name="claveEmpleado" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="realizarRetiroResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaRetiro" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaRetiro">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="codigoCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoAnterior" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoNuevo" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroMovimiento" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="realizarTransferencia">
+<xs:sequence>
+<xs:element name="cuentaOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="cuentaDestino" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="usuarioEmpleado" type="xs:string" minOccurs="0"/>
+<xs:element name="claveEmpleado" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="realizarTransferenciaResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaTransferencia" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaTransferencia">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="cuentaOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="cuentaDestino" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoAnteriorOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoNuevoOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoAnteriorDestino" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoNuevoDestino" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroMovimientoOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroMovimientoDestino" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+</xs:schema>

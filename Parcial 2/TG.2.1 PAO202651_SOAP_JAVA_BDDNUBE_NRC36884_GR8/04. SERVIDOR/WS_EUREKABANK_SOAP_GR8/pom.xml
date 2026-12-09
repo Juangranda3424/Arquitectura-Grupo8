@@ -1,0 +1,258 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>ec.edu.monster</groupId>
+    <artifactId>WS_EUREKABANK_SOAP_GR8</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+    <name>WS_EUREKABANK_SOAP_GR8</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <jakartaee>11.0.0</jakartaee>
+        <metro>4.0.6</metro>
+        <mysql>8.4.0</mysql>
+        <junit>5.10.2</junit>
+        <mockito>5.11.0</mockito>
+        <!-- Mashup: Hibernate 7 implementa Jakarta Persistence 3.2, la de Payara 7 -->
+        <hibernate>7.4.17.Final</hibernate>
+        <jackson>2.21.9</jackson>
+        <zxing>3.5.4</zxing>
+        <jbcrypt>0.4</jbcrypt>
+    </properties>
+
+    <dependencies>
+        <!-- Jakarta EE 11 (CDI, etc.). No incluye JAX-WS: ver webservices-rt -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>${jakartaee}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- JAX-WS (jakarta.jws, jakarta.xml.ws) y JAXB para compilar; Payara aporta la implementación.
+             No quitar: sin esto el IDE deja de reconocer las anotaciones SOAP -->
+        <dependency>
+            <groupId>org.glassfish.metro</groupId>
+            <artifactId>webservices-rt</artifactId>
+            <version>${metro}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Driver JDBC dentro del WAR -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>${mysql}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.protobuf</groupId>
+                    <artifactId>protobuf-java</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- Mashup. ORM: se excluyen las APIs que ya trae Payara -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate}</version>
+            <exclusions>
+                <exclusion><groupId>jakarta.persistence</groupId><artifactId>jakarta.persistence-api</artifactId></exclusion>
+                <exclusion><groupId>jakarta.transaction</groupId><artifactId>jakarta.transaction-api</artifactId></exclusion>
+                <exclusion><groupId>jakarta.xml.bind</groupId><artifactId>jakarta.xml.bind-api</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jaxb</groupId><artifactId>jaxb-runtime</artifactId></exclusion>
+                <exclusion><groupId>jakarta.inject</groupId><artifactId>jakarta.inject-api</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <!-- Mashup. JSON de las APIs externas (Frankfurter) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson}</version>
+        </dependency>
+        <!-- Mashup. Contraseñas de los usuarios -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>${jbcrypt}</version>
+        </dependency>
+        <!-- Mashup. Imagen del código QR -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>${zxing}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>${zxing}</version>
+            <exclusions>
+                <exclusion><groupId>org.jcommander</groupId><artifactId>jcommander</artifactId></exclusion>
+                <exclusion><groupId>com.github.jai-imageio</groupId><artifactId>jai-imageio-core</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- Pruebas unitarias: se ejecutan con la base de datos apagada -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>${mockito}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>WS_EUREKABANK_SOAP_GR8</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <argLine>-XX:+EnableDynamicAgentLoading</argLine>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!--
+            Arranque local con Payara Micro (Jakarta EE 11). Opt-in: no afecta al build normal.
+
+                mvn -Prun package     compila, empaqueta y arranca el servidor en http://localhost:8080
+                mvn -Prun exec:exec   arranca sin recompilar, usando el WAR ya empaquetado
+
+            El arranque cuelga de la fase `package` a proposito: el boton Run de NetBeans
+            ejecuta `package`, asi que con la configuracion `run` elegida en la barra el
+            servidor levanta solo.
+
+            Payara Micro no incluye el runtime de JAX-WS (el WAR se despliega pero los
+            servicios SOAP responden 404). Por eso este perfil agrega dos cosas:
+
+              - `jaxws-rt` como dependencia normal, asi que el RI viaja dentro del WAR
+                (WEB-INF/lib);
+              - `src/run/webapp/WEB-INF/sun-jaxws.xml`, el descriptor que le dice al RI
+                que publique cada servicio en /ServicioAutenticacion, /ServicioTransaccion,
+                /ServicioReporte y /ServicioMashup (las mismas URLs que usa un Payara
+                Server o GlassFish completo).
+
+            El build sin perfil no incluye ninguna de las dos, asi que el WAR normal y un
+            Payara Server o GlassFish completo siguen usando el runtime JAX-WS del servidor.
+
+            La conexion a la base viene del entorno del proceso (EUREKA_DB_URL,
+            EUREKA_DB_USER, EUREKA_DB_PASSWORD): hay que exportarlas antes de arrancar.
+            Payara Micro se descarga la primera vez desde Maven Central a target/;
+            usa el `java` del PATH, que debe ser JDK 21 (Payara 7 corre sobre Java SE 21).
+        -->
+        <profile>
+            <id>run</id>
+            <properties>
+                <payara.micro.version>7.2026.10</payara.micro.version>
+                <payara.micro.port>8080</payara.micro.port>
+                <payara.micro.jar>${project.build.directory}/payara-micro-${payara.micro.version}.jar</payara.micro.jar>
+                <jaxws.rt.version>4.0.3</jaxws.rt.version>
+            </properties>
+            <dependencies>
+                <!-- Runtime JAX-WS (Metro) para que Payara Micro publique los servicios SOAP -->
+                <dependency>
+                    <groupId>com.sun.xml.ws</groupId>
+                    <artifactId>jaxws-rt</artifactId>
+                    <version>${jaxws.rt.version}</version>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <version>3.8.1</version>
+                        <executions>
+                            <execution>
+                                <id>copiar-payara-micro</id>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>copy</goal>
+                                </goals>
+                                <configuration>
+                                    <artifactItems>
+                                        <artifactItem>
+                                            <groupId>fish.payara.extras</groupId>
+                                            <artifactId>payara-micro</artifactId>
+                                            <version>${payara.micro.version}</version>
+                                            <type>jar</type>
+                                            <outputDirectory>${project.build.directory}</outputDirectory>
+                                            <destFileName>payara-micro-${payara.micro.version}.jar</destFileName>
+                                        </artifactItem>
+                                    </artifactItems>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.5.0</version>
+                        <configuration>
+                            <executable>java</executable>
+                            <arguments>
+                                <argument>-jar</argument>
+                                <argument>${payara.micro.jar}</argument>
+                                <argument>--port</argument>
+                                <argument>${payara.micro.port}</argument>
+                                <argument>--noCluster</argument>
+                                <argument>--rootDir</argument>
+                                <argument>${project.build.directory}/payara-micro</argument>
+                                <argument>--deploy</argument>
+                                <argument>${project.build.directory}/${project.build.finalName}.war</argument>
+                            </arguments>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>arrancar-payara-micro</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-war-plugin</artifactId>
+                        <version>3.4.0</version>
+                        <configuration>
+                            <webResources>
+                                <resource>
+                                    <directory>${project.basedir}/src/run/webapp</directory>
+                                </resource>
+                            </webResources>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

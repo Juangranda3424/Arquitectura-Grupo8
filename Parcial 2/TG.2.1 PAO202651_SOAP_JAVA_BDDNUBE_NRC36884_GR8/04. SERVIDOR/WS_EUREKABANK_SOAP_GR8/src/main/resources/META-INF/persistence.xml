@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+    <!--
+        La URL, el usuario y la clave NO van aquí: los entrega
+        ec.edu.monster.mashup.config.JpaUtil desde el archivo .env (ConfiguracionBD).
+        Solo se mapean las tablas del Mashup (mash_*); las del SOA se acceden por JDBC.
+    -->
+    <persistence-unit name="EurekaBankPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>ec.edu.monster.mashup.model.Cliente</class>
+        <class>ec.edu.monster.mashup.model.Usuario</class>
+        <class>ec.edu.monster.mashup.model.Cuenta</class>
+        <class>ec.edu.monster.mashup.model.Movimiento</class>
+        <class>ec.edu.monster.mashup.model.Establecimiento</class>
+        <class>ec.edu.monster.mashup.model.CodigoQR</class>
+        <class>ec.edu.monster.mashup.model.Pago</class>
+        <class>ec.edu.monster.mashup.model.Agencia</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+            <!--
+                Sin instrumentación de clases: Payara arranca esta unidad al
+                desplegar y el transformador de Hibernate provoca
+                ClassCircularityError. Las relaciones LAZY usan proxies.
+            -->
+            <property name="hibernate.enhancer.enableDirtyTracking" value="false"/>
+            <property name="hibernate.enhancer.enableLazyInitialization" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

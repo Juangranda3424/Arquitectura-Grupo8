@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema del Mashup, tema OSCURO (completo: Android no combina estilos entre calificadores). -->
+    <style name="Theme.Mashup" parent="Theme.CliMov_Eurekabank_java_REST_GR8">
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

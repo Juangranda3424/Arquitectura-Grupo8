@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.MenuVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista"
+             xmlns:ctrl="clr-namespace:ec.edu.monster.controlador">
+    <!-- Menú principal (S8): tarjeta KPI con el saludo del empleado y una tarjeta por operación, en dos columnas en
+         pantalla ancha y en una en la angosta. -->
+    <VerticalStackLayout Spacing="18">
+        <Border Style="{StaticResource TarjetaKpi}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="{x:Static vista:Textos.TituloMenu}" Style="{StaticResource TarjetaKpiTitulo}" />
+                <Label Text="{Binding Saludo}" Style="{StaticResource TarjetaKpiValor}" FontSize="22" />
+                <Label Text="{x:Static vista:Textos.AyudaMenu}" Style="{StaticResource TarjetaKpiTexto}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid x:Name="Opciones" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16"
+              RowSpacing="0">
+            <Border x:Name="TarjetaDeposito" Grid.Row="0" Grid.Column="0" Style="{StaticResource PanelSuperficie}" Margin="0,0,0,16">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ElegirCommand}"
+                                          CommandParameter="{x:Static ctrl:Operacion.Deposito}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="10">
+                    <Border Style="{StaticResource IconoTile}" HorizontalOptions="Start">
+                        <Image Source="mb_coins.png" Style="{StaticResource IconoTileImagen}" />
+                    </Border>
+                    <Label Text="{x:Static vista:Textos.OpcionDeposito}" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="{x:Static vista:Textos.DescripcionDeposito}" Style="{StaticResource TextoAyuda}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="TarjetaRetiro" Grid.Row="0" Grid.Column="1" Style="{StaticResource PanelSuperficie}" Margin="0,0,0,16">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ElegirCommand}"
+                                          CommandParameter="{x:Static ctrl:Operacion.Retiro}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="10">
+                    <Border Style="{StaticResource IconoTile}" HorizontalOptions="Start">
+                        <Image Source="mb_wallet.png" Style="{StaticResource IconoTileImagen}" />
+                    </Border>
+                    <Label Text="{x:Static vista:Textos.OpcionRetiro}" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="{x:Static vista:Textos.DescripcionRetiro}" Style="{StaticResource TextoAyuda}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="TarjetaTransferencia" Grid.Row="1" Grid.Column="0" Style="{StaticResource PanelSuperficie}" Margin="0,0,0,16">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ElegirCommand}"
+                                          CommandParameter="{x:Static ctrl:Operacion.Transferencia}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="10">
+                    <Border Style="{StaticResource IconoTile}" HorizontalOptions="Start">
+                        <Image Source="mb_arrow_left_right.png" Style="{StaticResource IconoTileImagen}" />
+                    </Border>
+                    <Label Text="{x:Static vista:Textos.OpcionTransferencia}" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="{x:Static vista:Textos.DescripcionTransferencia}" Style="{StaticResource TextoAyuda}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="TarjetaMovimientos" Grid.Row="1" Grid.Column="1" Style="{StaticResource PanelSuperficie}" Margin="0,0,0,16">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ElegirCommand}"
+                                          CommandParameter="{x:Static ctrl:Operacion.Movimientos}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="10">
+                    <Border Style="{StaticResource IconoTile}" HorizontalOptions="Start">
+                        <Image Source="mb_history.png" Style="{StaticResource IconoTileImagen}" />
+                    </Border>
+                    <Label Text="{x:Static vista:Textos.OpcionMovimientos}" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="{x:Static vista:Textos.DescripcionMovimientos}" Style="{StaticResource TextoAyuda}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Button Text="{x:Static vista:Textos.CerrarSesion}" Style="{StaticResource BotonSecundario}"
+                Command="{Binding CerrarSesionCommand}" HorizontalOptions="Start" />
+    </VerticalStackLayout>
+</ContentView>

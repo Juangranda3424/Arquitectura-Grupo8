@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo la subcarpeta qr/ de la caché de la app: ahí se escribe la imagen del QR que se comparte. -->
+<paths>
+    <cache-path
+        name="qr"
+        path="qr/" />
+</paths>

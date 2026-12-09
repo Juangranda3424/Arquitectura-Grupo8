@@ -1,0 +1,21 @@
+@model MenuModelo
+@* Menú principal (ancho amplio). Lo entrega MenuControlador: nombre y paterno del empleado de la sesión. La tarjeta con
+   degradado saluda; debajo, las cuatro operaciones como tarjetas y el cierre de sesión. *@
+@{
+    ViewData["Titulo"] = Textos.TituloMenu;
+    ViewData["Modo"] = "aplicacion";
+    ViewData["Ancho"] = "amplio";
+}
+<section class="hero">
+    <p class="hero__etiqueta">@Textos.NombreAplicacion · @Textos.Ventanilla</p>
+    <ui-encabezado plano="true">@Textos.Saludo(Model.Nombre, Model.Paterno)</ui-encabezado>
+    <p class="hero__nota">@Textos.ElijaOperacion</p>
+</section>
+<h2 class="titulo-seccion">@Textos.Operaciones</h2>
+<ui-cuadricula-acciones>
+    <ui-boton href="/deposito" ancho="true">@Textos.OpcionDeposito</ui-boton>
+    <ui-boton href="/retiro" ancho="true">@Textos.OpcionRetiro</ui-boton>
+    <ui-boton href="/transferencia" ancho="true">@Textos.OpcionTransferencia</ui-boton>
+    <ui-boton href="/movimientos" ancho="true">@Textos.OpcionMovimientos</ui-boton>
+</ui-cuadricula-acciones>
+<ui-cerrar-sesion />
