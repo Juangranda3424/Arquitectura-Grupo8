@@ -1,0 +1,18 @@
+@model LoginModelo
+@* Acceso (disposición dividida). Lo entrega AutenticacionControlador: el usuario escrito (se conserva), el mensaje y el
+   campo con error. La clave nunca vuelve a la página. *@
+@{
+    ViewData["Titulo"] = Textos.TituloLogin;
+}
+<ui-formulario accion="/login" ocupado="@Textos.IniciandoSesion">
+    <ui-encabezado aplicacion="true">@Textos.TituloLogin</ui-encabezado>
+    <ui-campo id="usuario" etiqueta="@Textos.Usuario" valor="@Model.Usuario" autocomplete="username"
+              autofocus="@(Model.Invalido != "clave")" invalido="@(Model.Invalido == "usuario")" />
+    <ui-campo id="clave" etiqueta="@Textos.Clave" tipo="password" autocomplete="current-password"
+              autofocus="@(Model.Invalido == "clave")" invalido="@(Model.Invalido == "clave")" />
+    <div class="fila-botones">
+        <ui-boton>@Textos.IniciarSesion</ui-boton>
+        <ui-boton tipo="secundario" href="/mashup/login">Mashup</ui-boton>
+    </div>
+    <ui-mensaje mensaje="@Model.Error" />
+</ui-formulario>

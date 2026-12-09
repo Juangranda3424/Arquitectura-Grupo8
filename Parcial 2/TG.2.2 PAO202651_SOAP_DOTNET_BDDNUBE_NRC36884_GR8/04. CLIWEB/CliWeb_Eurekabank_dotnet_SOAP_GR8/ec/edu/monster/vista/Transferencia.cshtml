@@ -1,0 +1,32 @@
+@model TransferenciaModelo
+@* Transferencia (640). Lo entrega TransferenciaControlador: lo que dejó el POST anterior (se muestra una sola vez): el
+   mensaje o el éxito, el campo con error, lo escrito y las dos tarjetas (origen y destino). *@
+@{
+    ViewData["Titulo"] = Textos.TituloTransferencia;
+    ViewData["Modo"] = "aplicacion";
+    ViewData["Ancho"] = "amplio";
+}
+<ui-formulario accion="/transferencia" ocupado="@Textos.Procesando">
+    <ui-encabezado>@Textos.TituloTransferencia</ui-encabezado>
+    <ui-fila-campos>
+        <ui-campo id="origen" etiqueta="@Textos.CuentaOrigen" valor="@Model.Origen"
+                  autofocus="@(Model.Invalido != "destino" && Model.Invalido != "importe")" invalido="@(Model.Invalido == "origen")" />
+        <ui-campo id="destino" etiqueta="@Textos.CuentaDestino" valor="@Model.Destino"
+                  autofocus="@(Model.Invalido == "destino")" invalido="@(Model.Invalido == "destino")" />
+    </ui-fila-campos>
+    <ui-campo id="importe" etiqueta="@Textos.Importe" valor="@Model.Importe" inputmode="decimal" centrado="true"
+              autofocus="@(Model.Invalido == "importe")" invalido="@(Model.Invalido == "importe")" />
+    <ui-fila-botones>
+        <ui-boton>@Textos.Transferir</ui-boton>
+        <ui-boton tipo="secundario" href="/menu" cancelar="true">@Textos.Cancelar</ui-boton>
+    </ui-fila-botones>
+    <ui-mensaje mensaje="@Model.Error" />
+    <ui-mensaje mensaje="@Model.Exito" tipo="exito" />
+</ui-formulario>
+@if (Model.TarjetaOrigen is { } origen && Model.TarjetaDestino is { } destino)
+{
+    <ui-tarjetas>
+        <ui-tarjeta titulo="@origen.Estado" suma="@origen.Suma" monto="@origen.Monto" variacion="@origen.Variacion" pie="@origen.Pie" />
+        <ui-tarjeta titulo="@destino.Estado" suma="@destino.Suma" monto="@destino.Monto" variacion="@destino.Variacion" pie="@destino.Pie" />
+    </ui-tarjetas>
+}

@@ -1,0 +1,552 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is Eclipse Metro/4.0.4.payara-p1 (FISH-10142-Metro-4.0.4-fa01c0b; 2025-07-11T17:44:37+0100) XMLWS-Impl/4.0.3 XMLWS-API/4.0.2 XMLB-Impl/4.0.5 XMLB-API/4.0.2 git-revision#fa01c0b. --><xs:schema xmlns:tns="http://ws.monster.edu.ec/" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="1.0" targetNamespace="http://ws.monster.edu.ec/">
+
+<xs:element name="mashupConvertirMoneda" type="tns:mashupConvertirMoneda"/>
+
+<xs:element name="mashupConvertirMonedaResponse" type="tns:mashupConvertirMonedaResponse"/>
+
+<xs:element name="mashupDepositar" type="tns:mashupDepositar"/>
+
+<xs:element name="mashupDepositarResponse" type="tns:mashupDepositarResponse"/>
+
+<xs:element name="mashupGenerarQr" type="tns:mashupGenerarQr"/>
+
+<xs:element name="mashupGenerarQrResponse" type="tns:mashupGenerarQrResponse"/>
+
+<xs:element name="mashupIdentificarComercio" type="tns:mashupIdentificarComercio"/>
+
+<xs:element name="mashupIdentificarComercioResponse" type="tns:mashupIdentificarComercioResponse"/>
+
+<xs:element name="mashupIniciarSesion" type="tns:mashupIniciarSesion"/>
+
+<xs:element name="mashupIniciarSesionResponse" type="tns:mashupIniciarSesionResponse"/>
+
+<xs:element name="mashupListarAgencias" type="tns:mashupListarAgencias"/>
+
+<xs:element name="mashupListarAgenciasResponse" type="tns:mashupListarAgenciasResponse"/>
+
+<xs:element name="mashupListarComercios" type="tns:mashupListarComercios"/>
+
+<xs:element name="mashupListarComerciosResponse" type="tns:mashupListarComerciosResponse"/>
+
+<xs:element name="mashupListarCuentas" type="tns:mashupListarCuentas"/>
+
+<xs:element name="mashupListarCuentasResponse" type="tns:mashupListarCuentasResponse"/>
+
+<xs:element name="mashupListarHistorialPagos" type="tns:mashupListarHistorialPagos"/>
+
+<xs:element name="mashupListarHistorialPagosResponse" type="tns:mashupListarHistorialPagosResponse"/>
+
+<xs:element name="mashupListarMovimientos" type="tns:mashupListarMovimientos"/>
+
+<xs:element name="mashupListarMovimientosResponse" type="tns:mashupListarMovimientosResponse"/>
+
+<xs:element name="mashupObtenerComprobante" type="tns:mashupObtenerComprobante"/>
+
+<xs:element name="mashupObtenerComprobanteResponse" type="tns:mashupObtenerComprobanteResponse"/>
+
+<xs:element name="mashupObtenerPerfil" type="tns:mashupObtenerPerfil"/>
+
+<xs:element name="mashupObtenerPerfilResponse" type="tns:mashupObtenerPerfilResponse"/>
+
+<xs:element name="mashupObtenerQr" type="tns:mashupObtenerQr"/>
+
+<xs:element name="mashupObtenerQrResponse" type="tns:mashupObtenerQrResponse"/>
+
+<xs:element name="mashupPagarConQr" type="tns:mashupPagarConQr"/>
+
+<xs:element name="mashupPagarConQrResponse" type="tns:mashupPagarConQrResponse"/>
+
+<xs:element name="mashupRegistrarComercio" type="tns:mashupRegistrarComercio"/>
+
+<xs:element name="mashupRegistrarComercioResponse" type="tns:mashupRegistrarComercioResponse"/>
+
+<xs:element name="mashupRetirar" type="tns:mashupRetirar"/>
+
+<xs:element name="mashupRetirarResponse" type="tns:mashupRetirarResponse"/>
+
+<xs:complexType name="mashupIdentificarComercio">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="token" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupIdentificarComercioResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupDatosComercio" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupDatosComercio">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="ruc" type="xs:string" minOccurs="0"/>
+<xs:element name="direccion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="RespuestaBase">
+<xs:sequence>
+<xs:element name="estado" type="xs:string" minOccurs="0"/>
+<xs:element name="codigo" type="xs:string" minOccurs="0"/>
+<xs:element name="mensaje" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupObtenerPerfil">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupObtenerPerfilResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupPerfil" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupPerfil">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="nombreCompleto" type="xs:string" minOccurs="0"/>
+<xs:element name="identificacion" type="xs:string" minOccurs="0"/>
+<xs:element name="correo" type="xs:string" minOccurs="0"/>
+<xs:element name="telefono" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupRetirar">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="idCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="valor" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupRetirarResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupOperacion" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupOperacion">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="tipo" type="xs:string" minOccurs="0"/>
+<xs:element name="valor" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoAnterior" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoNuevo" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="moneda" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupIniciarSesion">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupIniciarSesionResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupSesion" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupSesion">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="clienteId" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="rol" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupPagarConQr">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="idCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="token" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="claveIdempotencia" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupPagarConQrResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupReferencia" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupReferencia">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="referencia" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupGenerarQr">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="idComercio" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupGenerarQrResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupQr" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupQr">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="idQR" type="xs:string" minOccurs="0"/>
+<xs:element name="contenido" type="xs:string" minOccurs="0"/>
+<xs:element name="imagenBase64" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupListarAgencias">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarAgenciasResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupAgencias" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupAgencias">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="agencias" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="agencia" type="tns:MashupAgencia" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="MashupAgencia">
+<xs:sequence>
+<xs:element name="id" type="xs:string" minOccurs="0"/>
+<xs:element name="codigoAgencia" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="direccion" type="xs:string" minOccurs="0"/>
+<xs:element name="ciudad" type="xs:string" minOccurs="0"/>
+<xs:element name="provincia" type="xs:string" minOccurs="0"/>
+<xs:element name="telefono" type="xs:string" minOccurs="0"/>
+<xs:element name="horario" type="xs:string" minOccurs="0"/>
+<xs:element name="servicios" type="xs:string" minOccurs="0"/>
+<xs:element name="latitud" type="xs:string" minOccurs="0"/>
+<xs:element name="longitud" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupDepositar">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="idCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="valor" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupDepositarResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupOperacion" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupObtenerComprobante">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="referencia" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupObtenerComprobanteResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupPago" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupPago">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="referencia" type="xs:string" minOccurs="0"/>
+<xs:element name="cliente" type="xs:string" minOccurs="0"/>
+<xs:element name="comercio" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="moneda" type="xs:string" minOccurs="0"/>
+<xs:element name="cuentaOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="estadoPago" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupListarHistorialPagos">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarHistorialPagosResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupPagos" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupPagos">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="pagos" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="pago" type="tns:MashupPago" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="MashupPago">
+<xs:sequence>
+<xs:element name="referencia" type="xs:string" minOccurs="0"/>
+<xs:element name="cliente" type="xs:string" minOccurs="0"/>
+<xs:element name="comercio" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="moneda" type="xs:string" minOccurs="0"/>
+<xs:element name="cuentaOrigen" type="xs:string" minOccurs="0"/>
+<xs:element name="estadoPago" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarComercios">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarComerciosResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupComercios" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupComercios">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="comercios" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="comercio" type="tns:MashupComercio" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="MashupComercio">
+<xs:sequence>
+<xs:element name="id" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="ruc" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroCuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="estadoComercio" type="xs:string" minOccurs="0"/>
+<xs:element name="idQR" type="xs:string" minOccurs="0"/>
+<xs:element name="token" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarCuentas">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarCuentasResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupCuentas" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupCuentas">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="cuentas" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="cuenta" type="tns:MashupCuenta" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="MashupCuenta">
+<xs:sequence>
+<xs:element name="id" type="xs:string" minOccurs="0"/>
+<xs:element name="numero" type="xs:string" minOccurs="0"/>
+<xs:element name="tipo" type="xs:string" minOccurs="0"/>
+<xs:element name="saldo" type="xs:string" minOccurs="0"/>
+<xs:element name="moneda" type="xs:string" minOccurs="0"/>
+<xs:element name="estadoCuenta" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupConvertirMoneda">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="cuenta" type="xs:string" minOccurs="0"/>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="origen" type="xs:string" minOccurs="0"/>
+<xs:element name="destino" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupConvertirMonedaResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupConversion" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupConversion">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="importe" type="xs:string" minOccurs="0"/>
+<xs:element name="origen" type="xs:string" minOccurs="0"/>
+<xs:element name="destino" type="xs:string" minOccurs="0"/>
+<xs:element name="tasa" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="resultado" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="mashupObtenerQr">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="idQr" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupObtenerQrResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupQr" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupRegistrarComercio">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="ruc" type="xs:string" minOccurs="0"/>
+<xs:element name="direccion" type="xs:string" minOccurs="0"/>
+<xs:element name="telefono" type="xs:string" minOccurs="0"/>
+<xs:element name="correo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupRegistrarComercioResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupComercios" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarMovimientos">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0"/>
+<xs:element name="clave" type="xs:string" minOccurs="0"/>
+<xs:element name="idCuenta" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="mashupListarMovimientosResponse">
+<xs:sequence>
+<xs:element name="respuesta" type="tns:RespuestaMashupMovimientos" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="RespuestaMashupMovimientos">
+<xs:complexContent>
+<xs:extension base="tns:RespuestaBase">
+<xs:sequence>
+<xs:element name="movimientos" minOccurs="0">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="movimiento" type="tns:MashupMovimiento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="MashupMovimiento">
+<xs:sequence>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="tipo" type="xs:string" minOccurs="0"/>
+<xs:element name="valor" type="xs:string" minOccurs="0"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="saldoResultante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

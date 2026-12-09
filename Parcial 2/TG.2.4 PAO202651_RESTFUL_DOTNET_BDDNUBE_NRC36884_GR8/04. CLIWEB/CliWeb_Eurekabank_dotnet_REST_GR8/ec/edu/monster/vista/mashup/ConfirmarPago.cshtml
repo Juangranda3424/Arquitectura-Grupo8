@@ -1,0 +1,48 @@
+@model ConfirmarPagoModelo
+@{
+    ViewData["Titulo"] = "Confirmar pago";
+    ViewData["Icono"] = "shield-check";
+}
+@if (Model.Error is not null)
+{
+    <p class="mensaje mensaje--error" role="alert">@Model.Error</p>
+}
+<dl class="panel datos">
+    <dt>Establecimiento</dt>
+    <dd>@Model.Comercio.Nombre</dd>
+    <dt>RUC</dt>
+    <dd>@Model.Comercio.Ruc</dd>
+    <dt>Dirección</dt>
+    <dd>@Model.Comercio.Direccion</dd>
+</dl>
+@if (Model.Cuentas.Count == 0)
+{
+    <p class="mensaje mensaje--error" role="alert">No tiene cuentas activas para pagar</p>
+}
+else
+{
+    <h2 class="titulo-seccion">Datos del pago</h2>
+    <form method="post" action="@Url.Content("~/mashup/pago/confirmar")">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="token" value="@Model.Token" />
+        <input type="hidden" name="clave" value="@Model.Clave" />
+        <div class="grupo">
+            <label for="idCuenta">Cuenta de origen</label>
+            <select class="campo" id="idCuenta" name="idCuenta" required>
+                @foreach (var cuenta in Model.Cuentas)
+                {
+                    <option value="@cuenta.Id">@cuenta.Numero - @cuenta.Moneda @cuenta.SaldoTexto</option>
+                }
+            </select>
+        </div>
+        <div class="grupo">
+            <label for="importe">Importe a pagar (USD)</label>
+            <input class="campo" id="importe" name="importe" type="text" inputmode="decimal" maxlength="17" placeholder="0.00" value="@Model.Importe" required />
+        </div>
+        <p>Revise el establecimiento y el importe antes de confirmar.</p>
+        <div class="acciones">
+            <button type="submit" class="boton boton--primario">Confirmar pago</button>
+            <a class="boton boton--secundario" href="~/mashup/pago-qr">Cancelar</a>
+        </div>
+    </form>
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!-- Presentación clara del Mashup (tonos morados). Prefijo M: no toca la presentación oscura de la ventanilla. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="MFondo">#F7F5FC</Color>
+    <Color x:Key="MSuperficie">#FFFFFF</Color>
+    <Color x:Key="MBarra">#EDE9FE</Color>
+    <Color x:Key="MBorde">#D9D2EA</Color>
+    <Color x:Key="MPrimario">#6D28D9</Color>
+    <Color x:Key="MSecundario">#4B4563</Color>
+    <Color x:Key="MTexto">#1E1033</Color>
+    <Color x:Key="MCampoBorde">#6B6280</Color>
+    <Color x:Key="MError">#B91C1C</Color>
+    <Color x:Key="MExito">#15803D</Color>
+
+    <Style x:Key="MTextoBase" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+    <Style x:Key="MTitulo" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="MEtiqueta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="MPanel" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource MSuperficie}" />
+        <Setter Property="Stroke" Value="{StaticResource MBorde}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style x:Key="MCampo" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource MSuperficie}" />
+        <Setter Property="Stroke" Value="{StaticResource MCampoBorde}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+    <Style x:Key="MEntrada" TargetType="Entry">
+        <Setter Property="PlaceholderColor" Value="{StaticResource MCampoBorde}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+    <Style x:Key="MBoton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource MPrimario}" />
+        <Setter Property="TextColor" Value="{StaticResource MSuperficie}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="Padding" Value="16,12" />
+    </Style>
+    <Style x:Key="MBotonSecundario" TargetType="Button" BasedOn="{StaticResource MBoton}">
+        <Setter Property="BackgroundColor" Value="{StaticResource MSecundario}" />
+    </Style>
+</ResourceDictionary>

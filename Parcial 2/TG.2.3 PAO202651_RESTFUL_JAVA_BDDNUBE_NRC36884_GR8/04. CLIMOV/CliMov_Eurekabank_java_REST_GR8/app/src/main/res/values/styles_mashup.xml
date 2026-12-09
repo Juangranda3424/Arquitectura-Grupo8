@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Componentes del Mashup (equivalentes de los de estilos.css). Los layouts solo referencian estos estilos. -->
+<resources>
+
+    <style name="Mashup.Boton.Primario" parent="Widget.Material3.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/m_boton_texto</item>
+        <item name="backgroundTint">@color/m_boton_primario_fondo</item>
+        <item name="iconTint">@color/m_boton_texto</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+
+    <style name="Mashup.Boton.Secundario" parent="Mashup.Boton.Primario">
+        <item name="backgroundTint">@color/m_boton_secundario_fondo</item>
+    </style>
+
+    <!-- Opción del panel: botón grande con el ícono encima del texto (.opcion). -->
+    <style name="Mashup.Boton.Opcion" parent="Mashup.Boton.Primario">
+        <item name="android:minHeight">96dp</item>
+        <item name="iconGravity">top</item>
+        <item name="iconSize">32dp</item>
+    </style>
+
+    <!-- Panel: superficie blanca con borde y radio 8 (.panel). -->
+    <style name="Mashup.Panel" parent="">
+        <item name="android:background">@drawable/m_panel</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Encabezado de pantalla (.encabezado): panel con ícono y título grande. -->
+    <style name="Mashup.Encabezado" parent="Mashup.Panel">
+        <item name="android:textSize">28sp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">12dp</item>
+    </style>
+
+    <style name="Mashup.Etiqueta" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Campo" parent="">
+        <item name="android:background">@drawable/m_campo</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/m_campo_texto</item>
+        <item name="android:textColorHint">@color/m_campo_borde</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Mashup.Texto" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Mashup.TextoSecundario" parent="">
+        <item name="android:textColor">@color/m_texto_sec</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Zona de estado: indicador, error o éxito. -->
+    <style name="Mashup.Estado.Indicador" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Mashup.Mensaje" parent="">
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Selector (select.campo del web): campo con la flecha a la derecha. -->
+    <style name="Mashup.Selector" parent="">
+        <item name="android:background">@drawable/m_spinner</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingEnd">24dp</item>
+    </style>
+
+    <!-- Título de sección (.titulo-seccion). -->
+    <style name="Mashup.Seccion" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Tarjeta de resultado (.tarjeta). -->
+    <style name="Mashup.Tarjeta.Titulo" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/m_campo_borde</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Mashup.Tarjeta.Monto" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Tarjeta.Texto" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/m_campo_texto</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Mashup.Tarjeta.Pie" parent="">
+        <item name="android:gravity">end</item>
+        <item name="android:textColor">@color/m_campo_borde</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Datos de un panel de detalle (dt/dd del web). -->
+    <style name="Mashup.Dato.Etiqueta" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Mashup.Dato.Valor" parent="">
+        <item name="android:textColor">@color/m_texto</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

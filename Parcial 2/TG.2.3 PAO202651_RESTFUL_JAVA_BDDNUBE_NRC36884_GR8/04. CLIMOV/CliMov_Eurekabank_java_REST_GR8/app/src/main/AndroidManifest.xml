@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Mashup: lectura del QR de pago con la cámara. Es opcional: también se puede cargar una imagen o escribir el código. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <!-- Mashup: «Usar mi ubicación actual» en el mapa de agencias. Es opcional: también se puede marcar el punto o escribir las coordenadas. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+
+    <application
+        android:name=".AplicacionCliente"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CliMov_Eurekabank_java_REST_GR8">
+
+        <!-- El login es siempre la pantalla de entrada. -->
+        <activity
+            android:name=".vista.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".vista.MenuActivity"
+            android:exported="false" />
+        <activity
+            android:name=".vista.DepositoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".vista.RetiroActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".vista.TransferenciaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".vista.MovimientoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Mashup: pantallas en tema claro (Theme.Mashup); el SOA conserva su tema oscuro. -->
+        <activity
+            android:name=".mashup.vista.MashupLoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".mashup.vista.MashupDashboardActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Mashup" />
+        <activity
+            android:name=".mashup.vista.MashupPerfilActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup" />
+        <activity
+            android:name=".mashup.vista.MashupCuentasActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup" />
+        <activity
+            android:name=".mashup.vista.MashupMovimientosActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".mashup.vista.MashupConversionActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".mashup.vista.MashupPagoQrActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".mashup.vista.MashupConfirmarPagoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".mashup.vista.MashupComprobanteActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup" />
+        <activity
+            android:name=".mashup.vista.MashupHistorialPagosActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup" />
+        <!-- El mapa no se recrea al rotar (se perdería la ubicación, la agencia y la ruta elegidas): el WebView se adapta solo. -->
+        <activity
+            android:name=".mashup.vista.MashupAgenciasActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup" />
+        <activity
+            android:name=".mashup.vista.MashupComerciosActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".mashup.vista.MashupQrComercioActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mashup" />
+
+        <!-- Compartir la imagen del QR: se entrega a la otra app por un URI temporal de solo lectura, sin permisos de almacenamiento. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- La pantalla de la cámara de ZXing viene fija en horizontal; se le quita ese atributo para que siga al sensor. -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            tools:remove="android:screenOrientation" />
+    </application>
+
+</manifest>

@@ -1,0 +1,29 @@
+@model LoginMashupModelo
+@{
+    ViewData["Titulo"] = "Iniciar sesión";
+    ViewData["Modo"] = "acceso";
+}
+<h1 class="encabezado encabezado--aplicacion">@await Html.PartialAsync("mashup/_Icono", "landmark")EurekaBank Mashup</h1>
+@if (Model.Exito is not null)
+{
+    <p class="mensaje mensaje--exito" role="status">@Model.Exito</p>
+}
+<form method="post" action="@Url.Content("~/mashup/login")">
+    @Html.AntiForgeryToken()
+    <div class="grupo">
+        <label for="username">Usuario</label>
+        <input class="campo" id="username" name="username" type="text" value="@Model.Usuario" maxlength="50" autocomplete="username" required autofocus />
+    </div>
+    <div class="grupo">
+        <label for="password">Contraseña</label>
+        <input class="campo" id="password" name="password" type="password" maxlength="72" autocomplete="current-password" required />
+    </div>
+    <div class="acciones">
+        <button type="submit" class="boton boton--primario">Iniciar sesión</button>
+        <a class="boton boton--secundario" href="~/login">SOA</a>
+    </div>
+</form>
+@if (Model.Error is not null)
+{
+    <p class="mensaje mensaje--error" role="alert">@Model.Error</p>
+}

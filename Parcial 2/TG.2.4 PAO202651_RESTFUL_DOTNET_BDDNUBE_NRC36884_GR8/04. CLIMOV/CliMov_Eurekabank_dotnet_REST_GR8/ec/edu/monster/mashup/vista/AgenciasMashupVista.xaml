@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.AgenciasMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista">
+    <!-- Ocupa toda la página: el mapa y sus controles se desplazan dentro del WebView. -->
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+        <Border Style="{StaticResource MPanel}" Margin="16,12,16,0" Padding="16,10">
+            <HorizontalStackLayout Spacing="12">
+                <Image Source="m_map_pin.png" HeightRequest="26" WidthRequest="26" />
+                <Label Text="{x:Static vista:TextosMashup.TituloAgencias}" Style="{StaticResource MTitulo}" />
+            </HorizontalStackLayout>
+        </Border>
+        <vista:ZonaEstadoMashup Grid.Row="1" Margin="16,0" />
+        <ContentView x:Name="Mapa" Grid.Row="2" />
+    </Grid>
+</ContentView>

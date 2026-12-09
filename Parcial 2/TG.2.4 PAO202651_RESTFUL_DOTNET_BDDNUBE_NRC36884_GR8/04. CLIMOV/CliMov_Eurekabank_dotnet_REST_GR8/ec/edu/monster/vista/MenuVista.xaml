@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.MenuVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista"
+             xmlns:ctrl="clr-namespace:ec.edu.monster.controlador">
+    <!-- Menú principal (PANTALLAS.md §2): saludo · cuatro botones de 96 de alto, apilados · Cerrar sesión. El saludo es
+         texto grande en negrita, sin contenedor. -->
+    <VerticalStackLayout Spacing="16">
+        <Label Text="{Binding Saludo}" Style="{StaticResource TituloAplicacion}" Margin="0,0,0,8" />
+
+        <Button Text="{x:Static vista:Textos.OpcionDeposito}" Style="{StaticResource BotonMenu}"
+                Command="{Binding ElegirCommand}" CommandParameter="{x:Static ctrl:Operacion.Deposito}" />
+        <Button Text="{x:Static vista:Textos.OpcionRetiro}" Style="{StaticResource BotonMenu}"
+                Command="{Binding ElegirCommand}" CommandParameter="{x:Static ctrl:Operacion.Retiro}" />
+        <Button Text="{x:Static vista:Textos.OpcionTransferencia}" Style="{StaticResource BotonMenu}"
+                Command="{Binding ElegirCommand}" CommandParameter="{x:Static ctrl:Operacion.Transferencia}" />
+        <Button Text="{x:Static vista:Textos.OpcionMovimientos}" Style="{StaticResource BotonMenu}"
+                Command="{Binding ElegirCommand}" CommandParameter="{x:Static ctrl:Operacion.Movimientos}" />
+
+        <Button Text="{x:Static vista:Textos.CerrarSesion}" Style="{StaticResource BotonSecundario}"
+                Command="{Binding CerrarSesionCommand}" Margin="0,16,0,0" />
+    </VerticalStackLayout>
+</ContentView>

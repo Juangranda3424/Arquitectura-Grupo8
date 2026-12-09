@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  Agencias y rutas del Mashup en el móvil: la misma página del Mashup web (agencias.jsp) dentro de un WebView. Leaflet va
+  empaquetado en la app; solo los mosaicos de OpenStreetMap y las rutas de OSRM salen a internet. La app entrega las agencias
+  con EurekaMapa.cargarAgencias(...): este HTML no conoce las credenciales ni llama al servidor de EurekaBank.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Agencias y rutas</title>
+    <link rel="stylesheet" href="leaflet/leaflet.css">
+    <link rel="stylesheet" href="mapa.css">
+</head>
+<body class="tema-claro">
+    <div class="mapa-marco">
+        <div id="mapa"></div>
+    </div>
+
+    <main class="localizador" id="localizador">
+        <section class="panel localizador__panel">
+            <h2>1. Su ubicación</h2>
+            <button type="button" id="btnUbicacion" class="boton boton--secundario bloque">Usar mi ubicación actual</button>
+            <button type="button" id="btnMarcar" class="boton boton--secundario bloque">Marcar en el mapa</button>
+            <details class="acordeon" id="manual">
+                <summary>Digitar ubicación manualmente</summary>
+                <form id="formCoordenadas" class="acordeon__contenido">
+                    <div class="grupo">
+                        <label for="coordenadas">Latitud y longitud</label>
+                        <input class="campo" id="coordenadas" type="text" placeholder="-0.2910, -78.4770"
+                               maxlength="40" aria-describedby="ayudaCoordenadas" required>
+                        <p id="ayudaCoordenadas" class="aviso">Escriba la latitud y la longitud separadas por una coma. Ejemplo: -0.2910, -78.4770</p>
+                    </div>
+                    <button type="submit" class="boton boton--secundario bloque">Usar estas coordenadas</button>
+                </form>
+            </details>
+            <p id="estadoUbicacion" class="mensaje" role="status">Todavía no se ha indicado su ubicación.</p>
+
+            <h2>2. Agencia</h2>
+            <div class="grupo">
+                <label for="agencia">Seleccione una agencia</label>
+                <select class="campo" id="agencia">
+                    <option value="">Seleccione una agencia</option>
+                </select>
+            </div>
+            <div id="datosAgencia"></div>
+
+            <h2>3. Ruta</h2>
+            <div class="grupo">
+                <label for="criterio">Criterio de la mejor ruta</label>
+                <select class="campo" id="criterio">
+                    <option value="duration">Más rápida</option>
+                    <option value="distance">Más corta</option>
+                </select>
+            </div>
+            <button type="button" id="btnRutas" class="boton boton--primario bloque">Calcular rutas</button>
+            <p id="mensajeRutas" class="mensaje" role="status" hidden></p>
+            <div id="rutas"></div>
+            <div id="instrucciones"></div>
+        </section>
+    </main>
+
+    <script src="leaflet/leaflet.js"></script>
+    <script src="mapa.js"></script>
+</body>
+</html>

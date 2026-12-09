@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blanco sobre el relleno; deshabilitado: texto oscuro sobre gris (igual que .boton:disabled del web). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/m_texto" android:state_enabled="false" />
+    <item android:color="@color/m_sobre_accion" />
+</selector>

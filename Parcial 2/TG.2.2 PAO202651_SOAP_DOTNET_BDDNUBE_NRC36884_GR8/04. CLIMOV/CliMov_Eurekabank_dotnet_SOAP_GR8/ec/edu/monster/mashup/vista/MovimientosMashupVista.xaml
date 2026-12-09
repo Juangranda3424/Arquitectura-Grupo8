@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.MovimientosMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
+             xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
+             x:Name="Raiz">
+<VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+<Border Style="{StaticResource MPanel}">
+<HorizontalStackLayout Spacing="12">
+<Image Source="m_arrow_left_right.png" HeightRequest="26" WidthRequest="26" />
+<Label Text="{x:Static vista:TextosMashup.TituloMovimientos}" Style="{StaticResource MTitulo}" />
+</HorizontalStackLayout>
+</Border>
+<vista:ZonaEstadoMashup />
+<Border Style="{StaticResource MPanel}" IsVisible="{Binding HayResultado}" Stroke="{StaticResource MPrimario}">
+<VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+<Label Text="{Binding Resultado.Titulo}" Style="{StaticResource MEtiqueta}" HorizontalTextAlignment="Center" />
+<Label Text="{Binding Resultado.MontoTexto}" Style="{StaticResource MTitulo}" HorizontalTextAlignment="Center" />
+<Label Text="{Binding Resultado.VariacionTexto}" Style="{StaticResource MTextoBase}" HorizontalTextAlignment="Center" />
+<Label Text="{Binding Resultado.NumeroCuenta, StringFormat='Cuenta {0}'}" Style="{StaticResource MTextoBase}" FontSize="14" HorizontalTextAlignment="Center" />
+</VerticalStackLayout>
+</Border>
+<Border Style="{StaticResource MPanel}" IsVisible="{Binding HayCuenta}">
+<VerticalStackLayout>
+<Label Text="{x:Static vista:TextosMashup.SaldoDisponible}" Style="{StaticResource MTextoBase}" />
+<Label Text="{Binding Cuenta.SaldoCompleto}" Style="{StaticResource MTitulo}" TextColor="{StaticResource MPrimario}" />
+</VerticalStackLayout>
+</Border>
+<Label Text="{x:Static vista:TextosMashup.SinCuentas}" Style="{StaticResource MTextoBase}" IsVisible="{Binding SinCuentas}" />
+<VerticalStackLayout Spacing="12" IsVisible="{Binding HayCuentas}">
+<Label Text="{x:Static vista:TextosMashup.Cuenta}" Style="{StaticResource MEtiqueta}" />
+<Border Style="{StaticResource MCampo}">
+<Picker ItemsSource="{Binding Cuentas}" SelectedItem="{Binding Elegida, Mode=TwoWay}" ItemDisplayBinding="{Binding Item, x:DataType=modelo:CuentaDto}" TextColor="{StaticResource MTexto}" FontSize="16" />
+</Border>
+<Button Text="{x:Static vista:TextosMashup.Consultar}" Style="{StaticResource MBoton}" HorizontalOptions="Center" Command="{Binding ConsultarCommand}" />
+</VerticalStackLayout>
+<Label Text="{x:Static vista:TextosMashup.CuentaInactiva}" Style="{StaticResource MTextoBase}" IsVisible="{Binding Inactiva}" TextColor="{StaticResource MError}" />
+<VerticalStackLayout Spacing="12" IsVisible="{Binding PuedeOperar}">
+<Label Text="{x:Static vista:TextosMashup.RegistrarOperacion}" Style="{StaticResource MTitulo}" FontSize="18" Margin="0,16,0,0" />
+<Label Text="{x:Static vista:TextosMashup.Operacion}" Style="{StaticResource MEtiqueta}" />
+<Border Style="{StaticResource MCampo}">
+<Picker ItemsSource="{Binding Tipos}" SelectedIndex="{Binding Tipo, Mode=TwoWay}" TextColor="{StaticResource MTexto}" FontSize="16" />
+</Border>
+<Label Text="{x:Static vista:TextosMashup.Valor}" Style="{StaticResource MEtiqueta}" />
+<Border Style="{StaticResource MCampo}">
+<Entry Style="{StaticResource MEntrada}" Text="{Binding Valor, Mode=TwoWay}" Keyboard="Numeric" Placeholder="0.00" />
+</Border>
+<Button Text="{x:Static vista:TextosMashup.Registrar}" Style="{StaticResource MBoton}" HorizontalOptions="Center" Command="{Binding RegistrarCommand}" />
+</VerticalStackLayout>
+<VerticalStackLayout Spacing="12" IsVisible="{Binding HayCuenta}">
+<Label Text="{x:Static vista:TextosMashup.Historial}" Style="{StaticResource MTitulo}" FontSize="18" Margin="0,16,0,0" />
+<Label Text="{x:Static vista:TextosMashup.SinMovimientos}" Style="{StaticResource MTextoBase}" IsVisible="{Binding SinMovimientos}" />
+<VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Movimientos}">
+<BindableLayout.ItemTemplate>
+<DataTemplate x:DataType="modelo:MovimientoDto">
+<Border Style="{StaticResource MPanel}">
+<Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+<Label Text="{Binding FechaTexto}" Style="{StaticResource MEtiqueta}" />
+<Label Grid.Column="1" Text="{Binding ValorTexto}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource MExito}">
+<Label.Triggers>
+<DataTrigger TargetType="Label" Binding="{Binding Salida}" Value="True">
+<Setter Property="TextColor" Value="{StaticResource MError}" />
+</DataTrigger>
+</Label.Triggers>
+</Label>
+<Label Text="{Binding TipoTexto}" Style="{StaticResource MTextoBase}" Grid.Row="1" Grid.ColumnSpan="2" />
+<Label Text="{Binding Descripcion}" Style="{StaticResource MTextoBase}" Grid.Row="2" Grid.ColumnSpan="2" FontSize="14" />
+<Label Text="{Binding SaldoTexto, StringFormat='Saldo {0}'}" Style="{StaticResource MTextoBase}" Grid.Row="3" Grid.ColumnSpan="2" FontSize="14" HorizontalTextAlignment="End" />
+</Grid>
+</Border>
+</DataTemplate>
+</BindableLayout.ItemTemplate>
+</VerticalStackLayout>
+</VerticalStackLayout>
+</VerticalStackLayout>
+</ContentView>

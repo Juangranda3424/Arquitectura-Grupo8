@@ -1,0 +1,104 @@
+package ec.edu.monster.vista;
+
+/**
+ * Textos de pantalla: los mismos valores en todos los clientes de EurekaBank (los define
+ * {@code context/dominio/ESPECIFICACION_CLIENTES.md}, §8). El usuario ve siempre mensajes, nunca códigos.
+ * Copia de los compartidos de la consola, sin lo propio de ella (OPCION, PULSE_ENTER, PORTADA), más los botones de los clientes gráficos.
+ * Los mensajes del servidor no están aquí: se muestran tal cual llegan.
+ */
+public final class Textos {
+
+    // ---------------------------------------------------------------- generales
+    public static final String NOMBRE_APLICACION = "EurekaBank";
+    public static final String CANCELAR = "Cancelar";
+    public static final String SALIR = "Salir";
+    public static final String PROCESANDO = "Procesando…";
+    public static final String DEPOSITAR = "Depositar";
+    public static final String RETIRAR = "Retirar";
+    public static final String TRANSFERIR = "Transferir";
+    public static final String CONSULTAR = "Consultar";
+    public static final String CONSULTANDO = "Consultando…";
+    public static final String INICIANDO_SESION = "Iniciando sesión…";
+    public static final String ERROR_INESPERADO = "Ocurrió un error inesperado, intente nuevamente";
+    public static final String SESION_NO_VALIDA = "Su sesión ya no es válida, inicie sesión nuevamente";
+    private static final String CAMPO_OBLIGATORIO = "El campo %s es obligatorio";
+
+    // ---------------------------------------------------------------- login y menú
+    public static final String TITULO_LOGIN = "EUREKABANK";
+    public static final String USUARIO = "Usuario";
+    public static final String CLAVE = "Clave";
+    public static final String INICIAR_SESION = "Iniciar sesión";
+    public static final String CERRAR_SESION = "Cerrar sesión";
+    public static final String SESION_CERRADA = "Sesión cerrada";
+    private static final String SALUDO = "¡Hola de nuevo %s %s!";
+    private static final String PIE_MOVIMIENTO = "Cuenta %s · Mov. #%s";
+    private static final String EMPLEADO = "Empleado: %s %s (%s)";
+
+    public static final String TITULO_MENU = "Menú principal";
+    public static final String OPCION_DEPOSITO = "Depósito";
+    public static final String OPCION_RETIRO = "Retiro";
+    public static final String OPCION_TRANSFERENCIA = "Transferencia";
+    public static final String OPCION_MOVIMIENTOS = "Consultar movimientos";
+
+    // ---------------------------------------------------------------- operaciones
+    public static final String TITULO_DEPOSITO = "Depósito";
+    public static final String TITULO_RETIRO = "Retiro";
+    public static final String TITULO_TRANSFERENCIA = "Transferencia";
+    public static final String TITULO_MOVIMIENTOS = "Consultar movimientos";
+
+    public static final String EXITO_DEPOSITO = "Depósito realizado correctamente";
+    public static final String EXITO_RETIRO = "Retiro realizado correctamente";
+    public static final String EXITO_TRANSFERENCIA = "Transferencia realizada correctamente";
+
+    public static final String CODIGO_CUENTA = "Código de cuenta";
+    public static final String CUENTA_ORIGEN = "Cuenta de origen";
+    public static final String CUENTA_DESTINO = "Cuenta de destino";
+    public static final String IMPORTE = "Importe";
+
+    public static final String CUENTA = "Cuenta";
+    public static final String SALDO_ANTERIOR = "Saldo anterior";
+    public static final String SALDO_NUEVO = "Saldo nuevo";
+    public static final String NUMERO_MOVIMIENTO = "N.º de movimiento";
+
+    // ---------------------------------------------------------------- movimientos
+    public static final String SIN_MOVIMIENTOS = "La cuenta no tiene movimientos.";
+    public static final String NUMERO = "N.º";
+    public static final String FECHA = "Fecha";
+    public static final String TIPO = "Tipo";
+    public static final String ACCION = "Acción";
+    public static final String EMPLEADO_COLUMNA = "Empleado";
+    public static final String CUENTA_REFERENCIA = "Cuenta de referencia";
+    public static final String ACCION_INGRESO = "Ingreso";
+    public static final String ACCION_SALIDA = "Salida";
+    private static final String MOVIMIENTOS_DE = "Movimientos de la cuenta %s";
+    private static final String CANTIDAD_MOVIMIENTOS = "%d movimiento(s)";
+
+    private Textos() {
+    }
+
+    /** {@code El campo {campo} es obligatorio}, con la etiqueta de pantalla en minúscula. */
+    public static String campoObligatorio(String etiqueta) {
+        return String.format(CAMPO_OBLIGATORIO, etiqueta.toLowerCase());
+    }
+
+    public static String saludo(String nombre, String paterno) {
+        return String.format(SALUDO, nombre, paterno);
+    }
+
+    /** Pie de la tarjeta de resultado: {@code Cuenta {cuenta} · Mov. #{número}}. */
+    public static String pieMovimiento(String cuenta, String numeroMovimiento) {
+        return String.format(PIE_MOVIMIENTO, cuenta, numeroMovimiento);
+    }
+
+    public static String empleado(String nombre, String paterno, String codigoEmpleado) {
+        return String.format(EMPLEADO, nombre, paterno, codigoEmpleado);
+    }
+
+    public static String movimientosDe(String cuenta) {
+        return String.format(MOVIMIENTOS_DE, cuenta);
+    }
+
+    public static String cantidadMovimientos(int cantidad) {
+        return String.format(CANTIDAD_MOVIMIENTOS, cantidad);
+    }
+}

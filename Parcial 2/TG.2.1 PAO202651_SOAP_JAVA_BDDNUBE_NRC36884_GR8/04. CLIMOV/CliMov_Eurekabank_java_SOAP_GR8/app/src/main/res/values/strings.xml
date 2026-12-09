@@ -1,0 +1,8 @@
+<resources>
+    <!--
+      Android exige el nombre de la aplicación como recurso (etiqueta del manifiesto). Los demás textos de pantalla
+      viven en vista/Textos.java, no aquí: son los mismos en todos los clientes del proyecto.
+      Debe coincidir con Textos.NOMBRE_APLICACION.
+    -->
+    <string name="app_name">EurekaBank</string>
+</resources>

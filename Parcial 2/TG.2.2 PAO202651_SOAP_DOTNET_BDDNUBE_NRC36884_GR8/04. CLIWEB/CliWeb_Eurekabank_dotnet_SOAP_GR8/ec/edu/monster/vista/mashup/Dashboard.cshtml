@@ -1,0 +1,17 @@
+@model DashboardModelo
+@{
+    ViewData["Titulo"] = "Panel principal";
+    ViewData["Icono"] = "layout-dashboard";
+    ViewData["SinVolver"] = true;
+}
+<p>Bienvenido, @Model.Usuario.Nombre@(Model.Usuario.EsAdmin ? " (administrador)" : "").</p>
+<nav class="cuadricula" aria-label="Servicios disponibles">
+    @foreach (var opcion in Model.Opciones)
+    {
+        <a class="boton boton--primario opcion" href="@Url.Content("~" + opcion.Ruta)">
+            @await Html.PartialAsync("mashup/_Icono", opcion.Icono)
+            <span>@opcion.Titulo</span>
+            <small>@opcion.Descripcion</small>
+        </a>
+    }
+</nav>

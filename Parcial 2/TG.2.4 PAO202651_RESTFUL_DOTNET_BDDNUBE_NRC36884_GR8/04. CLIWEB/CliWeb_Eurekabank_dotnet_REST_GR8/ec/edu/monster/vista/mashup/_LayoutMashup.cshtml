@@ -1,0 +1,60 @@
+@using ec.edu.monster.mashup.modelo
+@using ec.edu.monster.mashup.controlador
+@inject SesionesMashup Sesiones
+@* Estructura de las pantallas del Mashup (tema claro). ViewData: "Titulo" (obligatorio), "Icono",
+   "Ancho" ("completo" para tablas) y "Modo" ("acceso" para el login). *@
+@{
+    var titulo = (string)ViewData["Titulo"]!;
+    var icono = ViewData["Icono"] as string;
+    var ancho = ViewData["Ancho"] as string;
+    var sesion = Context.Items[FiltroMashupAttribute.Contexto] as ContextoMashup;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@titulo - EurekaBank Mashup</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/mashup/css/estilos.css" asp-append-version="true" />
+</head>
+<body class="tema-claro">
+@if (ViewData["Modo"] as string == "acceso")
+{
+    <main class="acceso">
+        <div class="columna">
+            @RenderBody()
+        </div>
+    </main>
+}
+else
+{
+    <header class="barra">
+        <a class="barra__marca" href="~/mashup/dashboard">@await Html.PartialAsync("mashup/_Icono", "landmark")EurekaBank Mashup</a>
+        @if (sesion is not null)
+        {
+            <span class="barra__usuario">@sesion.Usuario.Nombre</span>
+            <form method="post" action="@Url.Content("~/mashup/logout")">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="boton boton--secundario">@await Html.PartialAsync("mashup/_Icono", "log-out")Cerrar sesión</button>
+            </form>
+        }
+    </header>
+    <main class="contenido @(ancho is null ? "" : "contenido--" + ancho)">
+        <h1 class="encabezado">
+            @if (icono is not null)
+            {
+                @await Html.PartialAsync("mashup/_Icono", icono)
+            }
+            @titulo
+        </h1>
+        @RenderBody()
+        @if (ViewData["SinVolver"] is null)
+        {
+            <a class="boton boton--secundario boton--salida" href="~/mashup/dashboard">@await Html.PartialAsync("mashup/_Icono", "arrow-left")Volver</a>
+        }
+    </main>
+}
+    <script src="~/mashup/js/app.js" asp-append-version="true"></script>
+</body>
+</html>

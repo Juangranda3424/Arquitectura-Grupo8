@@ -1,0 +1,242 @@
+/* Tokens de color. No usar colores sueltos fuera de este bloque.
+   Paleta (colorhunt.co/palette/f8fafcd9eafdbcccdc9aa6b2): #F8FAFC, #D9EAFD, #BCCCDC y #9AA6B2.
+   Es muy clara (la más oscura da 2.5:1 sobre blanco), por eso solo se usa para fondos, barra,
+   bordes y estados deshabilitados. Texto, botones y borde de campos son tonos derivados
+   del mismo matiz (210°). Los colores de éxito y error no están en la paleta. */
+:root {
+    --radio: 8px;
+    --primario: #264C73;
+    --primario-p: #1C3B59;
+    --secundario: #475766;
+    --secundario-p: #354250;
+    --sobre-accion: #FFFFFF;
+    --campo-fondo: #FFFFFF;
+    --campo-texto: #172430;
+    --campo-borde: #677583;
+
+    /* Imagen de fondo (img/fondo_app.png). Con 0.25 el texto sobre la imagen conserva
+       al menos 9:1 de contraste; no subir de 0.20 si hay texto secundario fuera de un panel. */
+    --opacidad-fondo: .25;
+    --tamano-fondo: min(70vmin, 720px);
+    --alto-barra: 68px;
+}
+
+.tema-claro {
+    --fondo: #F8FAFC;
+    --superficie: #FFFFFF;
+    --barra: #D9EAFD;
+    --deshabilitado: #9AA6B2;
+    --texto: #172430;
+    --texto-sec: #495765;
+    --borde: #BCCCDC;
+    --error: #B91C1C;
+    --exito: #15803D;
+    --foco: #264C73;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 16px/1.4 "Inter", "Segoe UI", Roboto, system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Imagen decorativa: fija, completa, centrada y con opacidad, detrás de todo el contenido */
+body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: var(--tamano-fondo);
+    height: var(--tamano-fondo);
+    transform: translate(-50%, -50%);
+    background: url("../img/fondo_app.png") center / contain no-repeat;
+    opacity: var(--opacidad-fondo);
+    pointer-events: none;
+}
+
+/* ---------- Íconos (Lucide) ---------- */
+.icono {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Disposición ---------- */
+.acceso { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+.columna { width: 100%; max-width: 420px; }
+.contenido { width: 100%; max-width: 640px; margin: 0 auto; padding: 24px; }
+
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 2000; /* por encima de los controles del mapa (hasta 1000) */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background: var(--barra);
+    border-bottom: 1px solid var(--borde);
+}
+.barra__marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    color: var(--primario);
+    font-weight: 700;
+    text-decoration: none;
+}
+.barra__usuario { color: var(--texto-sec); font-size: 14px; }
+
+/* ---------- Paneles ---------- */
+.encabezado, .panel, .mensaje {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 16px;
+    font-size: 28px;
+}
+.encabezado .icono { width: 1em; height: 1em; color: var(--primario); }
+.encabezado--aplicacion { justify-content: center; font-size: 32px; }
+.panel { padding: 16px; }
+.mensaje { margin: 16px 0; padding: 12px; font-size: 14px; border-left-width: 4px; }
+.mensaje--error { border-left-color: var(--error); }
+.mensaje--exito { border-left-color: var(--exito); }
+
+.datos { margin: 0; }
+.datos dt { font-size: 14px; font-weight: 700; }
+.datos dd { margin: 0 0 12px; overflow-wrap: anywhere; }
+.datos dd:last-child { margin-bottom: 0; }
+
+/* ---------- Formularios ---------- */
+.grupo { margin-bottom: 16px; }
+label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.campo {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid var(--campo-borde);
+    border-radius: var(--radio);
+    background: var(--campo-fondo);
+    color: var(--campo-texto);
+    font: inherit;
+}
+.campo:focus, .boton:focus-visible, .barra__marca:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.acciones { display: flex; justify-content: center; gap: 16px; }
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: var(--radio);
+    color: var(--sobre-accion);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton--primario { background: var(--primario); }
+.boton--primario:hover { background: var(--primario-p); }
+.boton--secundario { background: var(--secundario); }
+.boton--secundario:hover { background: var(--secundario-p); }
+.boton:disabled { background: var(--deshabilitado); color: var(--texto); cursor: default; }
+.boton--salida { width: 100%; margin-top: 32px; }
+
+/* ---------- Cuadrícula de acciones ---------- */
+.cuadricula { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.opcion { flex-direction: column; min-height: 96px; text-align: center; }
+.opcion small { margin-top: 4px; font-size: 14px; font-weight: 400; }
+.opcion .icono { width: 32px; height: 32px; margin-bottom: 4px; }
+
+/* ---------- Selector ---------- */
+select.campo {
+    appearance: none;
+    padding-right: 40px;
+    background: var(--campo-fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23424242' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") right 12px center no-repeat;
+}
+
+/* ---------- Tabla ---------- */
+.contenido--completo { max-width: 960px; }
+.tabla {
+    overflow-x: auto;
+    margin: 16px 0;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+.tabla table { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { height: 36px; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla th { font-size: 14px; background: var(--barra); }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+.tabla tbody tr:hover { background: var(--barra); }
+.tabla .numero { text-align: right; white-space: nowrap; }
+.tabla a { color: var(--foco); font-weight: 700; }
+.suma { color: var(--exito); }
+.resta { color: var(--error); }
+
+/* ---------- Tarjeta de resultado ---------- */
+.tarjeta {
+    max-width: 260px;
+    margin: 16px auto;
+    padding: 16px;
+    background: var(--campo-fondo);
+    color: var(--campo-texto);
+    border: 1.5px solid var(--primario);
+    border-radius: var(--radio);
+}
+.tarjeta p { margin: 0 0 8px; text-align: center; }
+.tarjeta__titulo { color: var(--campo-borde); font-weight: 600; }
+.tarjeta__monto { font-size: 24px; font-weight: 700; }
+.tarjeta p.tarjeta__pie {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--borde);
+    color: var(--campo-borde);
+    font-size: 14px;
+    text-align: right;
+}
+
+.lector { max-width: 400px; margin: 0 auto; }
+
+.formulario { max-width: 480px; margin: 0 auto; }
+.qr { margin: 16px 0; text-align: center; }
+.qr img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.qr__texto { color: var(--texto-sec); font-size: 14px; overflow-wrap: anywhere; }
+
+.resultado { margin: 16px 0; text-align: center; }
+.resultado p { margin: 4px 0; }
+.resultado__valor { font-size: 24px; font-weight: 700; }
+.resultado__fecha { color: var(--texto-sec); font-size: 14px; }
+
+.saldo { margin: 16px 0; }
+.saldo strong { display: block; font-size: 24px; }
+.saldo--destacado { border: 2px solid var(--primario); }
+.saldo--destacado strong { color: var(--primario); }
+.titulo-seccion { margin: 24px 0 12px; font-size: 20px; }
+
+@media (max-width: 599px) {
+    .cuadricula { grid-template-columns: 1fr; }
+    .contenido, .acceso { padding: 16px; }
+    .barra { padding: 12px 16px; }
+}

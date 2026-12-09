@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.LoginVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista"
+             xmlns:mashup="clr-namespace:ec.edu.monster.mashup.vista">
+    <!-- Pantalla de acceso (PANTALLAS.md §1): imagen como cabecera (160, opacidad plena) · encabezado · Usuario · Clave ·
+         Iniciar sesión · zona de estado. Los paneles usan Superficie: no hay imagen debajo (CLIENT_STYLES_DOTNET.md §6). -->
+    <Grid IsEnabled="{Binding NoOcupado}">
+        <VerticalStackLayout Spacing="0">
+            <Grid HeightRequest="160" BackgroundColor="{StaticResource Fondo}"
+                  RowDefinitions="{StaticResource MargenImagen},{StaticResource CentroImagen},{StaticResource MargenImagen}"
+                  ColumnDefinitions="{StaticResource MargenImagen},{StaticResource CentroImagen},{StaticResource MargenImagen}">
+                <Image Grid.Row="1" Grid.Column="1" Source="fondo_app" Aspect="AspectFit" />
+            </Grid>
+
+            <Border Style="{StaticResource PanelSuperficie}" Margin="0,16,0,0">
+                <Label Text="{x:Static vista:Textos.TituloLogin}" Style="{StaticResource TituloAplicacion}" />
+            </Border>
+
+            <Label Text="{x:Static vista:Textos.Usuario}" Style="{StaticResource EtiquetaCampo}" Margin="0,24,0,6" />
+            <vista:CampoTexto x:Name="Usuario" Text="{Binding Usuario, Mode=TwoWay}"
+                              Invalido="{Binding UsuarioInvalido}" />
+
+            <Label Text="{x:Static vista:Textos.Clave}" Style="{StaticResource EtiquetaCampo}" Margin="0,16,0,6" />
+            <vista:CampoTexto x:Name="Clave" EsClave="True" Text="{Binding Clave, Mode=TwoWay}"
+                              Invalido="{Binding ClaveInvalida}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="0,24,0,0">
+                <Button Text="{x:Static vista:Textos.IniciarSesion}" Style="{StaticResource BotonPrimario}"
+                        Padding="8,12" Command="{Binding IniciarSesionCommand}" />
+                <Button Grid.Column="1" Text="{x:Static mashup:TextosMashup.BotonMashup}"
+                        Style="{StaticResource BotonSecundario}" Padding="8,12" Command="{Binding MashupCommand}" />
+            </Grid>
+
+            <vista:ZonaEstado Fondo="{StaticResource Superficie}" Margin="0,16,0,0" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

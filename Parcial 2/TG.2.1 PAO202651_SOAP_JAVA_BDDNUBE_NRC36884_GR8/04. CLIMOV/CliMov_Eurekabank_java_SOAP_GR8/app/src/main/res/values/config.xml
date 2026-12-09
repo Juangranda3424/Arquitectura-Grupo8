@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      URL COMPLETA de cada servicio SOAP de EurekaBank (SOA y Mashup) (sin "?wsdl"): el cliente no asume que cuelguen de una misma base (R9).
+      Servidor Payara local (WS_EUREKABANK_SOAP_GR8). 10.0.2.2 es la PC anfitriona vista desde el emulador.
+      Telefono fisico: la IP de la PC en la red local, y permitir ese host en res/xml/network_security_config.xml.
+    -->
+    <string name="url_autenticacion" translatable="false">http://10.0.2.2:8080/WS_EUREKABANK_SOAP_GR8/ServicioAutenticacion</string>
+    <string name="url_transaccion" translatable="false">http://10.0.2.2:8080/WS_EUREKABANK_SOAP_GR8/ServicioTransaccion</string>
+    <string name="url_reporte" translatable="false">http://10.0.2.2:8080/WS_EUREKABANK_SOAP_GR8/ServicioReporte</string>
+    <string name="url_mashup" translatable="false">http://10.0.2.2:8080/WS_EUREKABANK_SOAP_GR8/ServicioMashup</string>
+</resources>

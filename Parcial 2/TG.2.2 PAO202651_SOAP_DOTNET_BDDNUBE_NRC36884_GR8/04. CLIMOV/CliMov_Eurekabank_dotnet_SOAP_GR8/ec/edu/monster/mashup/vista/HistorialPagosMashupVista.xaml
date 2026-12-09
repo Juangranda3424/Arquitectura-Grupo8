@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.mashup.vista.HistorialPagosMashupVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
+             xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
+             x:Name="Raiz">
+<VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+<Border Style="{StaticResource MPanel}">
+<HorizontalStackLayout Spacing="12">
+<Image Source="m_history.png" HeightRequest="26" WidthRequest="26" />
+<Label Text="{x:Static vista:TextosMashup.TituloHistorialPagos}" Style="{StaticResource MTitulo}" />
+</HorizontalStackLayout>
+</Border>
+<vista:ZonaEstadoMashup />
+<Label Text="{x:Static vista:TextosMashup.SinPagos}" Style="{StaticResource MTextoBase}" IsVisible="{Binding SinPagos}" />
+<VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Pagos}">
+<BindableLayout.ItemTemplate>
+<DataTemplate x:DataType="modelo:PagoDto">
+<Border Style="{StaticResource MPanel}">
+<Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+<Label Text="{Binding Comercio}" Style="{StaticResource MEtiqueta}" FontSize="16" />
+<Label Text="{Binding ImporteTexto}" Style="{StaticResource MEtiqueta}" Grid.Column="1" FontSize="16" />
+<Label Text="{Binding FechaTexto}" Style="{StaticResource MTextoBase}" Grid.Row="1" FontSize="14" />
+<Label Text="{Binding Estado}" Style="{StaticResource MTextoBase}" Grid.Row="2" FontSize="14" VerticalOptions="Center" />
+<Button Grid.Row="2" Grid.Column="1" Text="{x:Static vista:TextosMashup.VerComprobante}" Style="{StaticResource MBotonSecundario}" FontSize="14"
+ Command="{Binding BindingContext.VerCommand, Source={x:Reference Raiz}, x:DataType=ContentView}"
+ CommandParameter="{Binding .}" />
+</Grid>
+</Border>
+</DataTemplate>
+</BindableLayout.ItemTemplate>
+</VerticalStackLayout>
+</VerticalStackLayout>
+</ContentView>

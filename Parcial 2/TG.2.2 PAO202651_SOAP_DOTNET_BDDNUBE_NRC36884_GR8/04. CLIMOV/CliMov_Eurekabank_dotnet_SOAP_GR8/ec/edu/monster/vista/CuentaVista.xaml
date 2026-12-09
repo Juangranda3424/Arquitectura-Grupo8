@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="ec.edu.monster.vista.CuentaVista"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vista="clr-namespace:ec.edu.monster.vista">
+    <!-- Depósito y retiro (PANTALLAS.md §3): encabezado · Código de cuenta · Importe · botones apilados · zona de estado ·
+         tarjeta. Una sola vista para las dos operaciones: cambian el título y el botón principal. -->
+    <Grid IsEnabled="{Binding NoOcupado}">
+        <VerticalStackLayout>
+            <Border Style="{StaticResource PanelSobreImagenEstilo}">
+                <Label Text="{Binding Titulo}" Style="{StaticResource TituloPantalla}" HorizontalTextAlignment="Center" />
+            </Border>
+
+            <Label Text="{x:Static vista:Textos.CodigoCuenta}" Style="{StaticResource EtiquetaCampo}" Margin="0,24,0,6" />
+            <vista:CampoTexto x:Name="Cuenta" Text="{Binding Cuenta, Mode=TwoWay}" Invalido="{Binding CuentaInvalida}" />
+
+            <Label Text="{x:Static vista:Textos.Importe}" Style="{StaticResource EtiquetaCampo}" Margin="0,16,0,6" />
+            <vista:CampoTexto x:Name="Importe" Teclado="Numeric" Text="{Binding Importe, Mode=TwoWay}"
+                              Invalido="{Binding ImporteInvalido}" />
+
+            <VerticalStackLayout Spacing="16" Margin="0,24,0,0">
+                <Button Text="{Binding TextoBotonPrincipal}" Style="{StaticResource BotonPrimario}"
+                        Command="{Binding AceptarCommand}" HorizontalOptions="Center" />
+                <Button Text="{x:Static vista:Textos.Cancelar}" Style="{StaticResource BotonSecundario}"
+                        Command="{Binding CancelarCommand}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <vista:ZonaEstado Fondo="{StaticResource PanelSobreImagen}" Margin="0,16,0,0" />
+
+            <VerticalStackLayout Spacing="16" Margin="0,16,0,0" BindableLayout.ItemsSource="{Binding Tarjetas}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <vista:TarjetaResultado />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="./04. CLICON/CliCon_Eurekabank_dotnet_SOAP_GR8/CliCon_Eurekabank_dotnet_SOAP_GR8.csproj" />
+  <Project Path="./04. CLIESC/CliEsc_Eurekabank_dotnet_SOAP_GR8/CliEsc_Eurekabank_dotnet_SOAP_GR8.csproj" Id="0db73867-8eb9-453d-b3dd-c6d48a1fcc0e" />
+  <Project Path="./04. CLIMOV/CliMov_Eurekabank_dotnet_SOAP_GR8/CliMov_Eurekabank_dotnet_SOAP_GR8.csproj" Id="45483564-01ea-4d45-9db0-785b093a0ff6">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="./04. CLIWEB/CliWeb_Eurekabank_dotnet_SOAP_GR8/CliWeb_Eurekabank_dotnet_SOAP_GR8.csproj" Id="23d0de52-5c6f-4542-bbaa-829ca7f6c854" />
+  <Project Path="./04. SERVIDOR/WS_EUREKABANK_SOAP_GR8/WS_EUREKABANK_SOAP_GR8.csproj" />
+</Solution>

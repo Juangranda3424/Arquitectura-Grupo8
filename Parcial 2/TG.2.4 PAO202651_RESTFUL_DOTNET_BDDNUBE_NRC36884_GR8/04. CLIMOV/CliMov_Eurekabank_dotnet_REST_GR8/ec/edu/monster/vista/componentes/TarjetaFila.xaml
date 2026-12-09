@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Border x:Class="ec.edu.monster.vista.TarjetaFila"
+        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:vista="clr-namespace:ec.edu.monster.vista"
+        Style="{StaticResource PanelSobreImagenEstilo}" Padding="12">
+    <!-- Un movimiento como tarjeta compacta (CLIENT_STYLES_DOTNET.md §5.13, §7.1: en el móvil no hay tabla). Su
+         BindingContext es un FilaMovimiento. «Cuenta de referencia» solo aparece si el movimiento la tiene (nula o
+         vacía = sin referencia). -->
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" RowSpacing="4"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <Label Grid.Row="0" Grid.Column="0" Text="{x:Static vista:Textos.Numero}" Style="{StaticResource TextoAyuda}" />
+        <Label Grid.Row="0" Grid.Column="1" Text="{Binding NumeroTexto}" HorizontalTextAlignment="End"
+               FontAttributes="Bold" />
+
+        <Label Grid.Row="1" Grid.Column="0" Text="{x:Static vista:Textos.Fecha}" Style="{StaticResource TextoAyuda}" />
+        <Label Grid.Row="1" Grid.Column="1" Text="{Binding FechaTexto}" HorizontalTextAlignment="End" />
+
+        <Label Grid.Row="2" Grid.Column="0" Text="{x:Static vista:Textos.Tipo}" Style="{StaticResource TextoAyuda}" />
+        <Label Grid.Row="2" Grid.Column="1" Text="{Binding TipoTexto}" HorizontalTextAlignment="End" />
+
+        <Label Grid.Row="3" Grid.Column="0" Text="{x:Static vista:Textos.Accion}" Style="{StaticResource TextoAyuda}" />
+        <Label Grid.Row="3" Grid.Column="1" Text="{Binding AccionTexto}" HorizontalTextAlignment="End" />
+
+        <Label Grid.Row="4" Grid.Column="0" Text="{x:Static vista:Textos.Importe}" Style="{StaticResource TextoAyuda}" />
+        <Label Grid.Row="4" Grid.Column="1" Text="{Binding ImporteTexto}" HorizontalTextAlignment="End"
+               FontAttributes="Bold" />
+
+        <Label Grid.Row="5" Grid.Column="0" Text="{x:Static vista:Textos.EmpleadoColumna}"
+               Style="{StaticResource TextoAyuda}" />
+        <Label Grid.Row="5" Grid.Column="1" Text="{Binding EmpleadoTexto}" HorizontalTextAlignment="End" />
+
+        <Label x:Name="EtiquetaReferencia" Grid.Row="6" Grid.Column="0" Text="{x:Static vista:Textos.CuentaReferencia}"
+               Style="{StaticResource TextoAyuda}" />
+        <Label x:Name="ValorReferencia" Grid.Row="6" Grid.Column="1" Text="{Binding CuentaReferenciaTexto}"
+               HorizontalTextAlignment="End" />
+    </Grid>
+</Border>

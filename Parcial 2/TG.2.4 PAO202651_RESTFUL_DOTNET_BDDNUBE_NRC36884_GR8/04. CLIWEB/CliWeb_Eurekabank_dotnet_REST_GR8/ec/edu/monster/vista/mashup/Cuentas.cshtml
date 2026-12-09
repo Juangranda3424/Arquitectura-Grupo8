@@ -1,0 +1,33 @@
+@model List<CuentaDto>
+@{
+    ViewData["Titulo"] = "Mis cuentas";
+    ViewData["Icono"] = "wallet";
+    ViewData["Ancho"] = "completo";
+}
+@if (Model.Count == 0)
+{
+    <p class="panel">No tiene cuentas registradas.</p>
+}
+else
+{
+    <div class="tabla">
+        <table>
+            <thead>
+                <tr><th>Número</th><th>Tipo</th><th>Estado</th><th>Moneda</th><th class="numero">Saldo disponible</th><th>Detalle</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var cuenta in Model)
+                {
+                    <tr>
+                        <td>@cuenta.Numero</td>
+                        <td>@cuenta.Tipo</td>
+                        <td>@cuenta.Estado</td>
+                        <td>@cuenta.Moneda</td>
+                        <td class="numero">@cuenta.SaldoTexto</td>
+                        <td><a href="@Url.Content("~/mashup/movimientos")?cuenta=@cuenta.Id">Movimientos</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
