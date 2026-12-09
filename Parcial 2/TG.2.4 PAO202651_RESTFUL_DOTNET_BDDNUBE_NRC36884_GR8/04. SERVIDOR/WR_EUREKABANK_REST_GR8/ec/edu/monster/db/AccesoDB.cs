@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 namespace ec.edu.monster.db;
 
 /// <summary>
-/// Entrega conexiones abiertas a la base de datos eurekabank.
+/// Entrega conexiones abiertas a la base de datos eurekabank_tg24.
 /// Cada operación pide su propia conexión y quien la pide la cierra.
 /// </summary>
 public class AccesoDB
