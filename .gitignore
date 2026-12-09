@@ -27,3 +27,8 @@ proys_parcial2_ref/
 # Parcial 2 - local AWS credentials (never committed)
 Parcial 2/**/*.local
 Parcial 2/*.local
+
+# Parcial 2 - .NET server connection strings stay local (copy appsettings.example.json)
+Parcial 2/**/04. SERVIDOR/**/appsettings.json
+Parcial 2/**/04. SERVIDOR/**/appsettings.*.json
+!Parcial 2/**/04. SERVIDOR/**/appsettings.example.json
