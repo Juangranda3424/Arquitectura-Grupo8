@@ -21,7 +21,7 @@ else
                     <tr>
                         <td>@cuenta.Numero</td>
                         <td>@cuenta.Tipo</td>
-                        <td>@cuenta.Estado</td>
+                        <td><span class="pastilla @(cuenta.Activa ? "pastilla--exito" : "pastilla--error")">@cuenta.Estado</span></td>
                         <td>@cuenta.Moneda</td>
                         <td class="numero">@cuenta.SaldoTexto</td>
                         <td><a href="@Url.Content("~/mashup/movimientos")?cuenta=@cuenta.Id">Movimientos</a></td>

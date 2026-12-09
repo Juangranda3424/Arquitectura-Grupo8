@@ -22,7 +22,7 @@ else
                         <td>@p.FechaTexto</td>
                         <td>@p.Comercio</td>
                         <td class="numero">@p.ImporteTexto</td>
-                        <td>@p.Estado</td>
+                        <td><span class="pastilla">@p.Estado</span></td>
                         <td><a href="@Url.Content("~/mashup/pago/comprobante")?referencia=@Uri.EscapeDataString(p.Referencia)">Ver</a></td>
                     </tr>
                 }
