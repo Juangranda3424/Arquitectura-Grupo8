@@ -5,7 +5,8 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Única capa que lee el teclado y escribe en la consola.
+ * Única capa que lee el teclado y escribe en la consola. Dibuja la interfaz de EurekaBank (identidad S8) a través de
+ * {@link Consola} y {@link Marca}; las subclases solo piden datos y deciden qué mostrar.
  *
  * @author: Frederick Tipán
  */
@@ -19,7 +20,7 @@ public abstract class VistaBase {
      * indefinidamente en un menú.
      */
     public String pedir(String etiqueta) {
-        System.out.print(etiqueta + ": ");
+        System.out.print(Consola.prompt(etiqueta));
         return TECLADO.nextLine().trim();
     }
 
@@ -30,16 +31,15 @@ public abstract class VistaBase {
 
     /**
      * Igual que {@link #elegir(String, List)}, pero la opción «0» lleva el texto indicado (p. ej. «Salir» o
-     * «Cerrar sesión»). Devuelve el indice elegido (0 basado) o -1 si elige «0». Un título vacío no se imprime.
+     * «Cerrar sesión»). Devuelve el indice elegido (0 basado) o -1 si elige «0». Un título vacío usa «Opciones».
      */
     protected int elegir(String titulo, List<String> opciones, String textoCero) {
-        if (!titulo.isEmpty()) {
-            System.out.println(titulo);
-        }
-        for (int i = 0; i < opciones.size(); i++) {
-            System.out.printf("  %d. %s%n", i + 1, opciones.get(i));
-        }
-        System.out.printf("  0. %s%n", textoCero);
+        return elegir(titulo, List.of(), opciones, textoCero);
+    }
+
+    /** Igual que {@link #elegir(String, List, String)} con una cabecera de presentación dentro del recuadro. */
+    protected int elegir(String titulo, List<Consola.Celda> cabecera, List<String> opciones, String textoCero) {
+        Consola.menu(titulo == null || titulo.isBlank() ? Textos.OPCIONES : titulo, cabecera, opciones, textoCero);
         while (true) {
             String entrada = pedir(Textos.OPCION);
             try {
@@ -59,29 +59,30 @@ public abstract class VistaBase {
 
     /** Detiene la pantalla hasta que el usuario pulse Enter. */
     public void pausar() {
-        System.out.print(Textos.PULSE_ENTER);
+        System.out.print(Consola.pausa(Textos.PULSE_ENTER));
         TECLADO.nextLine();
     }
 
-    /** Línea en blanco, el título y su subrayado. */
+    /** Recuadro con el título de la pantalla. */
     public void mostrarTitulo(String titulo) {
-        System.out.println();
-        System.out.println(titulo);
-        System.out.println("-".repeat(titulo.length()));
+        Consola.titulo(titulo);
     }
 
-    /** Imprime {@link Textos#PORTADA} si tiene contenido. */
+    /** Portada con el monograma y la identidad del Grupo 8. */
     public void mostrarPortada() {
-        if (!Textos.PORTADA.isBlank()) {
-            mostrar(Textos.PORTADA.stripTrailing());
-        }
+        Marca.portada();
     }
 
     public void mostrar(String mensaje) {
-        System.out.println(mensaje);
+        Consola.linea(mensaje);
+    }
+
+    /** Mensaje de confirmación en verde. */
+    public void mostrarExito(String mensaje) {
+        Consola.exito(mensaje);
     }
 
     public void mostrarError(String mensaje) {
-        System.out.println("[!] " + mensaje);
+        Consola.error(mensaje);
     }
 }
