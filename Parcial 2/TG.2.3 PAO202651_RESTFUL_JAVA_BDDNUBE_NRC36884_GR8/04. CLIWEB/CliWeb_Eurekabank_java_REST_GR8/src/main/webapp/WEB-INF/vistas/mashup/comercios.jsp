@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Comercios" icono="store" ancho="completo">
+<ui:pantalla titulo="Comercios" icono="store" ancho="completo" activa="comercios">
     <ui:mensaje tipo="exito" texto="${exito}"/>
     <ui:mensaje texto="${error}"/>
 
@@ -34,7 +34,7 @@
                         <td><c:out value="${comercio.nombre}"/></td>
                         <td><c:out value="${comercio.ruc}"/></td>
                         <td><c:out value="${comercio.numeroCuenta}"/></td>
-                        <td><c:out value="${comercio.estado}"/></td>
+                        <td><span class="pildora ${comercio.activo ? 'pildora--exito' : 'pildora--error'}"><c:out value="${comercio.estado}"/></span></td>
                         <td>
                             <c:choose>
                                 <c:when test="${not empty comercio.idQR}">

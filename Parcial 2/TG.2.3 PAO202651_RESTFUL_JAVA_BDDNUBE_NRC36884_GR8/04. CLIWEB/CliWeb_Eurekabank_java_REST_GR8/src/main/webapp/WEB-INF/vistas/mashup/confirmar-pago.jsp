@@ -3,7 +3,7 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Confirmar pago" icono="shield-check">
+<ui:pantalla titulo="Confirmar pago" icono="shield-check" activa="pago-qr">
     <ui:mensaje texto="${error}"/>
 
     <dl class="panel datos">

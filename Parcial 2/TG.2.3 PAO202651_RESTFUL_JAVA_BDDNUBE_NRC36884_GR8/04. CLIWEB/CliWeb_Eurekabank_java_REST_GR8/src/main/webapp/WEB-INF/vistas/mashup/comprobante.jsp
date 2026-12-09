@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Comprobante de pago" icono="receipt-text">
+<ui:pantalla titulo="Comprobante de pago" icono="receipt-text" activa="historial">
     <dl class="panel datos">
         <dt>Institución</dt>
         <dd>EurekaBank</dd>
@@ -19,7 +19,7 @@
         <dt>Cuenta de origen</dt>
         <dd><c:out value="${pago.cuentaOrigen}"/></dd>
         <dt>Estado</dt>
-        <dd><c:out value="${pago.estado}"/></dd>
+        <dd><span class="pildora"><c:out value="${pago.estado}"/></span></dd>
         <dt>Fecha</dt>
         <dd><c:out value="${pago.fechaTexto}"/></dd>
     </dl>

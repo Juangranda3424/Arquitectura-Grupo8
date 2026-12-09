@@ -3,10 +3,10 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Movimientos" icono="arrow-left-right" ancho="completo">
+<ui:pantalla titulo="Movimientos" icono="arrow-left-right" ancho="completo" activa="movimientos">
     <%-- El saldo va justo debajo del título --%>
     <c:if test="${not empty seleccionada}">
-        <div class="panel saldo saldo--destacado">
+        <div class="saldo saldo--destacado">
             Saldo disponible
             <strong><c:out value="${seleccionada.moneda} ${seleccionada.saldoTexto}"/></strong>
         </div>
@@ -90,7 +90,7 @@
                             <c:forEach var="m" items="${movimientos}">
                                 <tr>
                                     <td><c:out value="${m.fechaTexto}"/></td>
-                                    <td><c:out value="${m.tipoTexto}"/></td>
+                                    <td><span class="pildora ${m.salida ? 'pildora--error' : 'pildora--exito'}"><c:out value="${m.tipoTexto}"/></span></td>
                                     <td><c:out value="${m.descripcion}"/></td>
                                     <td class="numero ${m.salida ? 'resta' : 'suma'}"><c:out value="${m.valorTexto}"/></td>
                                     <td class="numero"><c:out value="${m.saldoTexto}"/></td>

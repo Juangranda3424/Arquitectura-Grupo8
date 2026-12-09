@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Pagar con QR" icono="qr-code">
+<ui:pantalla titulo="Pagar con QR" icono="qr-code" activa="pago-qr">
     <ui:mensaje texto="${error}"/>
     <p>Enfoque el código QR del establecimiento con la cámara o cargue una imagen del código.</p>
     <div id="lector" class="panel lector" data-destino="${base}/mashup/pago/qr"></div>

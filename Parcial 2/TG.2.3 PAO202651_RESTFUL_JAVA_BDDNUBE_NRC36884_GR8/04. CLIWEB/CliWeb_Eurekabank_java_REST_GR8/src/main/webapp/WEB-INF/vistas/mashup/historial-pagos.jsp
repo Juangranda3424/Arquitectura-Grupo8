@@ -3,7 +3,7 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
-<ui:pantalla titulo="Historial de pagos" icono="history" ancho="completo">
+<ui:pantalla titulo="Historial de pagos" icono="history" ancho="completo" activa="historial">
     <c:choose>
         <c:when test="${empty pagos}">
             <p class="panel">Todavía no ha realizado pagos con QR.</p>
@@ -26,7 +26,7 @@
                                 <td><c:out value="${p.fechaTexto}"/></td>
                                 <td><c:out value="${p.comercio}"/></td>
                                 <td class="numero"><c:out value="${p.importeTexto}"/></td>
-                                <td><c:out value="${p.estado}"/></td>
+                                <td><span class="pildora"><c:out value="${p.estado}"/></span></td>
                                 <td><a href="${base}/mashup/pago/comprobante?referencia=${fn:escapeXml(p.referencia)}">Ver</a></td>
                             </tr>
                         </c:forEach>

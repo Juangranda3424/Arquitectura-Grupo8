@@ -5,23 +5,23 @@
 <c:set var="base" value="${pageContext.request.contextPath}"/>
 <c:set var="destinoElegido" value="${empty param.destino ? 'EUR' : param.destino}"/>
 <c:set var="origenElegido" value="${empty param.origen ? 'USD' : param.origen}"/>
-<ui:pantalla titulo="Conversión monetaria" icono="coins">
+<ui:pantalla titulo="Conversión monetaria" icono="coins" activa="conversion">
 
     <ui:mensaje texto="${error}"/>
 
     <c:if test="${not empty seleccionada}">
-        <div class="panel saldo">
+        <div class="saldo saldo--destacado">
             Saldo de la cuenta <c:out value="${seleccionada.numero}"/>
             <strong><c:out value="${seleccionada.moneda} ${seleccionada.saldoTexto}"/></strong>
         </div>
     </c:if>
 
     <c:if test="${not empty conversion}">
-        <div class="panel resultado" role="status">
+        <div class="tarjeta" role="status">
             <p><c:out value="${conversion.importeTexto}"/> equivale a</p>
-            <p class="resultado__valor"><c:out value="${conversion.resultadoTexto}"/></p>
+            <p class="tarjeta__monto"><c:out value="${conversion.resultadoTexto}"/></p>
             <p><c:out value="${conversion.tasaTexto}"/></p>
-            <p class="resultado__fecha">
+            <p class="tarjeta__pie">
                 <c:choose>
                     <c:when test="${empty conversion.fechaTexto}">Misma moneda: no se consultó la tasa</c:when>
                     <c:otherwise>Tasa de referencia del <c:out value="${conversion.fechaTexto}"/></c:otherwise>

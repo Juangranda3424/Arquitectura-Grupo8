@@ -9,10 +9,12 @@
         <param-name>nombreAplicacion</param-name>
         <param-value>EurekaBank</param-value>
     </context-param>
-    <!-- Presentación: tema-oscuro (por defecto) o tema-claro. Ver docs/CLIENT_STYLES_JAVA.md §1 y §2.3 (la clara no usa imagen). -->
+    <!-- Presentación: tema con el que se pinta la primera vez (tema-claro o tema-oscuro). En el navegador manda la
+         preferencia guardada (localStorage) y, si no la hay, la del sistema; este valor es el que se usa cuando no hay
+         ninguna de las dos. Lo alterna el botón de tema de la cabecera (recursos/js/tema.js). -->
     <context-param>
         <param-name>tema</param-name>
-        <param-value>tema-oscuro</param-value>
+        <param-value>tema-claro</param-value>
     </context-param>
 
     <session-config>

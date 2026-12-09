@@ -3,6 +3,7 @@
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
 <ui:pantalla titulo="Iniciar sesión" modo="acceso">
     <h1 class="encabezado encabezado--aplicacion"><ui:icono nombre="landmark"/>EurekaBank Mashup</h1>
+    <p class="ayuda">Acceso de clientes del Mashup. Use las credenciales de su cuenta.</p>
     <c:if test="${param.salida == '1'}">
         <ui:mensaje tipo="exito" texto="Sesión cerrada correctamente"/>
     </c:if>

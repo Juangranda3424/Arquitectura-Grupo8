@@ -1,9 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags" %>
-<%-- Transferencia (640). Atributos de TransferenciaControlador: «accion»; y los que deja el POST anterior: «error», «exito»,
-     «invalido», «origen», «destino», «importe», «tarjetaOrigen» y «tarjetaDestino» (DatosMovimiento). --%>
-<ui:pantalla titulo="${Textos.TITULO_TRANSFERENCIA}" modo="aplicacion" ancho="amplio">
+<%-- Transferencia (barra lateral, ancho amplio). Atributos de TransferenciaControlador: «accion»; y los que deja el
+     POST anterior: «error», «exito», «invalido», «origen», «destino», «importe», «tarjetaOrigen» y «tarjetaDestino»
+     (DatosMovimiento). --%>
+<ui:pantalla titulo="${Textos.TITULO_TRANSFERENCIA}" modo="aplicacion" ancho="amplio" activa="transferencia">
     <ui:formulario accion="${accion}" ocupado="${Textos.PROCESANDO}">
         <ui:encabezado><c:out value="${Textos.TITULO_TRANSFERENCIA}"/></ui:encabezado>
         <ui:fila-campos>
@@ -19,8 +20,8 @@
         <ui:campo id="importe" etiqueta="${Textos.IMPORTE}" valor="${importe}" inputmode="decimal" centrado="true"
                   autofocus="${invalido == 'importe'}" invalido="${invalido == 'importe'}"/>
         <ui:fila-botones>
-            <ui:boton>${Textos.TRANSFERIR}</ui:boton>
-            <ui:boton tipo="secundario" href="/menu" cancelar="true">${Textos.CANCELAR}</ui:boton>
+            <ui:boton icono="transferencia">${Textos.TRANSFERIR}</ui:boton>
+            <ui:boton tipo="secundario" href="/menu" cancelar="true" icono="equis">${Textos.CANCELAR}</ui:boton>
         </ui:fila-botones>
         <ui:mensaje mensaje="${error}"/>
         <ui:mensaje mensaje="${exito}" tipo="exito"/>

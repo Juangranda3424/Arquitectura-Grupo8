@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="ui" tagdir="/WEB-INF/tags/mashup" %>
-<ui:pantalla titulo="Mi perfil" icono="user">
+<ui:pantalla titulo="Mi perfil" icono="user" activa="perfil">
     <dl class="panel datos">
         <dt>Nombre</dt>
         <dd><c:out value="${perfil.nombreCompleto}"/></dd>
