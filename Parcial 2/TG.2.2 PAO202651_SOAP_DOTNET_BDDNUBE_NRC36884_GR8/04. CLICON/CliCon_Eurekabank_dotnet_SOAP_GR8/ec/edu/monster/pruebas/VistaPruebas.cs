@@ -144,7 +144,8 @@ public class VistaPruebas
 
         new AutenticacionVista().MostrarPortada();
 
-        Assert.Equal(Textos.Portada.TrimEnd() + "\n", consola.Salida);
+        // La portada en texto plano es el arte ASCII seguido de la identidad del Grupo 8 (S8).
+        Assert.Equal(Textos.PortadaConIdentidad + "\n", consola.Salida);
     }
 
     [Fact]

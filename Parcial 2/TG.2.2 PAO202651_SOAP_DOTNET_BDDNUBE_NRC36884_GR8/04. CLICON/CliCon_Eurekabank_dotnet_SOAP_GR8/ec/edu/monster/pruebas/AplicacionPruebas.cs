@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using ec.edu.monster.dto;
 using ec.edu.monster.excepciones;
 using ec.edu.monster.vista;
@@ -21,7 +22,7 @@ public class AplicacionPruebas
     private const string Menu = "\nMenú principal\n--------------\n¡Hola de nuevo Carlos Alberto Romero!\n"
         + "  1. Depósito\n  2. Retiro\n  3. Transferencia\n  4. Consultar movimientos\n  0. Cerrar sesión\nOpción: ";
 
-    private static string Portada => Textos.Portada.TrimEnd() + "\n";
+    private static string Portada => Textos.PortadaConIdentidad + "\n";
 
     private readonly Mock<IAutenticacionCliente> _autenticacion = new();
     private readonly Mock<ITransaccionCliente> _transaccion = new();
@@ -170,5 +171,20 @@ public class AplicacionPruebas
 
         Assert.DoesNotContain("[!]", consola.Salida);
         Assert.EndsWith("Presione Enter para continuar", consola.Salida);
+    }
+
+    [Fact]
+    public async Task ElRecorridoCompletoConLaInterfazEnColorTerminaSinErrores()
+    {
+        using var consola = new ConsolaFalsa(true, "1", "cromero", "chicho", "0", "0");
+
+        await Ejecutar();
+
+        string texto = Regex.Replace(consola.Salida, "\u001b\\[[0-9;]*m", "");
+        Assert.Contains(Textos.MarcaCabecera, texto);
+        Assert.Contains(Textos.Subtitulo, texto);
+        Assert.Contains("Menú principal", texto);
+        Assert.Contains("Sesión cerrada", texto);
+        Assert.Equal("", consola.Error);
     }
 }

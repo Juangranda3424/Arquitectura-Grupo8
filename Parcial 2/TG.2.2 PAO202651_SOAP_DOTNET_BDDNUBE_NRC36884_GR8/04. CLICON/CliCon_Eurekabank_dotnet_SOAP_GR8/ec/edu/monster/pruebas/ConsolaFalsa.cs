@@ -1,3 +1,4 @@
+using ec.edu.monster.vista;
 using Xunit;
 
 namespace ec.edu.monster.pruebas;
@@ -15,6 +16,10 @@ public sealed class ColeccionConsola
 /// <summary>
 /// Reemplaza la entrada, la salida y el error estándar mientras vive y los restaura al terminar. La entrada son líneas
 /// separadas por salto de línea; al agotarse, la lectura devuelve <c>null</c> (como un <c>stdin</c> cerrado).
+/// <para>
+/// Deja la interfaz en texto plano (el modo que usan las pruebas de transcripción) salvo que se pida lo contrario con
+/// <c>conColor</c>, y al terminar devuelve la detección de color y el tema a su estado inicial.
+/// </para>
 /// </summary>
 internal sealed class ConsolaFalsa : IDisposable
 {
@@ -24,8 +29,15 @@ internal sealed class ConsolaFalsa : IDisposable
     private readonly StringWriter _salida = new();
     private readonly StringWriter _error = new();
 
-    public ConsolaFalsa(params string[] lineasDeEntrada)
+    public ConsolaFalsa(params string[] lineasDeEntrada) : this(false, lineasDeEntrada)
     {
+    }
+
+    /// <param name="conColor">Dibuja la interfaz en color (ANSI) en lugar del texto plano de las transcripciones.</param>
+    /// <param name="lineasDeEntrada">Líneas que responderá la entrada simulada.</param>
+    public ConsolaFalsa(bool conColor, params string[] lineasDeEntrada)
+    {
+        Consola.Forzar(conColor);
         Console.SetIn(new StringReader(lineasDeEntrada.Length == 0 ? "" : string.Join("\n", lineasDeEntrada) + "\n"));
         Console.SetOut(_salida);
         Console.SetError(_error);
@@ -41,5 +53,6 @@ internal sealed class ConsolaFalsa : IDisposable
         Console.SetIn(_entradaOriginal);
         Console.SetOut(_salidaOriginal);
         Console.SetError(_errorOriginal);
+        Consola.Restablecer();
     }
 }

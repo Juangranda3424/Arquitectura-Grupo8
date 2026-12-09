@@ -3,19 +3,32 @@ using System.Globalization;
 namespace ec.edu.monster.vista;
 
 /// <summary>
-/// Textos de pantalla: los mismos valores en todos los clientes de EurekaBank. 
-/// El usuario ve siempre mensajes, nunca códigos.
+/// Textos de pantalla: los mismos valores en todos los clientes de EurekaBank, con la identidad del Grupo 8 de la
+/// portada compartida S8. El usuario ve siempre mensajes, nunca códigos.
 /// Los mensajes del servidor no están aquí: se muestran tal cual llegan.
 /// </summary>
 public static class Textos
 {
-    // ---------------------------------------------------------------- generales
+    // ---------------------------------------------------------------- marca (identidad compartida S8)
+    /// <summary>Cabecera de la aplicación en la consola: <c>EUREKABANK · GRUPO 8</c>.</summary>
+    public const string MarcaCabecera = "EUREKABANK · GRUPO 8";
     public const string NombreAplicacion = "EurekaBank";
+    public const string Subtitulo = "Grupo 8 · Arquitectura de Software";
+    public const string Integrantes = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public const string Cliente = "Cliente de consola · SOAP · .NET";
+    public const string Tema = "Tema";
+    public const string OpcionTema = "Cambiar tema (claro/oscuro)";
+    public const string AyudaTema = "Escriba /tema en cualquier pregunta para cambiar entre claro y oscuro";
+    public const string AyudaColor = "Colores: EUREKA_COLOR=1 los activa y NO_COLOR=1 los apaga";
+
+    // ---------------------------------------------------------------- generales
     public const string Opcion = "Opción";
+    public const string Opciones = "Opciones";
     public const string OpcionInvalida = "Opción inválida";
     public const string Cancelar = "Cancelar";
     public const string Salir = "Salir";
     public const string PulseEnter = "Presione Enter para continuar";
+    public const string AyudaMenu = "Escriba el número de la opción y presione Enter";
     public const string Procesando = "Procesando…";
     public const string Consultando = "Consultando…";
     public const string IniciandoSesion = "Iniciando sesión…";
@@ -44,12 +57,26 @@ public static class Textos
 
     // ---------------------------------------------------------------- login y menú
     public const string TituloLogin = "Inicio de sesión";
+    public const string AyudaLogin = "Ingrese su usuario y clave de empleado";
+    public const string SesionActiva = "Sesión activa";
     public const string Usuario = "Usuario";
     public const string Clave = "Clave";
     public const string IniciarSesion = "Iniciar sesión";
     public const string CerrarSesion = "Cerrar sesión";
     public const string SesionCerrada = "Sesión cerrada";
     public const string TituloMenu = "Menú principal";
+
+    /// <summary>
+    /// Portada en texto plano (terminal sin color): el arte ASCII y la identidad del Grupo 8 —marca, subtítulo,
+    /// integrantes y cliente—, sin espacios finales ni retornos de carro.
+    /// </summary>
+    public static string PortadaConIdentidad =>
+        Portada.TrimEnd()
+        + "\n\n  " + MarcaCabecera
+        + "\n  " + Subtitulo
+        + "\n  " + Integrantes
+        + "\n  " + Cliente;
+
     public const string OpcionDeposito = "Depósito";
     public const string OpcionRetiro = "Retiro";
     public const string OpcionTransferencia = "Transferencia";

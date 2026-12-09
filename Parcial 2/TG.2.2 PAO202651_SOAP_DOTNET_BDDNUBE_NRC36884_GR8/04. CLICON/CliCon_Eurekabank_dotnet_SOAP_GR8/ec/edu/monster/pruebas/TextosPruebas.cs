@@ -76,4 +76,23 @@ public class TextosPruebas
         }
         Assert.StartsWith(" _____", Textos.Portada);
     }
+
+    [Fact]
+    public void LaMarcaEsLaIdentidadCompartidaDelGrupoOcho()
+    {
+        Assert.Equal("EUREKABANK · GRUPO 8", Textos.MarcaCabecera);
+        Assert.Equal("Grupo 8 · Arquitectura de Software", Textos.Subtitulo);
+        Assert.Equal("Kevin Asmal · Josué Guallichico · Juan Granda", Textos.Integrantes);
+    }
+
+    [Fact]
+    public void LaPortadaEnTextoPlanoLlevaLaIdentidadDelGrupoYSusIntegrantes()
+    {
+        Assert.EndsWith("  " + Textos.Integrantes + "\n  " + Textos.Cliente, Textos.PortadaConIdentidad);
+        Assert.Contains("\n  " + Textos.MarcaCabecera + "\n  " + Textos.Subtitulo, Textos.PortadaConIdentidad);
+        foreach (string linea in Textos.PortadaConIdentidad.Split('\n'))
+        {
+            Assert.Equal(linea.TrimEnd(), linea);
+        }
+    }
 }
