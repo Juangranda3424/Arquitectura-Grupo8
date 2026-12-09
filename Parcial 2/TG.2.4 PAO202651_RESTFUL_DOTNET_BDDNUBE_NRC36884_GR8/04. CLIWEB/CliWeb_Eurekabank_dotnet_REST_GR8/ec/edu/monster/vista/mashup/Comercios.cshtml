@@ -34,7 +34,7 @@
                     <td>@comercio.Nombre</td>
                     <td>@comercio.Ruc</td>
                     <td>@comercio.NumeroCuenta</td>
-                    <td>@comercio.Estado</td>
+                    <td><span class="pastilla @(comercio.Activo ? "pastilla--exito" : "pastilla--error")">@comercio.Estado</span></td>
                     <td>
                         @if (comercio.IdQR is not null)
                         {

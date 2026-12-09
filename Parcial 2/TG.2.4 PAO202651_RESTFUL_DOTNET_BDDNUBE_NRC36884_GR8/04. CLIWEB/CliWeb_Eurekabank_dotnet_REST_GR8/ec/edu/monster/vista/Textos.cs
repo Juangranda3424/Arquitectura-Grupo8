@@ -10,8 +10,22 @@ namespace ec.edu.monster.vista;
 /// </summary>
 public static class Textos
 {
-    // ---------------------------------------------------------------- generales
+    // ---------------------------------------------------------------- identidad (Grupo 8)
     public const string NombreAplicacion = "EurekaBank";
+    public const string Grupo = "Grupo 8 · Arquitectura de Software";
+    public const string Integrantes = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public const string Ventanilla = "Ventanilla";
+    public const string NavegacionPrincipal = "Navegación principal";
+    public const string AbrirMenu = "Mostrar u ocultar el menú";
+    public const string CambiarTema = "Cambiar tema";
+    public const string Operaciones = "Operaciones";
+    public const string ElijaOperacion = "Elija la operación que desea realizar.";
+    public const string LemaVentanilla =
+        "Banca en línea para la ventanilla: depósitos, retiros, transferencias y movimientos en un solo lugar.";
+    public const string LemaMashup =
+        "Servicios del Mashup: cuentas, movimientos, conversión de moneda, pagos con QR y agencias en el mapa.";
+
+    // ---------------------------------------------------------------- generales
     public const string Cancelar = "Cancelar";
     public const string Salir = "Salir";
     public const string Depositar = "Depositar";

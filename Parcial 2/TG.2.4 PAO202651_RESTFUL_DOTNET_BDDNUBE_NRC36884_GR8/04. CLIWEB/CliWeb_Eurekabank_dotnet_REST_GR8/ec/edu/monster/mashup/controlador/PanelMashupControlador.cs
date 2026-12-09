@@ -16,6 +16,15 @@ public class PanelMashupControlador(IMashupCliente cliente) : ControladorBase
     public IActionResult Dashboard()
     {
         var usuario = Sesion.Usuario;
+        return View("mashup/Dashboard", new DashboardModelo(usuario, OpcionesDe(usuario)));
+    }
+
+    /// <summary>
+    /// Opciones del panel para el rol del usuario. Las comparten el panel (tarjetas) y la barra lateral del layout: un solo
+    /// lugar decide qué pantallas ve cada rol.
+    /// </summary>
+    public static List<OpcionMenu> OpcionesDe(SesionDto usuario)
+    {
         var opciones = new List<OpcionMenu>();
         if (!usuario.EsAdmin)
         {
@@ -32,7 +41,7 @@ public class PanelMashupControlador(IMashupCliente cliente) : ControladorBase
         }
         opciones.Add(new("Agencias y rutas", "Ubicar agencias en el mapa", "/mashup/agencias", "map-pin"));
         opciones.Add(new("Mi perfil", "Consultar información personal", "/mashup/perfil", "user"));
-        return View("mashup/Dashboard", new DashboardModelo(usuario, opciones));
+        return opciones;
     }
 
     [HttpGet("mashup/perfil")]

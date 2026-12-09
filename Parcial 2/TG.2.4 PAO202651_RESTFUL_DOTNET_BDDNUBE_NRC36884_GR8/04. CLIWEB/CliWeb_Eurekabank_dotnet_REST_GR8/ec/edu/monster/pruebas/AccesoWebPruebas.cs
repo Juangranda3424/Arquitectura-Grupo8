@@ -237,7 +237,7 @@ public class AccesoWebPruebas : IAsyncLifetime
         string menuDos = await Navegador.Cuerpo(await dos.Get("/menu"));
 
         Assert.Contains("¡Hola de nuevo Carlos Alberto Romero!", menuUno);
-        Assert.DoesNotContain("Juan", menuUno);
+        Assert.DoesNotContain("Juan Pérez", menuUno);     // el pie nombra a Juan Granda (integrante)
         Assert.Contains("¡Hola de nuevo Juan Pérez!", menuDos);
         Assert.DoesNotContain("Carlos", menuDos);
 
@@ -256,13 +256,13 @@ public class AccesoWebPruebas : IAsyncLifetime
 
         HttpResponseMessage css = await navegador.Get("/css/estilos.css");
         HttpResponseMessage js = await navegador.Get("/js/app.js");
-        HttpResponseMessage imagen = await navegador.Get("/img/fondo_app.png");
+        HttpResponseMessage imagen = await navegador.Get("/mashup/img/iconos.svg");
 
         Assert.Equal(HttpStatusCode.OK, css.StatusCode);
         Assert.Equal("text/css", css.Content.Headers.ContentType?.MediaType);
         Assert.Equal(HttpStatusCode.OK, js.StatusCode);
         Assert.Equal(HttpStatusCode.OK, imagen.StatusCode);
-        Assert.Equal("image/png", imagen.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("image/svg+xml", imagen.Content.Headers.ContentType?.MediaType);
     }
 
     [Fact]
