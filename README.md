@@ -98,6 +98,42 @@ docker compose up -d      # crea y carga las bases la primera vez
 docker compose down -v    # borra los datos; el siguiente up vuelve a cargarlos
 ```
 
+## ☁️ Segundo parcial: BDDNUBE
+
+EurekaBank con servicios **SOAP y RESTful** en Java y .NET, con las bases de datos en **AWS RDS**. Cada proyecto tiene un servidor y cuatro clientes (consola, escritorio, móvil y web) con una UI común del Grupo 8: índigo/violeta, modo claro/oscuro, barra lateral y tarjetas.
+
+| Código | Actividad | Servidor | Base de datos (AWS RDS) |
+|---|---|---|---|
+| TG.2.1 | SOAP Java | Jakarta EE 11 · Payara Micro | MySQL `eurekabank_tg21` |
+| TG.2.2 | SOAP .NET | CoreWCF · .NET 10 | SQL Server `eurekabank_tg22` |
+| TG.2.3 | RESTful Java | Jakarta EE 11 · Payara Micro | MySQL `eurekabank_tg23` |
+| TG.2.4 | RESTful .NET | ASP.NET Core · .NET 10 | SQL Server `eurekabank_tg24` |
+
+```text
+Parcial 2/
+└── TG.2.N PAO202651_<TIPO>_BDDNUBE_NRC36884_GR8/
+    ├── 01. UML/  02. MER/  03. BDD/
+    ├── 04. SERVIDOR/  04. CLICON/  04. CLIESC/  04. CLIMOV/  04. CLIWEB/
+    └── 05. DOCUMENTACIÓN/
+```
+
+### 🔐 Conexión a la base
+
+Las credenciales **no se versionan**. Cada servidor las toma de variables de entorno (o de un `.env` / `appsettings.json` local creado desde su plantilla `.example`):
+
+| Servidor | Variables |
+|---|---|
+| Java (TG.2.1, TG.2.3) | `EUREKA_DB_URL=jdbc:mysql://<host>:3306/eurekabank_tg2N?useSSL=true&requireSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true`, `EUREKA_DB_USER`, `EUREKA_DB_PASSWORD` |
+| .NET (TG.2.2, TG.2.4) | `ConnectionStrings__Eurekabank=Server=<host>,1433;Database=eurekabank_tg2N;User Id=...;Password=...;Encrypt=True;TrustServerCertificate=True` |
+
+Los scripts de `03. BDD` crean la base y su usuario de aplicación; reemplace `<CLAVE_APP>` por la clave antes de ejecutarlos.
+
+### ▶️ Ejecutar
+
+- Servidores Java y clientes web Java: `mvn -Prun package` (o en NetBeans, configuración `run`). Servidor en `:8080`, cliente web en `:8081`.
+- Proyectos .NET: `dotnet run` en la carpeta del proyecto; pruebas con `dotnet test` (los `nuget.config` de `Parcial 2/` añaden nuget.org).
+- Android: `gradlew assembleDebug`; clientes MAUI: requieren el workload `maui-android`.
+
 ## 🎯 Objetivos del repositorio
 
 - Implementar y comprender servicios web SOAP y RESTful.
