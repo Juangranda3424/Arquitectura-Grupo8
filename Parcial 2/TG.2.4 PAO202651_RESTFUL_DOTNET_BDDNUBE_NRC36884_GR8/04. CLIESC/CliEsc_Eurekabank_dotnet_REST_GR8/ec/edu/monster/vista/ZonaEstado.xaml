@@ -2,12 +2,15 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ctrl="clr-namespace:ec.edu.monster.controlador">
-    <!-- Zona de estado (CLIENT_STYLES_DOTNET.md §5.14): un solo lugar, bajo los botones, que muestra de uno en uno el
-         indicador de ocupado, un error o un éxito. Lee el estado del controlador (DataContext heredado de la pantalla). -->
+    <!-- Zona de estado (§S8): un solo lugar, bajo los botones, que muestra de uno en uno el indicador de ocupado, un
+         error o un éxito. La tarjeta del mensaje usa el fondo que le pasa la pantalla (Fondo) y el color del estado
+         sale del tema: verde para el éxito, rojo para el error. Lee el estado del controlador (DataContext heredado). -->
     <StackPanel>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <StackPanel.Style>
-                <Style TargetType="StackPanel">
+        <!-- Ocupado: barra de progreso y su texto -->
+        <Border Padding="14,10" CornerRadius="{DynamicResource RadioControl}"
+                Background="{DynamicResource Superficie2}">
+            <Border.Style>
+                <Style TargetType="Border">
                     <Setter Property="Visibility" Value="Collapsed" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Estado}" Value="{x:Static ctrl:EstadoZona.Ocupado}">
@@ -15,47 +18,72 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </StackPanel.Style>
-            <ProgressBar Width="160" Style="{StaticResource IndicadorProgreso}" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding TextoOcupado}" Style="{StaticResource TextoMensaje}" Margin="12,0,0,0"
-                       VerticalAlignment="Center" />
-        </StackPanel>
+            </Border.Style>
+            <StackPanel Orientation="Horizontal">
+                <ProgressBar Width="140" Style="{StaticResource IndicadorProgreso}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding TextoOcupado}" Style="{StaticResource TextoMensaje}" Margin="12,0,0,0"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
 
-        <Border CornerRadius="{StaticResource Radio}" ClipToBounds="True"
+        <!-- Error o éxito -->
+        <Border CornerRadius="{DynamicResource RadioControl}" BorderThickness="1" ClipToBounds="True"
                 Background="{Binding Fondo, RelativeSource={RelativeSource AncestorType=UserControl}}">
             <Border.Style>
                 <Style TargetType="Border">
                     <Setter Property="Visibility" Value="Collapsed" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource Error}" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Estado}" Value="{x:Static ctrl:EstadoZona.Error}">
                             <Setter Property="Visibility" Value="Visible" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Estado}" Value="{x:Static ctrl:EstadoZona.Exito}">
                             <Setter Property="Visibility" Value="Visible" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource Exito}" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </Border.Style>
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource BarraEstado}" />
+                    <ColumnDefinition Width="{DynamicResource BarraEstado}" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <!-- Barra izquierda de 4: obligatoria en la zona de estado -->
+
+                <!-- Barra izquierda de 4: roja en el error, verde en el éxito -->
                 <Border Grid.Column="0">
                     <Border.Style>
                         <Style TargetType="Border">
-                            <Setter Property="Background" Value="{StaticResource Error}" />
+                            <Setter Property="Background" Value="{DynamicResource Error}" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding Estado}" Value="{x:Static ctrl:EstadoZona.Exito}">
-                                    <Setter Property="Background" Value="{StaticResource Exito}" />
+                                    <Setter Property="Background" Value="{DynamicResource Exito}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
                 </Border>
-                <TextBlock Grid.Column="1" Text="{Binding Mensaje}" Style="{StaticResource TextoMensaje}"
-                           Margin="12" />
+
+                <Path Grid.Column="1" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.8"
+                      StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Path.Style>
+                        <Style TargetType="Path">
+                            <Setter Property="Stroke" Value="{DynamicResource Error}" />
+                            <Setter Property="Data" Value="M12,3 L21,20 H3 Z M12,9 V13.6 M12,16.6 V17.4" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Estado}" Value="{x:Static ctrl:EstadoZona.Exito}">
+                                    <Setter Property="Stroke" Value="{DynamicResource Exito}" />
+                                    <Setter Property="Data" Value="M4,12.5 L9.5,18 L20,6" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+
+                <TextBlock Grid.Column="2" Text="{Binding Mensaje}" Style="{StaticResource TextoMensaje}"
+                           Margin="10,12,14,12" VerticalAlignment="Center" />
             </Grid>
         </Border>
     </StackPanel>

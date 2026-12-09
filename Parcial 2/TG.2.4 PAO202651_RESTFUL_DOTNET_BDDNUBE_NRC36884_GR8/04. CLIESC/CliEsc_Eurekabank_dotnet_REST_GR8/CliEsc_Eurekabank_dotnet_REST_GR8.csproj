@@ -27,9 +27,7 @@
     <Using Include="System.Net.Http" />
   </ItemGroup>
 
-  <!-- Imagen decorativa (CLIENT_STYLES_DOTNET.md §6, §7.3): PNG con Build Action Resource, se referencia con una URI pack. -->
-  <ItemGroup>
-    <Resource Include="estaticos\fondo_app.png" />
-  </ItemGroup>
+  <!-- La imagen decorativa de GR10 (estaticos/fondo_app.png) ya no se usa ni se empaqueta: la marca es ahora el
+       logotipo vectorial E de ec/edu/monster/vista/Logotipo.xaml (§S8). -->
 
 </Project>

@@ -16,6 +16,7 @@ namespace ec.edu.monster;
 public partial class App : Application
 {
     private VentanaPrincipal _ventana = null!;
+    private MenuControlador _menu = null!;
     private readonly Dictionary<Pantalla, (UserControl Vista, ControladorBase Controlador)> _pantallas = new();
 
     protected override void OnStartup(StartupEventArgs e)
@@ -23,6 +24,8 @@ public partial class App : Application
         base.OnStartup(e);
         try
         {
+            // Presentación recordada por el usuario (§S8, modo claro/oscuro) antes de crear la ventana.
+            Tema.Aplicar(Tema.LeerGuardado());
             Componer();
             _ventana.Show();
         }
@@ -41,6 +44,11 @@ public partial class App : Application
         var movimientos = new MovimientoServicio(ReporteClienteApi.Crear(), sesion);
 
         _ventana = new VentanaPrincipal();
+
+        // La barra lateral solo pide: aquí se decide a dónde ir (y el cierre de sesión lo ejecuta el menú, que es quien
+        // ya sabe cerrar la sesión y avisar al servidor).
+        _ventana.NavegacionSolicitada += Ir;
+        _ventana.CerrarSesionSolicitada += () => _menu.CerrarSesionCommand.Execute(null);
 
         // Navegación
         void AlMenu() => Ir(Pantalla.Menu);
@@ -61,6 +69,7 @@ public partial class App : Application
                 _ => Pantalla.Movimientos
             }),
             () => Ir(Pantalla.Login));
+        _menu = menu;
         var deposito = new CuentaControlador(TipoCuenta.Deposito, cuentas, AlMenu, AlSesionNoValida);
         var retiro = new CuentaControlador(TipoCuenta.Retiro, cuentas, AlMenu, AlSesionNoValida);
         var transferencia = new TransferenciaControlador(cuentas, AlMenu, AlSesionNoValida);

@@ -1,0 +1,20 @@
+<UserControl x:Class="ec.edu.monster.vista.Logotipo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Logotipo vectorial de la identidad Grupo 8 (§S8): monograma "E" en blanco sobre un cuadrado redondeado con el
+         degradado índigo → violeta del tema. No usa mapas de bits (se retira la imagen de GR10). El tamaño lo fija
+         quien lo usa con Tamano; el margen interior del monograma está dibujado dentro de la geometría de 24 × 24,
+         así el Viewbox lo escala sin deformarlo. -->
+    <Grid Width="{Binding Tamano, RelativeSource={RelativeSource AncestorType=UserControl}}"
+          Height="{Binding Tamano, RelativeSource={RelativeSource AncestorType=UserControl}}">
+        <Border Background="{DynamicResource Degradado}" CornerRadius="{DynamicResource RadioControl}"
+                SnapsToDevicePixels="True">
+            <Viewbox Stretch="Uniform">
+                <Grid Width="24" Height="24">
+                    <Path Fill="{DynamicResource TextoSobreDegradado}"
+                          Data="M6,3 H18 V7 H10.5 V10 H16.5 V14 H10.5 V17 H18 V21 H6 Z" />
+                </Grid>
+            </Viewbox>
+        </Border>
+    </Grid>
+</UserControl>

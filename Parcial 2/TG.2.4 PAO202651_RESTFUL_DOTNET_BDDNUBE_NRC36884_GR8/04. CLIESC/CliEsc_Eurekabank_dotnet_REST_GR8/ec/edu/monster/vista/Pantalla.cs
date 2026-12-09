@@ -1,8 +1,8 @@
 namespace ec.edu.monster.vista;
 
 /// <summary>
-/// Pantallas que la ventana principal muestra. El acceso usa la disposición dividida; las demás, el ancho completo
-/// sobre la imagen de fondo (CLIENT_STYLES_DOTNET.md §7.0).
+/// Pantallas que la ventana principal muestra. El acceso usa la disposición dividida (panel de marca + tarjeta del
+/// formulario); las demás, la barra lateral y el encabezado de la aplicación (§S8).
 /// </summary>
 public enum Pantalla
 {

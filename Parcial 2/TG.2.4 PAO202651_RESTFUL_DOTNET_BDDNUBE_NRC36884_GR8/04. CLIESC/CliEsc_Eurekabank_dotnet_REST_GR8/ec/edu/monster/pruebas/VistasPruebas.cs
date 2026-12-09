@@ -9,9 +9,10 @@ using Xunit;
 namespace ec.edu.monster.pruebas;
 
 /// <summary>
-/// Humo de la interfaz: construye la aplicación (recursos de <c>estilos/</c>), la ventana y las seis vistas con sus
-/// controladores, sin red. Los errores de XAML (un recurso de otro tipo, una clave que no existe) solo aparecen al
-/// cargar y el compilador no los ve; esta prueba los detecta. No comprueba el aspecto: eso se mira a mano.
+/// Humo de la interfaz: construye la aplicación (recursos de <c>estilos/</c>: tema claro/oscuro y controles), la ventana
+/// y las seis vistas con sus controladores, sin red. Los errores de XAML (un recurso de otro tipo, una clave que no
+/// existe) solo aparecen al cargar y el compilador no los ve; esta prueba los detecta. No comprueba el aspecto: eso se
+/// mira a mano.
 /// </summary>
 public class VistasPruebas
 {
@@ -24,7 +25,7 @@ public class VistasPruebas
             try
             {
                 var app = new App();
-                app.InitializeComponent();   // carga estilos/tema.xaml y estilos/controles.xaml
+                app.InitializeComponent();   // carga estilos/temaClaro.xaml y estilos/controles.xaml
 
                 var sesion = new Sesion();
                 var autenticacion = new Mock<AutenticacionServicio>(null!, sesion).Object;

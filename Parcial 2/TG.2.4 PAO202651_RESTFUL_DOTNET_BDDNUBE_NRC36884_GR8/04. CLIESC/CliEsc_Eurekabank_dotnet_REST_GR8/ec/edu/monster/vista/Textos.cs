@@ -10,8 +10,16 @@ namespace ec.edu.monster.vista;
 /// </summary>
 public static class Textos
 {
-    // ---------------------------------------------------------------- generales
+    // ---------------------------------------------------------------- identidad del grupo (§S8)
     public const string NombreAplicacion = "EurekaBank";
+    public const string SubtituloGrupo = "Grupo 8 · Arquitectura de Software";
+    public const string Integrantes = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public const string AyudaTema = "Cambiar entre modo claro y oscuro";
+    public const string ModoClaro = "Modo claro";
+    public const string ModoOscuro = "Modo oscuro";
+    public const string SesionActiva = "Sesión activa";
+
+    // ---------------------------------------------------------------- generales
     public const string Cancelar = "Cancelar";
     public const string Salir = "Salir";
     public const string Depositar = "Depositar";
@@ -26,6 +34,7 @@ public static class Textos
 
     // ---------------------------------------------------------------- login y menú
     public const string TituloLogin = "Inicio de sesión";
+    public const string SubtituloLogin = "Ingresa con tu usuario de EurekaBank";
     public const string Usuario = "Usuario";
     public const string Clave = "Clave";
     public const string IniciarSesion = "Iniciar sesión";
@@ -36,6 +45,15 @@ public static class Textos
     public const string OpcionRetiro = "Retiro";
     public const string OpcionTransferencia = "Transferencia";
     public const string OpcionMovimientos = "Consultar movimientos";
+    public const string NavMenu = "Menú";
+    public const string NavMovimientos = "Movimientos";
+    public const string SubtituloMenu = "¿Qué operación desea realizar?";
+    public const string SubtituloOperacion = "Ingresa los datos de la operación";
+    public const string SubtituloConsulta = "Consulta el historial de movimientos de una cuenta";
+    public const string DescripcionDeposito = "Registra un ingreso en una cuenta";
+    public const string DescripcionRetiro = "Registra un egreso en una cuenta";
+    public const string DescripcionTransferencia = "Mueve saldo entre dos cuentas";
+    public const string DescripcionMovimientos = "Historial de movimientos por cuenta";
 
     // ---------------------------------------------------------------- operaciones
     public const string TituloDeposito = "Depósito";
