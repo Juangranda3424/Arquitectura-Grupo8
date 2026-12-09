@@ -1,6 +1,6 @@
-namespace ec.edu.monster.mashup.vista;
+﻿namespace ec.edu.monster.mashup.vista;
 
-/// <summary>Página que aloja las pantallas del Mashup. Sin lógica: avisa lo que se tocó.</summary>
+/// <summary>Página que aloja las pantallas del Mashup. Sin lógica: avisa lo que se tocó y cambia el tema (S8).</summary>
 public partial class PaginaMashup : ContentPage
 {
     private PantallaMashup _actual;
@@ -32,12 +32,23 @@ public partial class PaginaMashup : ContentPage
     {
         base.OnAppearing();
         IconosDeEstadoOscuros(true);
+        ec.edu.monster.vista.Tema.Cambio += ActualizarTema;
+        ActualizarTema();
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
         IconosDeEstadoOscuros(false);
+        ec.edu.monster.vista.Tema.Cambio -= ActualizarTema;
+    }
+
+    private void ActualizarTema() => BotonTema.Text = ec.edu.monster.vista.Tema.EsOscuro ? "☀" : "☾";
+
+    private void AlCambiarTema(object? sender, EventArgs e)
+    {
+        ec.edu.monster.vista.Tema.Alternar();
+        ActualizarTema();
     }
 
     /// <summary>Sobre el fondo claro los íconos de las barras del sistema van oscuros; la ventanilla los usa claros.</summary>

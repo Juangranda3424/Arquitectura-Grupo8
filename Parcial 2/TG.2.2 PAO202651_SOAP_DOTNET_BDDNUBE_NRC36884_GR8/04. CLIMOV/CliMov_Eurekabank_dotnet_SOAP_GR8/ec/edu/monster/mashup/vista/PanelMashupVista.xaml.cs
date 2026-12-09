@@ -1,9 +1,11 @@
-using ec.edu.monster.mashup.controlador;
+﻿using ec.edu.monster.mashup.controlador;
 using Microsoft.Maui.Controls.Shapes;
 
 namespace ec.edu.monster.mashup.vista;
 
-/// <summary>Panel: un botón grande por módulo, con el ícono sobre el título y la descripción.</summary>
+/// <summary>
+/// Panel: una tarjeta por módulo, con el ícono sobre el título y la descripción, sobre el degradado de la marca (S8).
+/// </summary>
 public partial class PanelMashupVista : ContentView
 {
     private readonly Action<PantallaMashup> _alElegir;
@@ -29,16 +31,17 @@ public partial class PanelMashupVista : ContentView
         foreach (OpcionMashup opcion in opciones)
         {
             var contenido = new VerticalStackLayout { Spacing = 6 };
-            contenido.Add(new Image { Source = opcion.Icono, HeightRequest = 32, WidthRequest = 32 });
-            contenido.Add(Rotulo(opcion.Titulo, 18, FontAttributes.Bold));
-            contenido.Add(Rotulo(opcion.Descripcion, 14, FontAttributes.None));
+            contenido.Add(new Image { Source = opcion.Icono, HeightRequest = 30, WidthRequest = 30 });
+            contenido.Add(Rotulo(opcion.Titulo, 17, FontAttributes.Bold));
+            contenido.Add(Rotulo(opcion.Descripcion, 13, FontAttributes.None, 0.92));
             var boton = new Border
             {
-                BackgroundColor = (Color)Application.Current!.Resources["MPrimario"],
+                Background = ec.edu.monster.vista.Tema.Degradado,
                 StrokeThickness = 0,
-                StrokeShape = new RoundRectangle { CornerRadius = 8 },
-                Padding = 16,
-                Content = contenido
+                StrokeShape = new RoundRectangle { CornerRadius = 16 },
+                Padding = 18,
+                Content = contenido,
+                Shadow = new Shadow { Brush = new SolidColorBrush(Color.FromArgb("#4F46E5")), Offset = new Point(0, 8), Radius = 20, Opacity = 0.28f }
             };
             var toque = new TapGestureRecognizer();
             toque.Tapped += (_, _) => _alElegir(opcion.Destino);
@@ -48,12 +51,13 @@ public partial class PanelMashupVista : ContentView
         }
     }
 
-    private static Label Rotulo(string texto, double tamano, FontAttributes atributos) => new()
+    private static Label Rotulo(string texto, double tamano, FontAttributes atributos, double opacidad = 1) => new()
     {
         Text = texto,
         FontSize = tamano,
         FontAttributes = atributos,
         TextColor = Colors.White,
+        Opacity = opacidad,
         HorizontalTextAlignment = TextAlignment.Center
     };
 }

@@ -1,29 +1,22 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using ec.edu.monster.controlador;
 
 namespace ec.edu.monster.vista;
 
 /// <summary>
-/// Zona de estado (CLIENT_STYLES_DOTNET.md §5.14). Se enlaza al controlador de la pantalla (su <c>BindingContext</c>):
-/// muestra de uno en uno el indicador de ocupado, un error o un éxito, según <see cref="ControladorBase.Estado"/>.
-/// <see cref="Fondo"/> es <c>Superficie</c> en el acceso y <c>PanelSobreImagen</c> en el resto (§6).
+/// Zona de estado (S8). Se enlaza al controlador de la pantalla (su <c>BindingContext</c>): muestra de uno en uno el
+/// indicador de ocupado, un error o un éxito, según <see cref="ControladorBase.Estado"/>. Los colores se resuelven con
+/// el tema que se está viendo.
 /// </summary>
 public partial class ZonaEstado : ContentView
 {
-    public static readonly BindableProperty FondoProperty = BindableProperty.Create(nameof(Fondo), typeof(Color),
-        typeof(ZonaEstado), null, propertyChanged: (b, _, _) => ((ZonaEstado)b).AplicarFondo());
-
     private ControladorBase? _controlador;
 
     public ZonaEstado()
     {
         InitializeComponent();
-    }
-
-    public Color? Fondo
-    {
-        get => (Color?)GetValue(FondoProperty);
-        set => SetValue(FondoProperty, value);
+        Loaded += (_, _) => Tema.Cambio += PintarBarra;
+        Unloaded += (_, _) => Tema.Cambio -= PintarBarra;
     }
 
     protected override void OnBindingContextChanged()
@@ -54,19 +47,10 @@ public partial class ZonaEstado : ContentView
         EstadoZona estado = _controlador?.Estado ?? EstadoZona.Ninguno;
         PanelOcupado.IsVisible = estado == EstadoZona.Ocupado;
         PanelMensaje.IsVisible = estado is EstadoZona.Error or EstadoZona.Exito;
-        if (PanelMensaje.IsVisible)
-        {
-            Barra.Color = (Color)Application.Current!.Resources[estado == EstadoZona.Error ? "Error" : "Exito"];
-        }
         IsVisible = estado != EstadoZona.Ninguno;
+        PintarBarra();
     }
 
-    private void AplicarFondo()
-    {
-        if (Fondo is not null)
-        {
-            PanelOcupado.BackgroundColor = Fondo;
-            PanelMensaje.BackgroundColor = Fondo;
-        }
-    }
+    private void PintarBarra() =>
+        Barra.Color = Tema.Color(_controlador?.Estado == EstadoZona.Error ? "Error" : "Exito");
 }

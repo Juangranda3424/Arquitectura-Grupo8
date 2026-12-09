@@ -1,65 +1,118 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <?xaml-comp compile="true" ?>
-<!-- Presentación clara del Mashup (tonos morados). Prefijo M: no toca la presentación oscura de la ventanilla. -->
+<!-- Estilos del Mashup con la identidad compartida GR8 (S8). Los nombres M… se conservan para no tocar los
+     enlaces de las pantallas; todos los colores son AppThemeBinding, iguales en tema claro y oscuro. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="MFondo">#F7F5FC</Color>
-    <Color x:Key="MSuperficie">#FFFFFF</Color>
-    <Color x:Key="MBarra">#EDE9FE</Color>
-    <Color x:Key="MBorde">#D9D2EA</Color>
-    <Color x:Key="MPrimario">#6D28D9</Color>
-    <Color x:Key="MSecundario">#4B4563</Color>
-    <Color x:Key="MTexto">#1E1033</Color>
-    <Color x:Key="MCampoBorde">#6B6280</Color>
-    <Color x:Key="MError">#B91C1C</Color>
-    <Color x:Key="MExito">#15803D</Color>
 
     <Style x:Key="MTextoBase" TargetType="Label">
-        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
-        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroTexto}, Dark={StaticResource OscuroTexto}}" />
+        <Setter Property="FontSize" Value="15" />
     </Style>
     <Style x:Key="MTitulo" TargetType="Label">
-        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
-        <Setter Property="FontSize" Value="22" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroTexto}, Dark={StaticResource OscuroTexto}}" />
+        <Setter Property="FontSize" Value="19" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="VerticalTextAlignment" Value="Center" />
     </Style>
+    <Style x:Key="MTituloSeccion" TargetType="Label" BasedOn="{StaticResource MTitulo}">
+        <Setter Property="FontSize" Value="15" />
+    </Style>
     <Style x:Key="MEtiqueta" TargetType="Label">
-        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroTextoSecundario}, Dark={StaticResource OscuroTextoSecundario}}" />
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="0.5" />
     </Style>
+    <Style x:Key="MDivisor" TargetType="BoxView">
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource ClaroBorde}, Dark={StaticResource OscuroBorde}}" />
+        <Setter Property="HeightRequest" Value="1" />
+    </Style>
+
+    <!-- Tarjeta base de cada módulo -->
     <Style x:Key="MPanel" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{StaticResource MSuperficie}" />
-        <Setter Property="Stroke" Value="{StaticResource MBorde}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ClaroSuperficie}, Dark={StaticResource OscuroSuperficie}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource ClaroBorde}, Dark={StaticResource OscuroBorde}}" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
         <Setter Property="Padding" Value="16" />
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="#0B1020" Offset="0,8" Radius="20" Opacity="0.10" />
+            </Setter.Value>
+        </Setter>
     </Style>
+    <!-- Cifra destacada (saldo, resultado): degradado de marca -->
+    <Style x:Key="MPanelDestacado" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource DegradadoMarca}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="#4F46E5" Offset="0,10" Radius="22" Opacity="0.28" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Encabezado de módulo: ícono en degradado + título -->
+    <Style x:Key="MIcono" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource DegradadoMarca}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 11" />
+        <Setter Property="WidthRequest" Value="38" />
+        <Setter Property="HeightRequest" Value="38" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Campos -->
     <Style x:Key="MCampo" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{StaticResource MSuperficie}" />
-        <Setter Property="Stroke" Value="{StaticResource MCampoBorde}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ClaroFondo}, Dark={StaticResource OscuroSuperficie2}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource ClaroBorde}, Dark={StaticResource OscuroBorde}}" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
         <Setter Property="Padding" Value="12,0" />
-        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
     </Style>
     <Style x:Key="MEntrada" TargetType="Entry">
-        <Setter Property="PlaceholderColor" Value="{StaticResource MCampoBorde}" />
+        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource ClaroTextoSecundario}, Dark={StaticResource OscuroTextoSecundario}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
-        <Setter Property="TextColor" Value="{StaticResource MTexto}" />
-        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroTexto}, Dark={StaticResource OscuroTexto}}" />
+        <Setter Property="FontSize" Value="15" />
     </Style>
+    <Style x:Key="MSelector" TargetType="Picker">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroTexto}, Dark={StaticResource OscuroTexto}}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <!-- Botones -->
     <Style x:Key="MBoton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{StaticResource MPrimario}" />
-        <Setter Property="TextColor" Value="{StaticResource MSuperficie}" />
-        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ClaroPrimario}, Dark={StaticResource OscuroPrimario}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroSobreAccion}, Dark={StaticResource OscuroSobreAccion}}" />
+        <Setter Property="FontSize" Value="15" />
         <Setter Property="FontAttributes" Value="Bold" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="MinimumHeightRequest" Value="48" />
-        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+        <Setter Property="Padding" Value="16,10" />
     </Style>
     <Style x:Key="MBotonSecundario" TargetType="Button" BasedOn="{StaticResource MBoton}">
-        <Setter Property="BackgroundColor" Value="{StaticResource MSecundario}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroPrimario}, Dark={StaticResource OscuroPrimario}}" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource ClaroBorde}, Dark={StaticResource OscuroBorde}}" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+
+    <!-- Pastillas de estado -->
+    <Style x:Key="MPastilla" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource ExitoSuave}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="Padding" Value="10,4" />
+    </Style>
+    <Style x:Key="MPastillaTexto" TargetType="Label">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ClaroExito}, Dark={StaticResource OscuroExito}}" />
     </Style>
 </ResourceDictionary>

@@ -3,24 +3,31 @@
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista">
-    <VerticalStackLayout Spacing="16">
-        <Border Style="{StaticResource MPanel}">
+    <VerticalStackLayout Spacing="14">
+        <Border Style="{StaticResource MPanel}" Padding="14">
             <HorizontalStackLayout Spacing="12">
-                <Image Source="m_user.png" HeightRequest="26" WidthRequest="26" />
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_user.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
                 <Label Text="{x:Static vista:TextosMashup.OpcionPerfil}" Style="{StaticResource MTitulo}" />
             </HorizontalStackLayout>
         </Border>
+
         <vista:ZonaEstadoMashup />
+
         <Border Style="{StaticResource MPanel}" IsVisible="{Binding HayDatos}">
             <VerticalStackLayout Spacing="4">
                 <Label Text="{x:Static vista:TextosMashup.Nombre}" Style="{StaticResource MEtiqueta}" />
-                <Label Text="{Binding Perfil.NombreCompleto}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
+                <Label Text="{Binding Perfil.NombreCompleto}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
                 <Label Text="{x:Static vista:TextosMashup.Identificacion}" Style="{StaticResource MEtiqueta}" />
-                <Label Text="{Binding Perfil.Identificacion}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
+                <Label Text="{Binding Perfil.Identificacion}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
                 <Label Text="{x:Static vista:TextosMashup.Correo}" Style="{StaticResource MEtiqueta}" />
-                <Label Text="{Binding Perfil.Correo}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
+                <Label Text="{Binding Perfil.Correo}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
                 <Label Text="{x:Static vista:TextosMashup.Telefono}" Style="{StaticResource MEtiqueta}" />
-                <Label Text="{Binding Telefono}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
+                <Label Text="{Binding Telefono}" Style="{StaticResource MTextoBase}" />
             </VerticalStackLayout>
         </Border>
     </VerticalStackLayout>

@@ -5,57 +5,86 @@
              xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
              xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
              x:Name="Raiz">
-<VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
-<Border Style="{StaticResource MPanel}">
-<HorizontalStackLayout Spacing="12">
-<Image Source="m_store.png" HeightRequest="26" WidthRequest="26" />
-<Label Text="{x:Static vista:TextosMashup.TituloComercios}" Style="{StaticResource MTitulo}" />
-</HorizontalStackLayout>
-</Border>
-<vista:ZonaEstadoMashup />
-<Label Text="{x:Static vista:TextosMashup.SinComercios}" Style="{StaticResource MTextoBase}" IsVisible="{Binding SinComercios}" />
-<VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Comercios}">
-<BindableLayout.ItemTemplate>
-<DataTemplate x:DataType="modelo:ComercioDto">
-<Border Style="{StaticResource MPanel}">
-<VerticalStackLayout Spacing="6">
-<Label Text="{Binding Nombre}" Style="{StaticResource MEtiqueta}" FontSize="16" />
-<Label Text="{Binding RucTexto}" Style="{StaticResource MTextoBase}" FontSize="14" />
-<Label Text="{Binding CuentaTexto}" Style="{StaticResource MTextoBase}" FontSize="14" />
-<Label Text="{Binding Estado}" Style="{StaticResource MTextoBase}" FontSize="14" />
-<Button Text="{x:Static vista:TextosMashup.VerQr}" Style="{StaticResource MBotonSecundario}" FontSize="14" HorizontalOptions="End" IsVisible="{Binding TieneQr}"
- Command="{Binding BindingContext.VerQrCommand, Source={x:Reference Raiz}, x:DataType=ContentView}"
- CommandParameter="{Binding .}" />
-<Button Text="{x:Static vista:TextosMashup.GenerarQr}" Style="{StaticResource MBoton}" FontSize="14" HorizontalOptions="End" IsVisible="{Binding PuedeGenerar}"
- Command="{Binding BindingContext.GenerarQrCommand, Source={x:Reference Raiz}, x:DataType=ContentView}"
- CommandParameter="{Binding .}" />
-<Label Text="{x:Static vista:TextosMashup.QrNoDisponible}" Style="{StaticResource MTextoBase}" FontSize="14" HorizontalOptions="End" IsVisible="{Binding SinQr}" />
-</VerticalStackLayout>
-</Border>
-</DataTemplate>
-</BindableLayout.ItemTemplate>
-</VerticalStackLayout>
-<Label Text="{x:Static vista:TextosMashup.RegistrarComercio}" Style="{StaticResource MTitulo}" FontSize="18" Margin="0,16,0,0" />
-<Label Text="{x:Static vista:TextosMashup.NombreComercio}" Style="{StaticResource MEtiqueta}" />
-<Border Style="{StaticResource MCampo}">
-<Entry Style="{StaticResource MEntrada}" Text="{Binding Nombre, Mode=TwoWay}" Keyboard="Text" MaxLength="80" />
-</Border>
-<Label Text="{x:Static vista:TextosMashup.Ruc13}" Style="{StaticResource MEtiqueta}" />
-<Border Style="{StaticResource MCampo}">
-<Entry Style="{StaticResource MEntrada}" Text="{Binding Ruc, Mode=TwoWay}" Keyboard="Numeric" MaxLength="13" />
-</Border>
-<Label Text="{x:Static vista:TextosMashup.Direccion}" Style="{StaticResource MEtiqueta}" />
-<Border Style="{StaticResource MCampo}">
-<Entry Style="{StaticResource MEntrada}" Text="{Binding Direccion, Mode=TwoWay}" Keyboard="Text" MaxLength="200" />
-</Border>
-<Label Text="{x:Static vista:TextosMashup.TelefonoOpcional}" Style="{StaticResource MEtiqueta}" />
-<Border Style="{StaticResource MCampo}">
-<Entry Style="{StaticResource MEntrada}" Text="{Binding Telefono, Mode=TwoWay}" Keyboard="Telephone" MaxLength="15" />
-</Border>
-<Label Text="{x:Static vista:TextosMashup.Correo}" Style="{StaticResource MEtiqueta}" />
-<Border Style="{StaticResource MCampo}">
-<Entry Style="{StaticResource MEntrada}" Text="{Binding Correo, Mode=TwoWay}" Keyboard="Email" MaxLength="120" />
-</Border>
-<Button Text="{x:Static vista:TextosMashup.RegistrarComercio}" Style="{StaticResource MBoton}" HorizontalOptions="Center" Command="{Binding RegistrarCommand}" />
-</VerticalStackLayout>
+    <VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+        <Border Style="{StaticResource MPanel}" Padding="14">
+            <HorizontalStackLayout Spacing="12">
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_store.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
+                <Label Text="{x:Static vista:TextosMashup.TituloComercios}" Style="{StaticResource MTitulo}" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <vista:ZonaEstadoMashup />
+
+        <Label Text="{x:Static vista:TextosMashup.SinComercios}" Style="{StaticResource MTextoBase}"
+               IsVisible="{Binding SinComercios}" />
+
+        <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Comercios}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="modelo:ComercioDto">
+                    <Border Style="{StaticResource MPanel}" Padding="14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Nombre}" Style="{StaticResource MTituloSeccion}" FontSize="16" />
+                            <Label Text="{Binding RucTexto}" Style="{StaticResource MEtiqueta}" />
+                            <Label Text="{Binding CuentaTexto}" Style="{StaticResource MEtiqueta}" />
+                            <Border Style="{StaticResource MPastilla}" HorizontalOptions="Start" Margin="0,4,0,0">
+                                <Label Text="{Binding Estado}" Style="{StaticResource MPastillaTexto}" />
+                            </Border>
+                            <Button Text="{x:Static vista:TextosMashup.VerQr}" Style="{StaticResource MBotonSecundario}"
+                                    FontSize="13" HorizontalOptions="End" IsVisible="{Binding TieneQr}"
+                                    Command="{Binding BindingContext.VerQrCommand, Source={x:Reference Raiz}, x:DataType=ContentView}"
+                                    CommandParameter="{Binding .}" />
+                            <Button Text="{x:Static vista:TextosMashup.GenerarQr}" Style="{StaticResource MBoton}"
+                                    FontSize="13" HorizontalOptions="End" IsVisible="{Binding PuedeGenerar}"
+                                    Command="{Binding BindingContext.GenerarQrCommand, Source={x:Reference Raiz}, x:DataType=ContentView}"
+                                    CommandParameter="{Binding .}" />
+                            <Label Text="{x:Static vista:TextosMashup.QrNoDisponible}" Style="{StaticResource MEtiqueta}"
+                                   HorizontalOptions="End" IsVisible="{Binding SinQr}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+
+        <Border Style="{StaticResource MPanel}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{x:Static vista:TextosMashup.RegistrarComercio}" Style="{StaticResource MTitulo}"
+                       FontSize="17" />
+
+                <Label Text="{x:Static vista:TextosMashup.NombreComercio}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Nombre, Mode=TwoWay}" Keyboard="Text"
+                           MaxLength="80" />
+                </Border>
+
+                <Label Text="{x:Static vista:TextosMashup.Ruc13}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Ruc, Mode=TwoWay}" Keyboard="Numeric"
+                           MaxLength="13" />
+                </Border>
+
+                <Label Text="{x:Static vista:TextosMashup.Direccion}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Direccion, Mode=TwoWay}" Keyboard="Text"
+                           MaxLength="200" />
+                </Border>
+
+                <Label Text="{x:Static vista:TextosMashup.TelefonoOpcional}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Telefono, Mode=TwoWay}" Keyboard="Telephone"
+                           MaxLength="15" />
+                </Border>
+
+                <Label Text="{x:Static vista:TextosMashup.Correo}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MCampo}">
+                    <Entry Style="{StaticResource MEntrada}" Text="{Binding Correo, Mode=TwoWay}" Keyboard="Email"
+                           MaxLength="120" />
+                </Border>
+
+                <Button Text="{x:Static vista:TextosMashup.RegistrarComercio}" Style="{StaticResource MBoton}"
+                        HorizontalOptions="Center" Command="{Binding RegistrarCommand}" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
 </ContentView>

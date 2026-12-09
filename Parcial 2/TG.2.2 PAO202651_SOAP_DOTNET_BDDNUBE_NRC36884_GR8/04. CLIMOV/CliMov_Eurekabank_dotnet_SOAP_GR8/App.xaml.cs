@@ -22,8 +22,10 @@ namespace CliMov_Eurekabank_dotnet_SOAP_GR8
         public App()
         {
             InitializeComponent();
-            // Presentación oscura fija: no hay selector de tema (CLIENT_STYLES_DOTNET.md §1, §7.1).
-            UserAppTheme = AppTheme.Dark;
+            // Tema claro u oscuro (S8): se aplica la preferencia guardada en el equipo; sin preferencia se sigue el tema
+            // del sistema. Al cambiar, se avisa a las vistas que fijaron algún color por código.
+            Tema.AplicarPreferencia();
+            RequestedThemeChanged += (_, _) => Tema.Notificar();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
@@ -73,6 +75,12 @@ namespace CliMov_Eurekabank_dotnet_SOAP_GR8
             _pantallas[Pantalla.Retiro] = (new CuentaVista(retiro), retiro);
             _pantallas[Pantalla.Transferencia] = (new TransferenciaVista(transferencia), transferencia);
             _pantallas[Pantalla.Movimientos] = (new MovimientoVista(consulta), consulta);
+
+            // Navegación de la barra lateral (S8): es la misma que ofrecen el menú y el acceso, y el cierre de sesión
+            // usa el comando del menú para no duplicar la lógica de la sesión.
+            _pagina.NavegacionSolicitada += Ir;
+            _pagina.MashupSolicitado += () => _abrirMashup();
+            _pagina.CerrarSesionSolicitada += () => menu.CerrarSesionCommand.Execute(null);
 
             Ir(Pantalla.Login);
         }

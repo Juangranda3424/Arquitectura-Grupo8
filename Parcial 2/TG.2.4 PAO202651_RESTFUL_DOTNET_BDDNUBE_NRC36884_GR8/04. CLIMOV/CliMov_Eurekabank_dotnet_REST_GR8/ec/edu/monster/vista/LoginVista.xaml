@@ -4,36 +4,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vista="clr-namespace:ec.edu.monster.vista"
              xmlns:mashup="clr-namespace:ec.edu.monster.mashup.vista">
-    <!-- Pantalla de acceso (PANTALLAS.md §1): imagen como cabecera (160, opacidad plena) · encabezado · Usuario · Clave ·
-         Iniciar sesión · zona de estado. Los paneles usan Superficie: no hay imagen debajo (CLIENT_STYLES_DOTNET.md §6). -->
-    <Grid IsEnabled="{Binding NoOcupado}">
-        <VerticalStackLayout Spacing="0">
-            <Grid HeightRequest="160" BackgroundColor="{StaticResource Fondo}"
-                  RowDefinitions="{StaticResource MargenImagen},{StaticResource CentroImagen},{StaticResource MargenImagen}"
-                  ColumnDefinitions="{StaticResource MargenImagen},{StaticResource CentroImagen},{StaticResource MargenImagen}">
-                <Image Grid.Row="1" Grid.Column="1" Source="fondo_app" Aspect="AspectFit" />
-            </Grid>
+    <!-- Acceso (S8): pantalla partida; a la izquierda el panel de marca con degradado índigo→violeta (monograma,
+         nombre, integrantes del Grupo 8), a la derecha la tarjeta del formulario. En pantalla angosta el panel de marca
+         pasa arriba y el formulario debajo, en una sola columna. -->
+    <Grid x:Name="Disposicion" IsEnabled="{Binding NoOcupado}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+          ColumnSpacing="20" RowSpacing="16">
+        <Border x:Name="PanelMarca" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+                Style="{StaticResource TarjetaKpi}" Padding="32" VerticalOptions="Fill">
+            <VerticalStackLayout Spacing="16" VerticalOptions="Center">
+                <Border Style="{StaticResource MonogramaGrande}" HorizontalOptions="Center">
+                    <Image Source="logo_eureka.png" HeightRequest="38" WidthRequest="38"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="{x:Static vista:Textos.NombreAplicacion}" FontSize="30" FontAttributes="Bold"
+                       TextColor="{StaticResource Blanco}" HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static vista:Textos.SubtituloGrupo}" Style="{StaticResource TarjetaKpiTexto}"
+                       HorizontalTextAlignment="Center" />
+                <BoxView Color="{StaticResource Blanco}" Opacity="0.35" HeightRequest="1" Margin="16,4" />
+                <Label Text="{x:Static vista:Textos.DescripcionAcceso}" Style="{StaticResource TarjetaKpiTexto}"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static vista:Textos.Integrantes}" FontSize="12" TextColor="{StaticResource Blanco}"
+                       Opacity="0.9" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
 
-            <Border Style="{StaticResource PanelSuperficie}" Margin="0,16,0,0">
-                <Label Text="{x:Static vista:Textos.TituloLogin}" Style="{StaticResource TituloAplicacion}" />
-            </Border>
+        <Border x:Name="PanelFormulario" Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                Style="{StaticResource PanelSuperficie}" Padding="24" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="0">
+                <Label Text="{x:Static vista:Textos.TituloLogin}" Style="{StaticResource TituloPantalla}" />
+                <Label Text="{x:Static vista:Textos.AyudaAcceso}" Style="{StaticResource TextoAyuda}"
+                       Margin="0,4,0,0" />
 
-            <Label Text="{x:Static vista:Textos.Usuario}" Style="{StaticResource EtiquetaCampo}" Margin="0,24,0,6" />
-            <vista:CampoTexto x:Name="Usuario" Text="{Binding Usuario, Mode=TwoWay}"
-                              Invalido="{Binding UsuarioInvalido}" />
+                <Label Text="{x:Static vista:Textos.Usuario}" Style="{StaticResource EtiquetaCampo}" Margin="0,20,0,6" />
+                <vista:CampoTexto x:Name="Usuario" Text="{Binding Usuario, Mode=TwoWay}"
+                                  Invalido="{Binding UsuarioInvalido}" />
 
-            <Label Text="{x:Static vista:Textos.Clave}" Style="{StaticResource EtiquetaCampo}" Margin="0,16,0,6" />
-            <vista:CampoTexto x:Name="Clave" EsClave="True" Text="{Binding Clave, Mode=TwoWay}"
-                              Invalido="{Binding ClaveInvalida}" />
+                <Label Text="{x:Static vista:Textos.Clave}" Style="{StaticResource EtiquetaCampo}" Margin="0,14,0,6" />
+                <vista:CampoTexto x:Name="Clave" EsClave="True" Text="{Binding Clave, Mode=TwoWay}"
+                                  Invalido="{Binding ClaveInvalida}" />
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="0,24,0,0">
                 <Button Text="{x:Static vista:Textos.IniciarSesion}" Style="{StaticResource BotonPrimario}"
-                        Padding="8,12" Command="{Binding IniciarSesionCommand}" />
-                <Button Grid.Column="1" Text="{x:Static mashup:TextosMashup.BotonMashup}"
-                        Style="{StaticResource BotonSecundario}" Padding="8,12" Command="{Binding MashupCommand}" />
-            </Grid>
+                        Margin="0,22,0,0" Command="{Binding IniciarSesionCommand}" />
 
-            <vista:ZonaEstado Fondo="{StaticResource Superficie}" Margin="0,16,0,0" />
-        </VerticalStackLayout>
+                <vista:ZonaEstado Margin="0,14,0,0" />
+
+                <BoxView Style="{StaticResource Divisor}" Margin="0,18,0,0" />
+                <Button Text="{x:Static mashup:TextosMashup.BotonMashup}" Style="{StaticResource BotonSecundario}"
+                        Margin="0,14,0,0" Command="{Binding MashupCommand}" />
+            </VerticalStackLayout>
+        </Border>
     </Grid>
 </ContentView>

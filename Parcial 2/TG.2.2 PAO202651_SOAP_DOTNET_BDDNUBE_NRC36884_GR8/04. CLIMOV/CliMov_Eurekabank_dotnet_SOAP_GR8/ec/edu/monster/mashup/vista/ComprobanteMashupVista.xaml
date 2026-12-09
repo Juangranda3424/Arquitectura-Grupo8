@@ -5,37 +5,59 @@
              xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
              xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
              x:Name="Raiz">
-<VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
-<Border Style="{StaticResource MPanel}">
-<HorizontalStackLayout Spacing="12">
-<Image Source="m_receipt_text.png" HeightRequest="26" WidthRequest="26" />
-<Label Text="{x:Static vista:TextosMashup.TituloComprobante}" Style="{StaticResource MTitulo}" />
-</HorizontalStackLayout>
-</Border>
-<vista:ZonaEstadoMashup />
-<Border Style="{StaticResource MPanel}" IsVisible="{Binding HayPago}">
-<VerticalStackLayout Spacing="4">
-<Label Text="{x:Static vista:TextosMashup.Institucion}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{x:Static vista:TextosMashup.NombreBanco}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.Referencia}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.Referencia}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.Cliente}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.Cliente}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.Establecimiento}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.Comercio}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.Importe}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.ImporteTexto}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.TipoOperacion}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{x:Static vista:TextosMashup.PagoQr}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.CuentaOrigen}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.CuentaOrigen}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.Estado}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.Estado}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.Fecha}" Style="{StaticResource MEtiqueta}" />
-<Label Text="{Binding Pago.FechaTexto}" Style="{StaticResource MTextoBase}" Margin="0,0,0,8" />
-<Label Text="{x:Static vista:TextosMashup.NotaComprobante}" Style="{StaticResource MTextoBase}" FontSize="14" />
-</VerticalStackLayout>
-</Border>
-<Button Text="{x:Static vista:TextosMashup.TituloHistorialPagos}" Style="{StaticResource MBoton}" HorizontalOptions="Center" Command="{Binding HistorialCommand}" />
-</VerticalStackLayout>
+    <VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+        <Border Style="{StaticResource MPanel}" Padding="14">
+            <HorizontalStackLayout Spacing="12">
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_receipt_text.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
+                <Label Text="{x:Static vista:TextosMashup.TituloComprobante}" Style="{StaticResource MTitulo}" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <vista:ZonaEstadoMashup />
+
+        <Border Style="{StaticResource MPanel}" IsVisible="{Binding HayPago}">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{x:Static vista:TextosMashup.Referencia}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{Binding Pago.Referencia}" Style="{StaticResource MTituloSeccion}" Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.Importe}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{Binding Pago.ImporteTexto}" FontSize="24" FontAttributes="Bold" Margin="0,0,0,10"
+                       TextColor="{AppThemeBinding Light={StaticResource ClaroPrimario}, Dark={StaticResource OscuroPrimario}}" />
+
+                <Label Text="{x:Static vista:TextosMashup.Establecimiento}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{Binding Pago.Comercio}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.Cliente}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{Binding Pago.Cliente}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.CuentaOrigen}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{Binding Pago.CuentaOrigen}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.Institucion}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{x:Static vista:TextosMashup.NombreBanco}" Style="{StaticResource MTextoBase}"
+                       Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.TipoOperacion}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{x:Static vista:TextosMashup.PagoQr}" Style="{StaticResource MTextoBase}"
+                       Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.Fecha}" Style="{StaticResource MEtiqueta}" />
+                <Label Text="{Binding Pago.FechaTexto}" Style="{StaticResource MTextoBase}" Margin="0,0,0,10" />
+
+                <Label Text="{x:Static vista:TextosMashup.Estado}" Style="{StaticResource MEtiqueta}" />
+                <Border Style="{StaticResource MPastilla}" HorizontalOptions="Start" Margin="0,4,0,0">
+                    <Label Text="{Binding Pago.Estado}" Style="{StaticResource MPastillaTexto}" />
+                </Border>
+
+                <BoxView Style="{StaticResource MDivisor}" Margin="0,12,0,0" />
+                <Label Text="{x:Static vista:TextosMashup.NotaComprobante}" Style="{StaticResource MEtiqueta}"
+                       Margin="0,8,0,0" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Button Text="{x:Static vista:TextosMashup.TituloHistorialPagos}" Style="{StaticResource MBotonSecundario}"
+                HorizontalOptions="Center" Command="{Binding HistorialCommand}" />
+    </VerticalStackLayout>
 </ContentView>

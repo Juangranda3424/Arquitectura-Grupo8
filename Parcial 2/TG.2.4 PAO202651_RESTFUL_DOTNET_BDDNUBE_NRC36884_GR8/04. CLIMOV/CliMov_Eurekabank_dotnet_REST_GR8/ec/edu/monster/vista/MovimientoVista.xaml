@@ -3,31 +3,47 @@
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vista="clr-namespace:ec.edu.monster.vista">
-    <!-- Consultar movimientos (PANTALLAS.md §5): encabezado · Código de cuenta · botones apilados · zona de estado ·
-         «Movimientos de la cuenta…» y su cantidad · una tarjeta compacta por movimiento, dentro del mismo desplazamiento
-         de la pantalla (BindableLayout sobre un VerticalStackLayout: un CollectionView desplazaría por su cuenta). -->
+    <!-- Consultar movimientos (S8): tarjeta con el formulario, zona de estado y, debajo, el resultado («Movimientos de
+         la cuenta…» y su cantidad) con una tarjeta por movimiento dentro del mismo desplazamiento de la pantalla
+         (BindableLayout sobre un VerticalStackLayout: un CollectionView desplazaría por su cuenta). -->
     <Grid IsEnabled="{Binding NoOcupado}">
-        <VerticalStackLayout>
-            <Border Style="{StaticResource PanelSobreImagenEstilo}">
-                <Label Text="{x:Static vista:Textos.TituloMovimientos}" Style="{StaticResource TituloPantalla}"
-                       HorizontalTextAlignment="Center" />
+        <VerticalStackLayout Spacing="16">
+            <Border Style="{StaticResource PanelSuperficie}">
+                <VerticalStackLayout Spacing="0">
+                    <HorizontalStackLayout Spacing="12" Margin="0,0,0,18">
+                        <Border Style="{StaticResource IconoTile}">
+                            <Image Source="mb_history.png" Style="{StaticResource IconoTileImagen}" />
+                        </Border>
+                        <Label Text="{x:Static vista:Textos.TituloMovimientos}" Style="{StaticResource TituloPantalla}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{x:Static vista:Textos.CodigoCuenta}" Style="{StaticResource EtiquetaCampo}" />
+                    <vista:CampoTexto x:Name="Cuenta" Text="{Binding Cuenta, Mode=TwoWay}"
+                                      Invalido="{Binding CuentaInvalida}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,20,0,0">
+                        <Button Text="{x:Static vista:Textos.Consultar}" Style="{StaticResource BotonPrimario}"
+                                Command="{Binding ConsultarCommand}" />
+                        <Button Grid.Column="1" Text="{x:Static vista:Textos.Cancelar}"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding CancelarCommand}" />
+                    </Grid>
+
+                    <vista:ZonaEstado Margin="0,14,0,0" />
+                </VerticalStackLayout>
             </Border>
 
-            <Label Text="{x:Static vista:Textos.CodigoCuenta}" Style="{StaticResource EtiquetaCampo}" Margin="0,24,0,6" />
-            <vista:CampoTexto x:Name="Cuenta" Text="{Binding Cuenta, Mode=TwoWay}" Invalido="{Binding CuentaInvalida}" />
+            <VerticalStackLayout IsVisible="{Binding HayResultado}" Spacing="14">
+                <Border Style="{StaticResource PanelSuperficie}" Padding="16">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label Text="{Binding TituloResultado}" Style="{StaticResource TituloSeccion}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Column="1" Style="{StaticResource Pastilla}">
+                            <Label Text="{Binding Cantidad}" Style="{StaticResource PastillaTexto}" />
+                        </Border>
+                    </Grid>
+                </Border>
 
-            <VerticalStackLayout Spacing="16" Margin="0,24,0,0">
-                <Button Text="{x:Static vista:Textos.Consultar}" Style="{StaticResource BotonPrimario}"
-                        Command="{Binding ConsultarCommand}" HorizontalOptions="Center" />
-                <Button Text="{x:Static vista:Textos.Cancelar}" Style="{StaticResource BotonSecundario}"
-                        Command="{Binding CancelarCommand}" HorizontalOptions="Center" />
-            </VerticalStackLayout>
-
-            <vista:ZonaEstado Fondo="{StaticResource PanelSobreImagen}" Margin="0,16,0,0" />
-
-            <VerticalStackLayout IsVisible="{Binding HayResultado}" Margin="0,16,0,0" Spacing="12">
-                <Label Text="{Binding TituloResultado}" FontAttributes="Bold" />
-                <Label Text="{Binding Cantidad}" Style="{StaticResource TextoAyuda}" />
                 <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Filas}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate>

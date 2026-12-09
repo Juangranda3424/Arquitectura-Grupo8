@@ -1,8 +1,9 @@
-namespace ec.edu.monster.vista;
+﻿namespace ec.edu.monster.vista;
 
 /// <summary>
-/// Campo de texto de la interfaz (CLIENT_STYLES_DOTNET.md §5.3): el <c>Entry</c> de MAUI no tiene radio ni borde, así
-/// que va dentro de un <c>Border</c>. <see cref="Invalido"/> marca el error con borde de 2 en <c>Error</c>.
+/// Campo de texto de la interfaz (S8): el <c>Entry</c> de MAUI no tiene radio ni borde, así que va dentro de un
+/// <c>Border</c>. <see cref="Invalido"/> marca el error con anillo de 2 en <c>Error</c>; con el foco, anillo índigo.
+/// Los dos colores se resuelven con el tema que se está viendo (<see cref="Tema"/>).
 /// </summary>
 public partial class CampoTexto : ContentView
 {
@@ -26,6 +27,8 @@ public partial class CampoTexto : ContentView
     public CampoTexto()
     {
         InitializeComponent();
+        Loaded += (_, _) => Tema.Cambio += ActualizarBorde;
+        Unloaded += (_, _) => Tema.Cambio -= ActualizarBorde;
     }
 
     public string Text
@@ -80,17 +83,18 @@ public partial class CampoTexto : ContentView
     {
         if (Invalido)
         {
-            Marco.Stroke = (Color)Application.Current!.Resources["Error"];
+            Marco.Stroke = Tema.Color("Error");
             Marco.StrokeThickness = 2;
         }
         else if (_enfocado)
         {
-            Marco.Stroke = (Color)Application.Current!.Resources["Acento"];
+            Marco.Stroke = Tema.Color("Primario");
             Marco.StrokeThickness = 2;
         }
         else
         {
-            Marco.StrokeThickness = 0;
+            Marco.Stroke = Tema.Color("Borde");
+            Marco.StrokeThickness = 1;
         }
     }
 }

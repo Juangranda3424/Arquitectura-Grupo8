@@ -24,6 +24,21 @@ public static class Textos
     public const string ErrorInesperado = "Ocurrió un error inesperado, intente nuevamente";
     public const string SesionNoValida = "Su sesión ya no es válida, inicie sesión nuevamente";
 
+    // ---------------------------------------------------------------- identidad del Grupo 8 (S8)
+    public const string SubtituloGrupo = "Grupo 8 · Arquitectura de Software";
+    public const string Integrantes = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public const string SeccionOperaciones = "OPERACIONES";
+    public const string SeccionMashup = "MASHUP";
+    public const string Inicio = "Inicio";
+    public const string AbrirMashup = "Abrir Mashup";
+    public const string DescripcionAcceso = "Acceda con su usuario y clave para operar en la ventanilla.";
+    public const string AyudaAcceso = "Ingrese sus credenciales de empleado";
+    public const string AyudaMenu = "Elija la operación que desea realizar";
+    public const string DescripcionDeposito = "Ingresar dinero a una cuenta";
+    public const string DescripcionRetiro = "Sacar dinero de una cuenta";
+    public const string DescripcionTransferencia = "Mover dinero entre dos cuentas";
+    public const string DescripcionMovimientos = "Consultar el historial de una cuenta";
+
     // ---------------------------------------------------------------- login y menú
     public const string TituloLogin = "Inicio de sesión";
     public const string Usuario = "Usuario";

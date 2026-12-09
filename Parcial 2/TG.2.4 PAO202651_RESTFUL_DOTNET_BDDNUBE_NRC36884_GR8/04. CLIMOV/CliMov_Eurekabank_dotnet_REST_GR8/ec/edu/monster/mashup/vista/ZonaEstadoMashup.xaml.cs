@@ -1,9 +1,10 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using ec.edu.monster.controlador;
+using ec.edu.monster.vista;
 
 namespace ec.edu.monster.mashup.vista;
 
-/// <summary>Zona de estado en la presentación clara: ocupado, error o éxito del controlador enlazado.</summary>
+/// <summary>Aviso del Mashup (S8): ocupado, error o éxito del controlador enlazado, con los colores del tema.</summary>
 public partial class ZonaEstadoMashup : ContentView
 {
     private ControladorBase? _controlador;
@@ -12,6 +13,8 @@ public partial class ZonaEstadoMashup : ContentView
     {
         InitializeComponent();
         IsVisible = false;
+        Loaded += (_, _) => Tema.Cambio += Pintar;
+        Unloaded += (_, _) => Tema.Cambio -= Pintar;
     }
 
     protected override void OnBindingContextChanged()
@@ -44,13 +47,18 @@ public partial class ZonaEstadoMashup : ContentView
         Indicador.IsVisible = ocupado;
         Indicador.IsRunning = ocupado;
         Texto.Text = ocupado ? _controlador?.TextoOcupado : _controlador?.Mensaje;
-        string color = estado switch
-        {
-            EstadoZona.Error => "MError",
-            EstadoZona.Exito => "MExito",
-            _ => "MBorde"
-        };
-        Panel.Stroke = (Color)Application.Current!.Resources[color];
         IsVisible = estado != EstadoZona.Ninguno;
+        Pintar();
+    }
+
+    private void Pintar()
+    {
+        EstadoZona estado = _controlador?.Estado ?? EstadoZona.Ninguno;
+        Panel.Stroke = Tema.Color(estado switch
+        {
+            EstadoZona.Error => "Error",
+            EstadoZona.Exito => "Exito",
+            _ => "Borde"
+        });
     }
 }

@@ -5,9 +5,11 @@
              xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista">
     <!-- Ocupa toda la página: el mapa y sus controles se desplazan dentro del WebView. -->
     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
-        <Border Style="{StaticResource MPanel}" Margin="16,12,16,0" Padding="16,10">
+        <Border Style="{StaticResource MPanel}" Margin="16,12,16,0" Padding="14">
             <HorizontalStackLayout Spacing="12">
-                <Image Source="m_map_pin.png" HeightRequest="26" WidthRequest="26" />
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_map_pin.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
                 <Label Text="{x:Static vista:TextosMashup.TituloAgencias}" Style="{StaticResource MTitulo}" />
             </HorizontalStackLayout>
         </Border>

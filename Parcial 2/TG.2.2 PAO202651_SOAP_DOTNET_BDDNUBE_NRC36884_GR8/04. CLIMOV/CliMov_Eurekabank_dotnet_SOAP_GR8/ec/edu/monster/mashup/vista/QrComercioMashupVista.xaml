@@ -5,24 +5,33 @@
              xmlns:vista="clr-namespace:ec.edu.monster.mashup.vista"
              xmlns:modelo="clr-namespace:ec.edu.monster.mashup.modelo"
              x:Name="Raiz">
-<VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
-<Border Style="{StaticResource MPanel}">
-<HorizontalStackLayout Spacing="12">
-<Image Source="m_qr_code.png" HeightRequest="26" WidthRequest="26" />
-<Label Text="{x:Static vista:TextosMashup.TituloQr}" Style="{StaticResource MTitulo}" />
-</HorizontalStackLayout>
-</Border>
-<vista:ZonaEstadoMashup />
-<VerticalStackLayout Spacing="12" IsVisible="{Binding HayImagen}">
-<Border Style="{StaticResource MPanel}">
-<VerticalStackLayout Spacing="12">
-<Label Text="{Binding Nombre}" Style="{StaticResource MTitulo}" FontSize="18" HorizontalTextAlignment="Center" />
-<Image x:Name="Codigo" HeightRequest="280" WidthRequest="280" HorizontalOptions="Center" SemanticProperties.Description="{x:Static vista:TextosMashup.QrAlt}" />
-<Label Text="{Binding Contenido}" Style="{StaticResource MTextoBase}" FontSize="14" HorizontalTextAlignment="Center" />
-</VerticalStackLayout>
-</Border>
-<Button Text="{x:Static vista:TextosMashup.DescargarImagen}" Style="{StaticResource MBoton}" Clicked="AlDescargar" />
-<Button Text="{x:Static vista:TextosMashup.Compartir}" Style="{StaticResource MBotonSecundario}" Clicked="AlCompartir" />
-</VerticalStackLayout>
-</VerticalStackLayout>
+    <VerticalStackLayout Spacing="12" IsEnabled="{Binding NoOcupado}">
+        <Border Style="{StaticResource MPanel}" Padding="14">
+            <HorizontalStackLayout Spacing="12">
+                <Border Style="{StaticResource MIcono}">
+                    <Image Source="mb_qr_code.png" Style="{StaticResource IconoTileImagen}" />
+                </Border>
+                <Label Text="{x:Static vista:TextosMashup.TituloQr}" Style="{StaticResource MTitulo}" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <vista:ZonaEstadoMashup />
+
+        <VerticalStackLayout Spacing="12" IsVisible="{Binding HayImagen}">
+            <Border Style="{StaticResource MPanel}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding Nombre}" Style="{StaticResource MTitulo}" FontSize="18"
+                           HorizontalTextAlignment="Center" />
+                    <Image x:Name="Codigo" HeightRequest="280" WidthRequest="280" HorizontalOptions="Center"
+                           SemanticProperties.Description="{x:Static vista:TextosMashup.QrAlt}" />
+                    <Label Text="{Binding Contenido}" Style="{StaticResource MEtiqueta}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="{x:Static vista:TextosMashup.DescargarImagen}" Style="{StaticResource MBoton}"
+                    Clicked="AlDescargar" />
+            <Button Text="{x:Static vista:TextosMashup.Compartir}" Style="{StaticResource MBotonSecundario}"
+                    Clicked="AlCompartir" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
 </ContentView>

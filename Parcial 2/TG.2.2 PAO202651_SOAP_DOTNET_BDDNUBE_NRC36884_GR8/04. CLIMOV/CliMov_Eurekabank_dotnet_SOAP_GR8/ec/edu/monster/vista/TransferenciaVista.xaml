@@ -3,35 +3,46 @@
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vista="clr-namespace:ec.edu.monster.vista">
-    <!-- Transferencia (PANTALLAS.md §4): encabezado · origen · destino · Importe · botones apilados · zona de estado · las
-         dos tarjetas (origen y destino) apiladas. En columna única los campos van uno bajo otro. -->
+    <!-- Transferencia (S8): tarjeta con el formulario (origen, destino, importe, acciones y zona de estado) y, debajo,
+         las tarjetas de resultado de origen y destino. -->
     <Grid IsEnabled="{Binding NoOcupado}">
-        <VerticalStackLayout>
-            <Border Style="{StaticResource PanelSobreImagenEstilo}">
-                <Label Text="{x:Static vista:Textos.TituloTransferencia}" Style="{StaticResource TituloPantalla}"
-                       HorizontalTextAlignment="Center" />
+        <VerticalStackLayout Spacing="16">
+            <Border Style="{StaticResource PanelSuperficie}">
+                <VerticalStackLayout Spacing="0">
+                    <HorizontalStackLayout Spacing="12" Margin="0,0,0,18">
+                        <Border Style="{StaticResource IconoTile}">
+                            <Image Source="mb_arrow_left_right.png" Style="{StaticResource IconoTileImagen}" />
+                        </Border>
+                        <Label Text="{x:Static vista:Textos.TituloTransferencia}" Style="{StaticResource TituloPantalla}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{x:Static vista:Textos.CuentaOrigen}" Style="{StaticResource EtiquetaCampo}" />
+                    <vista:CampoTexto x:Name="Origen" Text="{Binding Origen, Mode=TwoWay}"
+                                      Invalido="{Binding OrigenInvalido}" />
+
+                    <Label Text="{x:Static vista:Textos.CuentaDestino}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="0,14,0,6" />
+                    <vista:CampoTexto x:Name="Destino" Text="{Binding Destino, Mode=TwoWay}"
+                                      Invalido="{Binding DestinoInvalido}" />
+
+                    <Label Text="{x:Static vista:Textos.Importe}" Style="{StaticResource EtiquetaCampo}"
+                           Margin="0,14,0,6" />
+                    <vista:CampoTexto x:Name="Importe" Teclado="Numeric" Text="{Binding Importe, Mode=TwoWay}"
+                                      Invalido="{Binding ImporteInvalido}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,20,0,0">
+                        <Button Text="{x:Static vista:Textos.Transferir}" Style="{StaticResource BotonPrimario}"
+                                Command="{Binding AceptarCommand}" />
+                        <Button Grid.Column="1" Text="{x:Static vista:Textos.Cancelar}"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding CancelarCommand}" />
+                    </Grid>
+
+                    <vista:ZonaEstado Margin="0,14,0,0" />
+                </VerticalStackLayout>
             </Border>
 
-            <Label Text="{x:Static vista:Textos.CuentaOrigen}" Style="{StaticResource EtiquetaCampo}" Margin="0,24,0,6" />
-            <vista:CampoTexto x:Name="Origen" Text="{Binding Origen, Mode=TwoWay}" Invalido="{Binding OrigenInvalido}" />
-
-            <Label Text="{x:Static vista:Textos.CuentaDestino}" Style="{StaticResource EtiquetaCampo}" Margin="0,16,0,6" />
-            <vista:CampoTexto x:Name="Destino" Text="{Binding Destino, Mode=TwoWay}" Invalido="{Binding DestinoInvalido}" />
-
-            <Label Text="{x:Static vista:Textos.Importe}" Style="{StaticResource EtiquetaCampo}" Margin="0,16,0,6" />
-            <vista:CampoTexto x:Name="Importe" Teclado="Numeric" Text="{Binding Importe, Mode=TwoWay}"
-                              Invalido="{Binding ImporteInvalido}" />
-
-            <VerticalStackLayout Spacing="16" Margin="0,24,0,0">
-                <Button Text="{x:Static vista:Textos.Transferir}" Style="{StaticResource BotonPrimario}"
-                        Command="{Binding AceptarCommand}" HorizontalOptions="Center" />
-                <Button Text="{x:Static vista:Textos.Cancelar}" Style="{StaticResource BotonSecundario}"
-                        Command="{Binding CancelarCommand}" HorizontalOptions="Center" />
-            </VerticalStackLayout>
-
-            <vista:ZonaEstado Fondo="{StaticResource PanelSobreImagen}" Margin="0,16,0,0" />
-
-            <VerticalStackLayout Spacing="16" Margin="0,16,0,0" BindableLayout.ItemsSource="{Binding Tarjetas}">
+            <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Tarjetas}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate>
                         <vista:TarjetaResultado />
