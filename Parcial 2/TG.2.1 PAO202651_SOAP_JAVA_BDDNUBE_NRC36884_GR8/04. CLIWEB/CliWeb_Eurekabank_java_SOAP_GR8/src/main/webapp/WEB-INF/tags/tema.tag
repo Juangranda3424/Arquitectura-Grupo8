@@ -3,6 +3,6 @@
 <c:set var="base" value="${pageContext.request.contextPath}"/>
 <button type="button" class="boton-icono" data-tema-toggle aria-pressed="false"
         aria-label="Activar modo oscuro" title="Activar modo oscuro">
-    <svg class="icono" data-tema-icono="sol" aria-hidden="true" focusable="false" hidden><use href="${base}/recursos/img/iconos.svg#sol"/></svg>
-    <svg class="icono" data-tema-icono="luna" aria-hidden="true" focusable="false"><use href="${base}/recursos/img/iconos.svg#luna"/></svg>
+    <svg class="icono" data-tema-icono="sol" aria-hidden="true" focusable="false" hidden><use href="${base}/recursos/img/iconos.svg#sun"/></svg>
+    <svg class="icono" data-tema-icono="luna" aria-hidden="true" focusable="false"><use href="${base}/recursos/img/iconos.svg#moon"/></svg>
 </button>
