@@ -16,7 +16,7 @@ public class AutenticacionControlador : ControladorBase
         _servicio = servicio;
     }
 
-    /// <summary>Portada de arranque (arte ASCII); se invoca una vez antes del bucle.</summary>
+    /// <summary>Portada de arranque (monograma y marca del Grupo 8); se invoca una vez antes del bucle.</summary>
     public void MostrarPortada() => _vista.MostrarPortada();
 
     /// <summary>Pantalla de inicio: iniciar sesión o salir.</summary>

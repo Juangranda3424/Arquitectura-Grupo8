@@ -66,14 +66,21 @@ public class TextosPruebas
     }
 
     [Fact]
-    public void LaPortadaNoTieneRetornosDeCarroNiEspaciosFinalesYTieneContenido()
+    public void LaIdentidadDelGrupo8EsLaDeLaPortadaCompartida()
     {
-        Assert.False(string.IsNullOrWhiteSpace(Textos.Portada));
-        Assert.DoesNotContain('\r', Textos.Portada);
-        foreach (string linea in Textos.Portada.Split('\n'))
-        {
-            Assert.Equal(linea.TrimEnd(), linea);
-        }
-        Assert.StartsWith(" _____", Textos.Portada);
+        Assert.Equal("EUREKABANK · GRUPO 8", Textos.Cabecera);
+        Assert.Equal("EurekaBank", Textos.NombreAplicacion);
+        Assert.Equal("Grupo 8 · Arquitectura de Software", Textos.Subtitulo);
+        Assert.Equal("Kevin Asmal · Josué Guallichico · Juan Granda", Textos.Integrantes);
+        Assert.Equal("Cliente de consola · REST · .NET", Textos.Cliente);
+        Assert.Equal("Tema", Textos.EtiquetaTema);
+        Assert.Equal("Cambiar tema (claro/oscuro)", Textos.OpcionTema);
+    }
+
+    [Fact]
+    public void LaAyudaDeColorExplicaComoEncenderYApagarLosColores()
+    {
+        Assert.Contains("EUREKA_COLOR=1", Textos.AyudaColor);
+        Assert.Contains("NO_COLOR=1", Textos.AyudaColor);
     }
 }

@@ -10,18 +10,84 @@ namespace ec.edu.monster.pruebas;
 
 /// <summary>
 /// Recorrido completo de la navegación (inicio → menú → operación → menú) con la consola simulada y los clientes del
-/// servidor sustituidos con Moq: se compara la transcripción con la del Anexo A de COMPARTIR_CLIENTE.md.
+/// servidor sustituidos con Moq: se compara la transcripción con la del Anexo A de COMPARTIR_CLIENTE.md, ya con la
+/// identidad del Grupo 8 y la interfaz de recuadros (S8) en texto plano.
 /// No sustituye la comparación con la consola Java contra servidores reales (MIGRACION_CLIENTE.md 6.1).
 /// </summary>
 [Collection(ColeccionConsola.Nombre)]
 public class AplicacionPruebas
 {
-    private const string Inicio = "\nEurekaBank\n----------\n  1. Iniciar sesión\n  0. Salir\nOpción: ";
-    private const string Formulario = "\nInicio de sesión\n----------------\n";
-    private const string Menu = "\nMenú principal\n--------------\n¡Hola de nuevo Carlos Alberto Romero!\n"
-        + "  1. Depósito\n  2. Retiro\n  3. Transferencia\n  4. Consultar movimientos\n  0. Cerrar sesión\nOpción: ";
+    private const string Opcion = "  > Opción: ";
 
-    private static string Portada => Textos.Portada.TrimEnd() + "\n";
+    private const string Portada = """
+        + EUREKABANK · GRUPO 8 -------------------------------------+
+        | +--------+                                                |
+        | |  ####  |                                                |
+        | |  #     |                                                |
+        | |  ###   |                                                |
+        | |  #     |                                                |
+        | |  ####  |                                                |
+        | +--------+                                                |
+        |                                                           |
+        | Grupo 8 · Arquitectura de Software                        |
+        | Kevin Asmal · Josué Guallichico · Juan Granda             |
+        | Cliente de consola · REST · .NET                          |
+        |                                                           |
+        | Tema: oscuro                                              |
+        | Colores: EUREKA_COLOR=1 los activa y NO_COLOR=1 los apaga |
+        +-----------------------------------------------------------+
+        """;
+
+    private const string Inicio = """
+        + EUREKABANK · GRUPO 8 ---------------------------+
+        | Grupo 8 · Arquitectura de Software              |
+        | Kevin Asmal · Josué Guallichico · Juan Granda   |
+        | Cliente de consola · REST · .NET                |
+        | EurekaBank · Tema: oscuro                       |
+        |                                                 |
+        | 1. Iniciar sesión                               |
+        | 2. Cambiar tema (claro/oscuro)                  |
+        | 0. Salir                                        |
+        |                                                 |
+        | Escriba el número de la opción y presione Enter |
+        +-------------------------------------------------+
+        """;
+
+    private const string Menu = """
+        + Sesión activa ------------------------+
+        | ¡Hola de nuevo Carlos Alberto Romero! |
+        | EUREKABANK · GRUPO 8 · Tema: oscuro   |
+        +---------------------------------------+
+        + Menú principal ---------------------------------+
+        | 1. Depósito                                     |
+        | 2. Retiro                                       |
+        | 3. Transferencia                                |
+        | 4. Consultar movimientos                        |
+        | 5. Cambiar tema (claro/oscuro)                  |
+        | 0. Cerrar sesión                                |
+        |                                                 |
+        | Escriba el número de la opción y presione Enter |
+        +-------------------------------------------------+
+        """;
+
+    private const string FichaDeposito = """
+        + [OK] Depósito realizado correctamente +
+        | Cuenta              00100001          |
+        | Importe             $100.50           |
+        | Saldo anterior      $6,900.00         |
+        | Saldo nuevo         $7,000.50         |
+        | N.º de movimiento   8                 |
+        +---------------------------------------+
+        """;
+
+    private const string Formulario = "\n| Inicio de sesión\n  Ingrese su usuario y clave de empleado\n";
+
+    /// <summary>Portada de arranque tal como la imprime la consola (una línea por renglón).</summary>
+    private static string PortadaImpreso => Portada + "\n";
+
+    private static string InicioImpreso => Inicio + "\n" + Opcion;
+
+    private static string MenuImpreso => Menu + "\n" + Opcion;
 
     private readonly Mock<IAutenticacionCliente> _autenticacion = new();
     private readonly Mock<ITransaccionCliente> _transaccion = new();
@@ -45,7 +111,7 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Equal(Portada + Inicio, consola.Salida);
+        Assert.Equal(PortadaImpreso + InicioImpreso, consola.Salida);
         Assert.Equal("", consola.Error);
     }
 
@@ -56,8 +122,8 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Equal(Portada + Inicio + Formulario + "Usuario: Clave: Iniciando sesión…\n"
-            + "[!] Usuario o clave incorrectos\n" + Inicio, consola.Salida);
+        Assert.Equal(PortadaImpreso + InicioImpreso + Formulario + "  > Usuario:   > Clave:   Iniciando sesión…\n"
+            + "  [!] Usuario o clave incorrectos\n" + InicioImpreso, consola.Salida);
     }
 
     [Fact]
@@ -67,7 +133,8 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Equal(Portada + Inicio + Formulario + "Usuario: [!] El campo usuario es obligatorio\n" + Inicio, consola.Salida);
+        Assert.Equal(PortadaImpreso + InicioImpreso + Formulario
+            + "  > Usuario:   [!] El campo usuario es obligatorio\n" + InicioImpreso, consola.Salida);
         _autenticacion.VerifyNoOtherCalls();
     }
 
@@ -78,14 +145,14 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Equal(Portada + Inicio + Formulario + "Usuario: Clave: Iniciando sesión…\n"
-            + Menu
-            + "\nConsultar movimientos\n---------------------\n"
-            + "Código de cuenta: Consultando…\nLa cuenta no tiene movimientos.\n"
-            + "Presione Enter para continuar"
-            + Menu
-            + "Sesión cerrada\n"
-            + Inicio, consola.Salida);
+        Assert.Equal(PortadaImpreso + InicioImpreso + Formulario + "  > Usuario:   > Clave:   Iniciando sesión…\n"
+            + MenuImpreso
+            + "\n| Consultar movimientos\n"
+            + "  > Código de cuenta:   Consultando…\n  La cuenta no tiene movimientos.\n"
+            + "  > Presione Enter para continuar "
+            + MenuImpreso
+            + "  Sesión cerrada\n"
+            + InicioImpreso, consola.Salida);
         _reporte.Verify(c => c.ObtenerMovimientosAsync("00200001", "cromero", "chicho"), Times.Once);
     }
 
@@ -96,7 +163,7 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Contains(Menu + "[!] Opción inválida\nOpción: Sesión cerrada\n", consola.Salida);
+        Assert.Contains(MenuImpreso + "  [!] Opción inválida\n" + Opcion + "  Sesión cerrada\n", consola.Salida);
     }
 
     [Fact]
@@ -108,31 +175,26 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Equal(Portada + Inicio + Formulario + "Usuario: Clave: Iniciando sesión…\n"
-            + Menu
-            + "\nRetiro\n------\n"
-            + "Código de cuenta: Importe: Procesando…\n"
-            + "[!] Su sesión ya no es válida, inicie sesión nuevamente\n"
-            + Inicio, consola.Salida);
+        Assert.Equal(PortadaImpreso + InicioImpreso + Formulario + "  > Usuario:   > Clave:   Iniciando sesión…\n"
+            + MenuImpreso
+            + "\n| Retiro\n"
+            + "  > Código de cuenta:   > Importe:   Procesando…\n"
+            + "  [!] Su sesión ya no es válida, inicie sesión nuevamente\n"
+            + InicioImpreso, consola.Salida);
     }
 
     [Fact]
-    public async Task UnDepositoExitosoMuestraElResultadoLaPausaYVuelveAlMenu()
+    public async Task UnDepositoExitosoMuestraLaFichaDelResultadoLaPausaYVuelveAlMenu()
     {
-        _transaccion.Setup(c => c.RealizarDepositoAsync("00100001", "100.5", "cromero", "chicho")).ReturnsAsync(DepositoOk());
+        _transaccion.Setup(c => c.RealizarDepositoAsync("00100001", "100.5", "cromero", "chicho"))
+            .ReturnsAsync(DepositoOk());
         using var consola = new ConsolaFalsa("1", "cromero", "chicho", "1", "00100001", "100,5", "", "0", "0");
 
         await Ejecutar();
 
-        Assert.Contains("Código de cuenta: Importe: Procesando…\n"
-            + "\nDepósito realizado correctamente\n"
-            + "  Cuenta: 00100001\n"
-            + "  Importe: $100.50\n"
-            + "  Saldo anterior: $6,900.00\n"
-            + "  Saldo nuevo: $7,000.50\n"
-            + "  N.º de movimiento: 8\n"
-            + "\n"
-            + "Presione Enter para continuar", consola.Salida);
+        Assert.Contains("  > Código de cuenta:   > Importe:   Procesando…\n"
+            + "\n" + FichaDeposito + "\n"
+            + "  > Presione Enter para continuar " + MenuImpreso, consola.Salida);
         _transaccion.Verify(c => c.RealizarDepositoAsync("00100001", "100.5", "cromero", "chicho"), Times.Once);
     }
 
@@ -145,8 +207,8 @@ public class AplicacionPruebas
 
         await Ejecutar();
 
-        Assert.Contains("Código de cuenta: Consultando…\n[!] Servidor no disponible, intente más tarde\n"
-            + "Presione Enter para continuar" + Menu, consola.Salida);
+        Assert.Contains("  > Código de cuenta:   Consultando…\n  [!] Servidor no disponible, intente más tarde\n"
+            + "  > Presione Enter para continuar " + MenuImpreso, consola.Salida);
     }
 
     [Fact]
@@ -169,6 +231,6 @@ public class AplicacionPruebas
         await Assert.ThrowsAsync<EndOfStreamException>(Ejecutar);
 
         Assert.DoesNotContain("[!]", consola.Salida);
-        Assert.EndsWith("Presione Enter para continuar", consola.Salida);
+        Assert.EndsWith("  > Presione Enter para continuar ", consola.Salida);
     }
 }

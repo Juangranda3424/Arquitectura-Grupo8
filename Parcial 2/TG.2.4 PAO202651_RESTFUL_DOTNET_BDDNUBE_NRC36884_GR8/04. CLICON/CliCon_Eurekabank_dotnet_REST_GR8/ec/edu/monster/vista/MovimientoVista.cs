@@ -1,10 +1,9 @@
-using System.Text;
-
 namespace ec.edu.monster.vista;
 
 /// <summary>
-/// Consulta de movimientos: pide la cuenta y dibuja la lista como una tabla de texto cuyas columnas se ajustan al
-/// contenido. Recibe filas de texto ya formateadas por el controlador.
+/// Consulta de movimientos: pide la cuenta y dibuja la lista como una tabla alineada con encabezado, columnas
+/// ajustadas al contenido y la acción destacada como etiqueta verde (ingreso) o roja (salida). Recibe filas de texto
+/// ya formateadas por el controlador (identidad compartida S8).
 /// </summary>
 public class MovimientoVista : VistaBase
 {
@@ -18,42 +17,40 @@ public class MovimientoVista : VistaBase
     public virtual void MostrarMovimientos(string encabezado, string cantidad, string[] columnas,
         IReadOnlyList<string[]> filas, int columnaDerecha)
     {
-        var anchos = new int[columnas.Length];
-        for (int c = 0; c < columnas.Length; c++)
-        {
-            anchos[c] = columnas[c].Length;
-            foreach (string[] fila in filas)
-            {
-                anchos[c] = Math.Max(anchos[c], (fila[c] ?? "").Length);
-            }
-        }
-
-        string titulos = Formatear(columnas, anchos, columnaDerecha);
-        Mostrar("");
-        Mostrar(encabezado);
-        Mostrar(cantidad);
-        Mostrar("");
-        Mostrar(titulos);
-        Mostrar(new string('-', titulos.Length));
+        Consola.Titulo(encabezado);
+        Consola.Linea(cantidad);
+        var celdas = new List<Consola.Celda[]>();
         foreach (string[] fila in filas)
         {
-            Mostrar(Formatear(fila, anchos, columnaDerecha));
+            var celdasFila = new Consola.Celda[columnas.Length];
+            for (int c = 0; c < columnas.Length; c++)
+            {
+                celdasFila[c] = Celda(c < fila.Length ? fila[c] : "", columnas[c]);
+            }
+            celdas.Add(celdasFila);
         }
-        Mostrar("");
+        Consola.Tabla(columnas, celdas, columnaDerecha);
     }
 
-    private static string Formatear(string[] celdas, int[] anchos, int columnaDerecha)
+    /// <summary>La acción se muestra como etiqueta verde o roja y el importe destacado; el resto, con el color de contenido.</summary>
+    private static Consola.Celda Celda(string? valor, string columna)
     {
-        var linea = new StringBuilder();
-        for (int c = 0; c < celdas.Length; c++)
+        string texto = valor ?? "";
+        if (Textos.Accion.Equals(columna))
         {
-            string celda = celdas[c] ?? "";
-            linea.Append(c == columnaDerecha ? celda.PadLeft(anchos[c]) : celda.PadRight(anchos[c]));
-            if (c < celdas.Length - 1)
+            if (string.Equals(Textos.AccionIngreso, texto, StringComparison.OrdinalIgnoreCase))
             {
-                linea.Append("  ");
+                return Consola.Celda.Con(" " + texto + " ", Consola.Codigo(Tema.Rol.Exito));
+            }
+            if (string.Equals(Textos.AccionSalida, texto, StringComparison.OrdinalIgnoreCase))
+            {
+                return Consola.Celda.Con(" " + texto + " ", Consola.Codigo(Tema.Rol.Error));
             }
         }
-        return linea.ToString().TrimEnd();
+        if (Textos.Importe.Equals(columna))
+        {
+            return Consola.Celda.Con(texto, Consola.CodigoNegrita(Tema.Rol.Texto));
+        }
+        return Consola.Celda.De(texto);
     }
 }
