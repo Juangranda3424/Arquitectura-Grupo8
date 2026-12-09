@@ -6,7 +6,7 @@ namespace ec.edu.monster.vista;
 
 /// <summary>
 /// Zona de estado de una pantalla (indicador de ocupado, error o éxito). El fondo de su panel de mensaje lo fija la
-/// pantalla: <c>PanelSobreImagen</c> sobre la imagen de fondo o <c>Superficie</c> en el acceso.
+/// pantalla con la propiedad <see cref="Fondo"/>: <c>Superficie2</c> dentro de las tarjetas.
 /// </summary>
 public partial class ZonaEstado : UserControl
 {

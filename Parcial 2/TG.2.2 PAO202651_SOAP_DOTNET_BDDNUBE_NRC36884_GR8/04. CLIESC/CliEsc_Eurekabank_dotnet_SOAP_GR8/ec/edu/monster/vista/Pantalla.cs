@@ -1,8 +1,8 @@
 namespace ec.edu.monster.vista;
 
 /// <summary>
-/// Pantallas que la ventana principal muestra. El acceso usa la disposición dividida; las demás, el ancho completo
-/// sobre la imagen de fondo (CLIENT_STYLES_DOTNET.md §7.0).
+/// Pantallas que la ventana principal muestra. El acceso usa la pantalla dividida (panel de marca + tarjeta del
+/// formulario); las demás, la barra lateral con la cabecera y el contenido (S8).
 /// </summary>
 public enum Pantalla
 {
@@ -16,23 +16,22 @@ public enum Pantalla
 
 public static class PantallaExtensiones
 {
-    /// <summary>Solo el login usa la disposición dividida.</summary>
+    /// <summary>Solo el login usa la disposición dividida del acceso.</summary>
     public static bool EsAcceso(this Pantalla pantalla) => pantalla == Pantalla.Login;
 
     /// <summary>
-    /// La tabla de movimientos ocupa el ancho completo y va arriba de la ventana; el resto de las pantallas se centran
-    /// en vertical (PANTALLAS.md §1).
+    /// La tabla de movimientos ocupa el alto disponible y va arriba; el resto de las pantallas se centran en vertical.
     /// </summary>
     public static bool VaArriba(this Pantalla pantalla) => pantalla == Pantalla.Movimientos;
 
     /// <summary>
-    /// Ancho máximo del contenido centrado: 480 en formularios, 640 en el menú y la transferencia, y todo el ancho
-    /// disponible (infinito) en la tabla de movimientos (§7.0).
+    /// Ancho máximo del contenido centrado: dos columnas (formulario y resultado) en depósito y retiro, una columna
+    /// amplia en el menú y la transferencia, y todo el ancho disponible en la tabla de movimientos.
     /// </summary>
     public static double AnchoContenido(this Pantalla pantalla) => pantalla switch
     {
-        Pantalla.Deposito or Pantalla.Retiro => 480,
-        Pantalla.Menu or Pantalla.Transferencia => 640,
+        Pantalla.Deposito or Pantalla.Retiro => 900,
+        Pantalla.Menu or Pantalla.Transferencia => 1040,
         Pantalla.Movimientos => double.PositiveInfinity,
         _ => 420
     };

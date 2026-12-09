@@ -28,9 +28,6 @@
     <None Include="wsdl\**" />
   </ItemGroup>
 
-  <!-- Imagen decorativa (CLIENT_STYLES_DOTNET.md §6, §7.3): PNG con Build Action Resource, se referencia con una URI pack. -->
-  <ItemGroup>
-    <Resource Include="estaticos\fondo_app.png" />
-  </ItemGroup>
+  <!-- Sin imágenes de mapa de bits: el logotipo de la identidad Grupo 8 es vectorial (vista/MarcaEureka.xaml). -->
 
 </Project>

@@ -1,7 +1,10 @@
-﻿<Application x:Class="ec.edu.monster.App"
+<Application x:Class="ec.edu.monster.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Sin StartupUri: la ventana la crea App.OnStartup al componer la aplicación. -->
+    <!-- Sin StartupUri: la ventana la crea App.OnStartup al componer la aplicación.
+         El primer diccionario es el TEMA (claro por defecto); ec/edu/monster/vista/Tema.cs lo cambia por
+         estilos/tema-oscuro.xaml en caliente, así que los dos definen las mismas claves. El segundo diccionario trae la
+         tipografía, las medidas y los estilos de control, que no cambian con el tema. -->
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

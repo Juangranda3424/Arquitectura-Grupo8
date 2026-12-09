@@ -12,6 +12,40 @@ public static class Textos
 {
     // ---------------------------------------------------------------- generales
     public const string NombreAplicacion = "EurekaBank";
+
+    // ---------------------------------------------------------------- identidad Grupo 8 (S8)
+    public const string SubtituloGrupo = "Grupo 8 · Arquitectura de Software";
+    public const string Integrantes = "Kevin Asmal · Josué Guallichico · Juan Granda";
+    public const string NrcGrupo = "NRC 36884 · GR8";
+    public const string LemaMarca = "Banca en línea, simple y segura";
+    public const string EtiquetaIntegrantes = "INTEGRANTES";
+    public const string AyudaTema = "Cambiar entre modo claro y oscuro";
+    public const string SinSesion = "Sesión no iniciada";
+    public const string TemaClaro = "Modo claro";
+    public const string TemaOscuro = "Modo oscuro";
+
+    // ---------------------------------------------------------------- cabecera y tarjetas
+    public const string SubtituloLogin = "Accede con tu usuario y clave";
+    public const string SubtituloMenu = "Resumen de tu sesión y operaciones";
+    public const string SubtituloDeposito = "Registra un depósito en una cuenta";
+    public const string SubtituloRetiro = "Registra un retiro de una cuenta";
+    public const string SubtituloTransferencia = "Mueve saldo entre dos cuentas";
+    public const string SubtituloMovimientos = "Historial de movimientos de una cuenta";
+    public const string EtiquetaSesion = "SESIÓN ACTIVA";
+    public const string EtiquetaOperaciones = "OPERACIONES";
+    public const string EtiquetaBanco = "BANCO";
+    public const string ValorOperaciones = "4";
+    public const string TextoSesionActiva = "Ya puedes operar con EurekaBank";
+    public const string TextoOperaciones = "Depósito, retiro, transferencia y movimientos";
+    public const string SeccionOperaciones = "Operaciones";
+    public const string DescripcionDeposito = "Ingresa dinero en una cuenta";
+    public const string DescripcionRetiro = "Retira dinero de una cuenta";
+    public const string DescripcionTransferencia = "Envía saldo a otra cuenta";
+    public const string DescripcionMovimientos = "Consulta el historial de una cuenta";
+    public const string TituloResultadoOperacion = "Resultado";
+    public const string SinResultado = "El resultado de la operación aparecerá aquí.";
+    public const string TituloConsulta = "Consulta";
+    public const string SelloOperacion = "Operación en línea";
     public const string Cancelar = "Cancelar";
     public const string Salir = "Salir";
     public const string Depositar = "Depositar";

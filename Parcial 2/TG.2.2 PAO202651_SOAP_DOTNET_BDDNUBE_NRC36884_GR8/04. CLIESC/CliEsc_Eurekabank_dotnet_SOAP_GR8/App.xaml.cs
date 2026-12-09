@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using ec.edu.monster.controlador;
 using ec.edu.monster.modelo;
@@ -11,11 +11,12 @@ namespace ec.edu.monster;
 /// <summary>
 /// Punto de arranque y de composición: crea la sesión (una sola), los clientes de los tres servicios, los servicios, los
 /// controladores y las vistas, y decide la navegación entre pantallas (los controladores avisan qué ocurrió; aquí se
-/// decide a dónde ir).
+/// decide a dónde ir). También recupera el tema claro/oscuro que el usuario eligió la última vez.
 /// </summary>
 public partial class App : Application
 {
     private VentanaPrincipal _ventana = null!;
+    private Sesion _sesion = null!;
     private readonly Dictionary<Pantalla, (UserControl Vista, ControladorBase Controlador)> _pantallas = new();
 
     protected override void OnStartup(StartupEventArgs e)
@@ -23,6 +24,7 @@ public partial class App : Application
         base.OnStartup(e);
         try
         {
+            Tema.Iniciar();
             Componer();
             _ventana.Show();
         }
@@ -36,6 +38,7 @@ public partial class App : Application
     private void Componer()
     {
         var sesion = new Sesion();
+        _sesion = sesion;
         var autenticacion = new AutenticacionServicio(AutenticacionClienteWS.Crear(), sesion);
         var cuentas = new CuentaServicio(TransaccionClienteWS.Crear(), sesion);
         var movimientos = new MovimientoServicio(ReporteClienteWS.Crear(), sesion);
@@ -73,6 +76,10 @@ public partial class App : Application
         _pantallas[Pantalla.Transferencia] = (new TransferenciaVista(transferencia), transferencia);
         _pantallas[Pantalla.Movimientos] = (new MovimientoVista(consulta), consulta);
 
+        // Barra lateral de la ventana: navegar y cerrar sesión reutilizan los controladores de siempre.
+        _ventana.NavegacionSolicitada += Ir;
+        _ventana.CerrarSesionSolicitada += () => menu.CerrarSesionCommand.Execute(null);
+
         Ir(Pantalla.Login);
     }
 
@@ -80,6 +87,7 @@ public partial class App : Application
     private void Ir(Pantalla pantalla)
     {
         (UserControl vista, ControladorBase controlador) = _pantallas[pantalla];
+        _ventana.ActualizarEmpleado(_sesion.EstaActiva ? $"{_sesion.Nombre} {_sesion.Paterno}" : null);
         controlador.AlMostrar();
         _ventana.Mostrar(pantalla, vista);
     }
