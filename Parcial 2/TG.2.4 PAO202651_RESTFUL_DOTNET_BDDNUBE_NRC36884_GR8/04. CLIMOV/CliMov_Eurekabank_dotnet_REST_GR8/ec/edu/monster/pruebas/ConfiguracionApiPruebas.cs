@@ -74,6 +74,61 @@ public class ConfiguracionApiPruebas
     }
 
     [Fact]
+    public void ElValorDelArchivoSeUsaCuandoNoHayVariable()
+    {
+        Assert.Equal("http://servidor:8080/api/", ConfiguracionApi.UrlBase(PorDefecto, _ => null, () => "http://servidor:8080/api"));
+    }
+
+    [Fact]
+    public void LaVariableTienePrioridadSobreElArchivo()
+    {
+        string url = ConfiguracionApi.UrlBase(
+            PorDefecto,
+            nombre => nombre == "API_BASE_URL" ? "http://variable:1/api" : null,
+            () => "http://archivo:2/api");
+
+        Assert.Equal("http://variable:1/api/", url);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void UnArchivoSinValorOEnBlancoConservaLaUrlPorDefecto(string? valor)
+    {
+        Assert.Equal(PorDefecto, ConfiguracionApi.UrlBase(PorDefecto, _ => null, () => valor));
+        string android = ConfiguracionApi.UrlPorDefecto(true, true);
+        Assert.Equal("http://10.0.2.2:5267/api/", ConfiguracionApi.UrlBase(android, _ => null, () => valor));
+    }
+
+    [Fact]
+    public void ExtraerUrlLeeServidorUrlDelJson()
+    {
+        Assert.Equal("http://h:9/api/", ConfiguracionApi.ExtraerUrl("{ \"Servidor\": { \"Url\": \"http://h:9/api/\" } }"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("no es json")]
+    [InlineData("{}")]
+    [InlineData("{ \"Servidor\": { } }")]
+    [InlineData("{ \"Servidor\": { \"Url\": 5 } }")]
+    public void ExtraerUrlDevuelveNuloSiElJsonNoTraeValor(string? json)
+    {
+        Assert.Null(ConfiguracionApi.ExtraerUrl(json));
+    }
+
+    [Fact]
+    public void ElAppsettingsEmpaquetadoExisteYNoFuerzaUnaUrl()
+    {
+        using Stream? flujo = typeof(ConfiguracionApi).Assembly.GetManifestResourceStream(ConfiguracionApi.ArchivoConfiguracion);
+
+        Assert.NotNull(flujo);
+        Assert.True(string.IsNullOrWhiteSpace(ConfiguracionApi.UrlDelArchivo()));
+    }
+
+    [Fact]
     public void ElTiempoLimiteEsDeDiezSegundos()
     {
         Assert.Equal(TimeSpan.FromSeconds(10), ConfiguracionApi.TiempoLimite);

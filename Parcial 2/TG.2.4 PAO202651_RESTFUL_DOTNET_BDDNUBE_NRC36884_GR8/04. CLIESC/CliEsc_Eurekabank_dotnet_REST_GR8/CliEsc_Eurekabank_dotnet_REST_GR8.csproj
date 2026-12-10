@@ -30,4 +30,9 @@
   <!-- La imagen decorativa de GR10 (estaticos/fondo_app.png) ya no se usa ni se empaqueta: la marca es ahora el
        logotipo vectorial E de ec/edu/monster/vista/Logotipo.xaml (§S8). -->
 
+  <!-- URL del servidor editable (Servidor:Url); se copia junto al ejecutable y se versiona a propósito. -->
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
