@@ -1,3 +1,5 @@
+// WPF quita System.IO de los using implícitos (choca con System.Windows.Shapes.Path).
+using System.IO;
 using System.ServiceModel;
 using ec.edu.monster.ws;
 using Xunit;
@@ -99,5 +101,50 @@ public class ConfiguracionServicioPruebas
         BasicHttpBinding binding = ConfiguracionServicio.CrearBinding("HTTPS://servidor/Servicio");
 
         Assert.Equal(BasicHttpSecurityMode.Transport, binding.Security.Mode);
+    }
+
+    private const string ArchivoOtroServidor = "{ \"Servidor\": { \"Url\": \" http://servidor:8080/ \" } }";
+
+    [Fact]
+    public void SinVariableSeUsaLaUrlBaseDelArchivoMasLaRutaDelServicio()
+    {
+        Assert.Equal("http://servidor:8080/ServicioReporte",
+            ConfiguracionServicio.UrlConfigurada("reporte", ConfiguracionServicio.UrlReportePorDefecto, SinVariables, ArchivoOtroServidor));
+    }
+
+    [Fact]
+    public void LaVariableDeEntornoTienePrioridadSobreElArchivo()
+    {
+        Assert.Equal("http://otro:9/ws/rep",
+            ConfiguracionServicio.UrlConfigurada("reporte", ConfiguracionServicio.UrlReportePorDefecto,
+                Variables(("WS_URL_REPORTE", "http://otro:9/ws/rep/")), ArchivoOtroServidor));
+    }
+
+    [Fact]
+    public void SinArchivoOConUrlEnBlancoSeConservaLaUrlPorDefecto()
+    {
+        string porDefecto = ConfiguracionServicio.UrlTransaccionPorDefecto;
+
+        Assert.Equal(porDefecto, ConfiguracionServicio.UrlConfigurada("transaccion", porDefecto, SinVariables, null));
+        Assert.Equal(porDefecto, ConfiguracionServicio.UrlConfigurada("transaccion", porDefecto, SinVariables, "{ \"Servidor\": { \"Url\": \"  \" } }"));
+        Assert.Equal(porDefecto, ConfiguracionServicio.UrlConfigurada("transaccion", porDefecto, SinVariables, "{ \"Logging\": {} }"));
+        Assert.Equal(porDefecto, ConfiguracionServicio.UrlConfigurada("transaccion", porDefecto, SinVariables, "esto no es json"));
+    }
+
+    [Fact]
+    public void ElArchivoAplicaAtodosLosServiciosConSuPropiaRuta()
+    {
+        Assert.Equal("http://servidor:8080/ServicioAutenticacion",
+            ConfiguracionServicio.UrlConfigurada("autenticacion", ConfiguracionServicio.UrlAutenticacionPorDefecto, SinVariables, ArchivoOtroServidor));
+        Assert.Equal("http://servidor:8080/ServicioTransaccion",
+            ConfiguracionServicio.UrlConfigurada("transaccion", ConfiguracionServicio.UrlTransaccionPorDefecto, SinVariables, ArchivoOtroServidor));
+    }
+
+    [Fact]
+    public void ElArchivoVersionadoTraeLaUrlPorDefectoDelServidorLocal()
+    {
+        string texto = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, ConfiguracionServicio.ArchivoConfiguracion));
+
+        Assert.Equal("http://localhost:5267", ConfiguracionServicio.UrlBaseDelArchivo(texto));
     }
 }

@@ -68,6 +68,11 @@
 	</ItemGroup>
 
 
+	<!-- Configuración editable del cliente (Servidor:Url): se incrusta en el ensamblado y se lee en ejecución; se versiona a propósito. -->
+	<ItemGroup>
+		<EmbeddedResource Include="appsettings.json" LogicalName="appsettings.json" />
+	</ItemGroup>
+
 	<!-- Copias del contrato de los servicios (CONVENCION_SOAP.md 4): el proxy se genera desde ellas, no desde la URL. -->
 	<ItemGroup>
 		<None Include="wsdl\**" />

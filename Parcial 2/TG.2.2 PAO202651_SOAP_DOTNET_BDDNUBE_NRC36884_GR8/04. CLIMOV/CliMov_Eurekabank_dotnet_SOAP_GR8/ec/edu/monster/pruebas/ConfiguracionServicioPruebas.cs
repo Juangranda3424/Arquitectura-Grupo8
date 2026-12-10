@@ -118,4 +118,42 @@ public class ConfiguracionServicioPruebas
 
         Assert.Equal(BasicHttpSecurityMode.Transport, binding.Security.Mode);
     }
+
+    private const string ArchivoOtroServidor = "{ \"Servidor\": { \"Url\": \" http://servidor:8080/ \" } }";
+
+    [Fact]
+    public void SinVariableSeUsaLaUrlBaseDelArchivoMasLaRutaDelServicio()
+    {
+        Assert.Equal("http://servidor:8080/ServicioReporte",
+            ConfiguracionServicio.UrlConfigurada("reporte",
+                ConfiguracionServicio.UrlPorDefecto(ConfiguracionServicio.RutaReporte, false, false, ArchivoOtroServidor), SinVariables));
+    }
+
+    [Fact]
+    public void LaVariableDeEntornoTienePrioridadSobreElArchivo()
+    {
+        string delArchivo = ConfiguracionServicio.UrlPorDefecto(ConfiguracionServicio.RutaReporte, true, true, ArchivoOtroServidor);
+
+        Assert.Equal("http://otro:9/ws/rep",
+            ConfiguracionServicio.UrlConfigurada("reporte", delArchivo, Variables(("WS_URL_REPORTE", "http://otro:9/ws/rep/"))));
+    }
+
+    [Fact]
+    public void SinArchivoOConUrlEnBlancoSeConservaElHostDeLaPlataforma()
+    {
+        Assert.Equal("http://localhost:5267/ServicioTransaccion",
+            ConfiguracionServicio.UrlPorDefecto(ConfiguracionServicio.RutaTransaccion, false, false, null));
+        Assert.Equal("http://localhost:5267/ServicioTransaccion",
+            ConfiguracionServicio.UrlPorDefecto(ConfiguracionServicio.RutaTransaccion, true, true, "{ \"Servidor\": { \"Url\": \"  \" } }"));
+        Assert.Equal($"http://{ConfiguracionServicio.IpPc}:5267/ServicioTransaccion",
+            ConfiguracionServicio.UrlPorDefecto(ConfiguracionServicio.RutaTransaccion, true, false, "{ \"Logging\": {} }"));
+        Assert.Equal("http://localhost:5267/ServicioTransaccion",
+            ConfiguracionServicio.UrlPorDefecto(ConfiguracionServicio.RutaTransaccion, false, false, "esto no es json"));
+    }
+
+    [Fact]
+    public void ElArchivoIncrustadoTraeLaUrlPorDefectoDelServidorLocal()
+    {
+        Assert.Equal("http://localhost:5267", ConfiguracionServicio.UrlBaseDelArchivo(ConfiguracionServicio.LeerArchivo()));
+    }
 }

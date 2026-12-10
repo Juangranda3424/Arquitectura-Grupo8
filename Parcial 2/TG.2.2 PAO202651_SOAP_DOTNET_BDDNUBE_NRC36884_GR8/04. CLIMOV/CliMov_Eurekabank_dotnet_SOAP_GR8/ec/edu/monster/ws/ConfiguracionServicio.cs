@@ -6,6 +6,8 @@ namespace ec.edu.monster.ws;
 /// Configuración del transporte de los proxies generados, <b>propia del móvil</b>: URL completa de cada servicio,
 /// binding y tiempos límite.
 /// Host por defecto: <c>localhost</c>. En Android (emulador o teléfono por USB) requiere <c>adb reverse tcp:5267 tcp:5267</c>.
+/// La URL base se edita en <c>appsettings.json</c> (<c>Servidor:Url</c>, se incrusta al compilar); la variable de entorno
+/// <c>WS_URL_&lt;SERVICIO&gt;</c> tiene prioridad. Sin valor en el archivo, rige el host por defecto de la plataforma.
 /// </summary>
 public static class ConfiguracionServicio
 {
@@ -36,13 +38,72 @@ public static class ConfiguracionServicio
 
     public static string UrlMashup() => UrlConfigurada("mashup", UrlMashupPorDefecto);
 
-    private static string UrlPorDefecto(string ruta) =>
-        UrlPorDefecto(ruta, DeviceInfo.Platform == DevicePlatform.Android, DeviceInfo.DeviceType == DeviceType.Virtual);
+    /// <summary>Nombre del archivo de configuración editable, incrustado en la aplicación (versionado en el repositorio).</summary>
+    public const string ArchivoConfiguracion = "appsettings.json";
 
-    internal static string UrlPorDefecto(string ruta, bool esAndroid, bool esVirtual)
+    private static string UrlPorDefecto(string ruta) =>
+        UrlPorDefecto(ruta, DeviceInfo.Platform == DevicePlatform.Android, DeviceInfo.DeviceType == DeviceType.Virtual,
+            LeerArchivo());
+
+    internal static string UrlPorDefecto(string ruta, bool esAndroid, bool esVirtual) =>
+        UrlPorDefecto(ruta, esAndroid, esVirtual, null);
+
+    /// <summary>
+    /// Si <c>Servidor:Url</c> del archivo trae valor, es la URL base (se le añade la ruta del servicio); si no, se usa el host
+    /// según la plataforma. El texto del archivo se inyecta para que las pruebas no dependan del recurso real.
+    /// </summary>
+    internal static string UrlPorDefecto(string ruta, bool esAndroid, bool esVirtual, string? textoArchivo)
     {
+        string? urlBase = UrlBaseDelArchivo(textoArchivo);
+        if (urlBase is not null)
+        {
+            return $"{urlBase}/{ruta}";
+        }
         string host = esAndroid ? (esVirtual ? "localhost" : IpPc) : "localhost";
         return $"http://{host}:{Puerto}/{ruta}";
+    }
+
+    /// <summary>Valor <c>Servidor:Url</c> del JSON indicado, o <c>null</c> si falta, está en blanco o el JSON no es válido.</summary>
+    internal static string? UrlBaseDelArchivo(string? textoJson)
+    {
+        if (string.IsNullOrWhiteSpace(textoJson))
+        {
+            return null;
+        }
+        try
+        {
+            var opciones = new System.Text.Json.JsonDocumentOptions
+            {
+                CommentHandling = System.Text.Json.JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            };
+            using var documento = System.Text.Json.JsonDocument.Parse(textoJson, opciones);
+            if (documento.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object
+                && documento.RootElement.TryGetProperty("Servidor", out var servidor)
+                && servidor.ValueKind == System.Text.Json.JsonValueKind.Object
+                && servidor.TryGetProperty("Url", out var url)
+                && url.ValueKind == System.Text.Json.JsonValueKind.String)
+            {
+                string valor = url.GetString()!.Trim().TrimEnd('/');
+                return valor.Length == 0 ? null : valor;
+            }
+        }
+        catch (System.Text.Json.JsonException)
+        {
+        }
+        return null;
+    }
+
+    /// <summary>Texto del <c>appsettings.json</c> incrustado como recurso (lectura síncrona, válida en Android y Windows).</summary>
+    internal static string? LeerArchivo()
+    {
+        using Stream? flujo = typeof(ConfiguracionServicio).Assembly.GetManifestResourceStream(ArchivoConfiguracion);
+        if (flujo is null)
+        {
+            return null;
+        }
+        using var lector = new StreamReader(flujo);
+        return lector.ReadToEnd();
     }
 
     /// <summary>
