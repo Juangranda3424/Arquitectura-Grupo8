@@ -30,4 +30,9 @@
 
   <!-- Sin imágenes de mapa de bits: el logotipo de la identidad Grupo 8 es vectorial (vista/MarcaEureka.xaml). -->
 
+  <!-- Configuración editable del cliente (Servidor:Url): se copia junto al ejecutable y se versiona a propósito. -->
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

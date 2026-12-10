@@ -54,6 +54,10 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+
+		<!-- URL del servidor editable (Servidor:Url), versionada a propósito: se incrusta en el ensamblado y se lee al iniciar.
+		     Vacía = URL por defecto de la plataforma (10.0.2.2 en el emulador de Android). -->
+		<EmbeddedResource Include="appsettings.json" LogicalName="appsettings.json" />
 	</ItemGroup>
 
 	<ItemGroup>

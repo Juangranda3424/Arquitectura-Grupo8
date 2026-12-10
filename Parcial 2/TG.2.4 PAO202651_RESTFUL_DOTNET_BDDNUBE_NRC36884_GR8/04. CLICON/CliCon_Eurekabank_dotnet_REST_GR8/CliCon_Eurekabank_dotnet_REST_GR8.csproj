@@ -21,4 +21,9 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- URL del servidor editable (Servidor:Url); se copia junto al ejecutable y se versiona a propósito. -->
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

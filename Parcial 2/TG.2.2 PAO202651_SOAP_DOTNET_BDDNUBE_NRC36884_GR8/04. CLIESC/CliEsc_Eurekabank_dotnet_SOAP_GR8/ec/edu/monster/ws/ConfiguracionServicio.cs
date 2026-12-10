@@ -1,3 +1,5 @@
+// WPF quita System.IO de los using implícitos (choca con System.Windows.Shapes.Path).
+using System.IO;
 using System.ServiceModel;
 
 namespace ec.edu.monster.ws;
@@ -10,7 +12,8 @@ public static class ConfiguracionServicio
 {
     /// <summary>
     /// URLs completas por defecto de los tres servicios: el servidor .NET local (perfil http).
-    /// Cada una se puede sobrescribir sin recompilar con la variable de entorno <c>WS_URL_&lt;SERVICIO&gt;</c>
+    /// Se pueden cambiar sin recompilar: editando <c>Servidor:Url</c> en <c>appsettings.json</c> (todos los servicios) o,
+    /// con prioridad, con la variable de entorno <c>WS_URL_&lt;SERVICIO&gt;</c>
     /// (<c>AUTENTICACION</c>, <c>TRANSACCION</c> o <c>REPORTE</c>).
     /// </summary>
     public const string UrlAutenticacionPorDefecto = "http://localhost:5267/ServicioAutenticacion";
@@ -26,8 +29,83 @@ public static class ConfiguracionServicio
 
     public static string UrlReporte() => UrlConfigurada("reporte", UrlReportePorDefecto);
 
+    /// <summary>Nombre del archivo de configuración editable, junto al ejecutable (versionado en el repositorio).</summary>
+    public const string ArchivoConfiguracion = "appsettings.json";
+
+    /// <summary>
+    /// Orden de búsqueda: variable de entorno <c>WS_URL_&lt;SERVICIO&gt;</c> &gt; clave <c>Servidor:Url</c> de
+    /// <c>appsettings.json</c> (URL base; a ella se añade la ruta de cada servicio) &gt; URL por defecto del código.
+    /// Para apuntar a otro servidor basta con editar <c>Servidor:Url</c> (sin recompilar).
+    /// </summary>
     public static string UrlConfigurada(string servicio, string urlPorDefecto) =>
-        UrlConfigurada(servicio, urlPorDefecto, Environment.GetEnvironmentVariable);
+        UrlConfigurada(servicio, urlPorDefecto, Environment.GetEnvironmentVariable, LeerArchivo());
+
+    /// <summary>Igual, con el origen de las variables y el texto del archivo inyectados (las pruebas no tocan el entorno ni el disco reales).</summary>
+    internal static string UrlConfigurada(string servicio, string urlPorDefecto, Func<string, string?> variable, string? textoArchivo)
+    {
+        string? url = variable("WS_URL_" + servicio.ToUpperInvariant());
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            string? urlBase = UrlBaseDelArchivo(textoArchivo);
+            url = urlBase is null ? urlPorDefecto : UnirRuta(urlBase, urlPorDefecto);
+        }
+        return NormalizarUrl(url);
+    }
+
+    /// <summary>Valor <c>Servidor:Url</c> del JSON indicado, o <c>null</c> si falta, está en blanco o el JSON no es válido.</summary>
+    internal static string? UrlBaseDelArchivo(string? textoJson)
+    {
+        if (string.IsNullOrWhiteSpace(textoJson))
+        {
+            return null;
+        }
+        try
+        {
+            var opciones = new System.Text.Json.JsonDocumentOptions
+            {
+                CommentHandling = System.Text.Json.JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            };
+            using var documento = System.Text.Json.JsonDocument.Parse(textoJson, opciones);
+            if (documento.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object
+                && documento.RootElement.TryGetProperty("Servidor", out var servidor)
+                && servidor.ValueKind == System.Text.Json.JsonValueKind.Object
+                && servidor.TryGetProperty("Url", out var url)
+                && url.ValueKind == System.Text.Json.JsonValueKind.String)
+            {
+                string valor = url.GetString()!.Trim().TrimEnd('/');
+                return valor.Length == 0 ? null : valor;
+            }
+        }
+        catch (System.Text.Json.JsonException)
+        {
+        }
+        return null;
+    }
+
+    /// <summary>URL base + último segmento (la ruta del servicio) de la URL por defecto.</summary>
+    internal static string UnirRuta(string urlBase, string urlPorDefecto)
+    {
+        string recortada = urlPorDefecto.Trim().TrimEnd('/');
+        return urlBase.TrimEnd('/') + recortada[recortada.LastIndexOf('/')..];
+    }
+
+    private static string? LeerArchivo()
+    {
+        try
+        {
+            string ruta = Path.Combine(AppContext.BaseDirectory, ArchivoConfiguracion);
+            return File.Exists(ruta) ? File.ReadAllText(ruta) : null;
+        }
+        catch (IOException)
+        {
+            return null;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
 
     internal static string UrlConfigurada(string servicio, string urlPorDefecto, Func<string, string?> variable)
     {

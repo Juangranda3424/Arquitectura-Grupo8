@@ -25,6 +25,58 @@ public class ConfiguracionApiPruebas
         Assert.Equal("http://localhost:5267/api/", ConfiguracionApi.UrlBase(_ => "   "));
     }
 
+    [Fact]
+    public void ElValorDelArchivoSeUsaCuandoNoHayVariable()
+    {
+        Assert.Equal("http://servidor:8080/api/", ConfiguracionApi.UrlBase(_ => null, () => "http://servidor:8080/api"));
+    }
+
+    [Fact]
+    public void LaVariableTienePrioridadSobreElArchivo()
+    {
+        string url = ConfiguracionApi.UrlBase(
+            nombre => nombre == "API_BASE_URL" ? "http://variable:1/api" : null,
+            () => "http://archivo:2/api");
+
+        Assert.Equal("http://variable:1/api/", url);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void UnArchivoSinValorOEnBlancoConservaLaUrlPorDefecto(string? valor)
+    {
+        Assert.Equal("http://localhost:5267/api/", ConfiguracionApi.UrlBase(_ => null, () => valor));
+    }
+
+    [Fact]
+    public void ExtraerUrlLeeServidorUrlDelJson()
+    {
+        Assert.Equal("http://h:9/api/", ConfiguracionApi.ExtraerUrl("{ \"Servidor\": { \"Url\": \"http://h:9/api/\" } }"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("no es json")]
+    [InlineData("{}")]
+    [InlineData("{ \"Servidor\": { } }")]
+    [InlineData("{ \"Servidor\": { \"Url\": 5 } }")]
+    public void ExtraerUrlDevuelveNuloSiElJsonNoTraeValor(string? json)
+    {
+        Assert.Null(ConfiguracionApi.ExtraerUrl(json));
+    }
+
+    [Fact]
+    public void ElAppsettingsVersionadoTraeLaUrlPorDefecto()
+    {
+        string ruta = Path.Combine(AppContext.BaseDirectory, ConfiguracionApi.ArchivoConfiguracion);
+
+        Assert.True(File.Exists(ruta), "appsettings.json debe copiarse junto al ejecutable");
+        Assert.Equal(ConfiguracionApi.UrlBasePorDefecto, ConfiguracionApi.NormalizarUrl(ConfiguracionApi.ExtraerUrl(File.ReadAllText(ruta))!));
+    }
+
     [Theory]
     [InlineData("http://h:1/api", "http://h:1/api/")]
     [InlineData("http://h:1/api/", "http://h:1/api/")]

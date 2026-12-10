@@ -1,7 +1,16 @@
 package ec.edu.monster.ws;
 
 import jakarta.xml.ws.BindingProvider;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
+import java.util.Properties;
+import java.util.function.Supplier;
 
 /**
  * Configuración genérica del proxy que genera {@code wsimport}: fija la URL completa del servicio y los timeouts.
@@ -25,19 +34,36 @@ public final class ConfiguracionServicio {
 
     /**
      * URL COMPLETA del servicio (sin "?wsdl"). CAMBIAR, o sobrescribir sin recompilar con -Dws.url=... o la variable
-     * de entorno WS_URL. Ejemplos: Java http://localhost:8080/Contexto/Servicio · .NET http://localhost:5267/RutaServicio
+     * de entorno WS_URL. Para cambiar la dirección del servidor sin tocar código: editar {@code servidor.url} en
+     * {@code config.properties} (ver {@link #ARCHIVO_CONFIGURACION}). Ejemplos: Java http://localhost:8080/Contexto/Servicio · .NET http://localhost:5267/RutaServicio
      */
     public static final String URL_POR_DEFECTO = "http://localhost:8080/CAMBIAR_CONTEXTO/CAMBIAR_SERVICIO";
     private static final int TIMEOUT_MS = 10_000;
 
+    /** Nombre del archivo editable (clave {@value #CLAVE_SERVIDOR_URL}); versionado en src/main/resources. */
+    public static final String ARCHIVO_CONFIGURACION = "config.properties";
+    public static final String CLAVE_SERVIDOR_URL = "servidor.url";
+
+    /**
+     * Origen del archivo de configuración; se puede sustituir en las pruebas. Por defecto: el
+     * {@code config.properties} empaquetado, sobrescrito por el de la carpeta de trabajo si existe.
+     */
+    static Supplier<Properties> fuenteArchivo = ConfiguracionServicio::cargarArchivo;
+
     private ConfiguracionServicio() {
     }
 
-    /** Propiedad {@code ws.url}, si no la variable {@code WS_URL}, si no {@link #URL_POR_DEFECTO}. */
+    /**
+     * Propiedad {@code ws.url}, si no la variable {@code WS_URL}, si no {@code servidor.url} de config.properties
+     * (se toma como URL completa), si no {@link #URL_POR_DEFECTO}.
+     */
     public static String urlConfigurada() {
         String url = System.getProperty("ws.url");
         if (url == null || url.isBlank()) {
             url = System.getenv("WS_URL");
+        }
+        if (url == null || url.isBlank()) {
+            url = valorArchivo();
         }
         if (url == null || url.isBlank()) {
             url = URL_POR_DEFECTO;
@@ -62,9 +88,68 @@ public final class ConfiguracionServicio {
     }
 
     /**
+     * Como {@link #urlConfigurada(String, String)} pero con la capa del archivo: propiedad, variable de entorno,
+     * {@code servidor.url} de config.properties (URL base del servidor) + «/» + {@code rutaServicio}, y por último la
+     * URL por defecto indicada.
+     */
+    static String urlConfigurada(String servicio, String rutaServicio, String urlPorDefecto) {
+        String url = System.getProperty("ws.url." + servicio);
+        if (url == null || url.isBlank()) {
+            url = System.getenv("WS_URL_" + servicio.toUpperCase());
+        }
+        if (url == null || url.isBlank()) {
+            String base = valorArchivo();
+            if (base != null && !base.isBlank()) {
+                url = normalizarUrl(base) + "/" + rutaServicio;
+            }
+        }
+        if (url == null || url.isBlank()) {
+            url = urlPorDefecto;
+        }
+        return normalizarUrl(url);
+    }
+
+    /** Valor de {@code servidor.url} en el archivo de configuración, o {@code null} si falta o está en blanco. */
+    static String valorArchivo() {
+        Properties props = fuenteArchivo.get();
+        String valor = props == null ? null : props.getProperty(CLAVE_SERVIDOR_URL);
+        return valor == null || valor.isBlank() ? null : valor.trim();
+    }
+
+    /** config.properties empaquetado en el classpath, sobrescrito por el de la carpeta de trabajo; vacío si no hay. */
+    private static Properties cargarArchivo() {
+        Properties props = new Properties();
+        try (InputStream in = ConfiguracionServicio.class.getResourceAsStream("/" + ARCHIVO_CONFIGURACION)) {
+            if (in != null) {
+                cargar(props, in);
+            }
+        } catch (IOException | IllegalArgumentException e) {
+            // Archivo ilegible: se ignora y se sigue con el valor por defecto.
+        }
+        Path local = Path.of(ARCHIVO_CONFIGURACION);
+        if (Files.isRegularFile(local)) {
+            try (InputStream in = Files.newInputStream(local)) {
+                Properties delDirectorio = new Properties();
+                cargar(delDirectorio, in);
+                props.putAll(delDirectorio);
+            } catch (IOException | IllegalArgumentException e) {
+                // Archivo ilegible: se ignora.
+            }
+        }
+        return props;
+    }
+
+    private static void cargar(Properties props, InputStream in) throws IOException {
+        try (Reader lector = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            props.load(lector);
+        }
+    }
+
+    /**
      * URLs completas por defecto de los tres servicios de EurekaBank (servidor local en Payara). Cada una se declara
      * completa y por separado: el cliente no asume que todas cuelguen de una misma base (R9 de CONVENCION_SOAP.md;
-     * un servidor .NET, por ejemplo, usa rutas libres).
+     * un servidor .NET, por ejemplo, usa rutas libres). Si config.properties trae {@code servidor.url}, se usa como
+     * base: {@code servidor.url/ServicioXxx} (una propiedad o variable por servicio sigue ganando).
      */
     public static final String URL_AUTENTICACION = "http://localhost:8080/WS_EUREKABANK_SOAP_GR8/ServicioAutenticacion";
     public static final String URL_TRANSACCION = "http://localhost:8080/WS_EUREKABANK_SOAP_GR8/ServicioTransaccion";
@@ -72,19 +157,19 @@ public final class ConfiguracionServicio {
     public static final String URL_MASHUP = "http://localhost:8080/WS_EUREKABANK_SOAP_GR8/ServicioMashup";
 
     public static String urlAutenticacion() {
-        return urlConfigurada("autenticacion", URL_AUTENTICACION);
+        return urlConfigurada("autenticacion", "ServicioAutenticacion", URL_AUTENTICACION);
     }
 
     public static String urlTransaccion() {
-        return urlConfigurada("transaccion", URL_TRANSACCION);
+        return urlConfigurada("transaccion", "ServicioTransaccion", URL_TRANSACCION);
     }
 
     public static String urlReporte() {
-        return urlConfigurada("reporte", URL_REPORTE);
+        return urlConfigurada("reporte", "ServicioReporte", URL_REPORTE);
     }
 
     public static String urlMashup() {
-        return urlConfigurada("mashup", URL_MASHUP);
+        return urlConfigurada("mashup", "ServicioMashup", URL_MASHUP);
     }
 
     static String normalizarUrl(String url) {
