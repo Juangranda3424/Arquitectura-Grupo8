@@ -128,6 +128,20 @@ Las credenciales **no se versionan**. Cada servidor las toma de variables de ent
 
 Los scripts de `03. BDD` crean la base y su usuario de aplicación; reemplace `<CLAVE_APP>` por la clave antes de ejecutarlos.
 
+### 🌐 URL del servidor en los clientes
+
+Cada cliente trae un archivo versionado con la URL del servidor (sin credenciales). Por defecto apunta a `localhost`; para usar otra PC de la red solo se edita ese archivo:
+
+| Cliente | Archivo | Clave | Valor por defecto |
+|---|---|---|---|
+| Java SOAP (TG.2.1 consola/escritorio/web) | `src/main/resources/config.properties` | `servidor.url` | `http://localhost:8080/WS_EUREKABANK_SOAP_GR8` |
+| Java REST (TG.2.3 consola/escritorio/web) | `src/main/resources/config.properties` | `servidor.url` | `http://localhost:8080/WR_EUREKABANK_REST_GR8/api/` |
+| .NET SOAP (TG.2.2 consola/escritorio/web/móvil) | `appsettings.json` | `Servidor:Url` | `http://localhost:5267` |
+| .NET REST (TG.2.4 consola/escritorio/web/móvil) | `appsettings.json` | `Servidor:Url` | `http://localhost:5267/api/` (móvil: vacío = valor de la plataforma) |
+| Android Java (TG.2.1 y TG.2.3) | `app/src/main/res/values/config.xml` | `url_base_*` | `10.0.2.2` (emulador) |
+
+Prioridad: propiedad `-D...` o variable de entorno (`WS_URL`, `WS_URL_<SERVICIO>`, `API_BASE_URL`) > archivo > valor por defecto. En Java, un `config.properties` en la carpeta desde donde se ejecuta tiene prioridad sobre el empaquetado.
+
 ### ▶️ Ejecutar
 
 - Servidores Java y clientes web Java: `mvn -Prun package` (o en NetBeans, configuración `run`). Servidor en `:8080`, cliente web en `:8081`.
