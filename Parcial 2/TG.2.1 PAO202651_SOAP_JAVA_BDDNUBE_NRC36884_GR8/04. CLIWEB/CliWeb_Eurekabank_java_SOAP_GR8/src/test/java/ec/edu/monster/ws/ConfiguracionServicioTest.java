@@ -4,14 +4,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ec.edu.monster.ws.generado.autenticacion.ServicioAutenticacion_Service;
 import jakarta.xml.ws.BindingProvider;
+import java.util.Properties;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 
 class ConfiguracionServicioTest {
 
+    private final java.util.function.Supplier<Properties> fuenteOriginal = ConfiguracionServicio.fuenteArchivo;
+
+    /** Archivo de configuración simulado: las pruebas no dependen del config.properties real. */
+    private static void conArchivo(String url) {
+        Properties props = new Properties();
+        if (url != null) {
+            props.setProperty("servidor.url", url);
+        }
+        ConfiguracionServicio.fuenteArchivo = () -> props;
+    }
+
     @AfterEach
     void limpiar() {
+        ConfiguracionServicio.fuenteArchivo = fuenteOriginal;
         System.clearProperty("ws.url");
         System.clearProperty("ws.url.consulta");
         System.clearProperty("ws.url.autenticacion");
@@ -33,6 +46,7 @@ class ConfiguracionServicioTest {
     void sinConfiguracionSeUsaLaUrlPorDefectoCompleta() {
         // Si hay una variable de entorno WS_URL en la máquina de pruebas, esta prueba no aplica.
         Assumptions.assumeTrue(System.getenv("WS_URL") == null);
+        conArchivo(null);
 
         assertEquals(ConfiguracionServicio.URL_POR_DEFECTO, ConfiguracionServicio.urlConfigurada());
     }
@@ -91,5 +105,60 @@ class ConfiguracionServicioTest {
 
         assertEquals("http://dotnet:5267/ws/auth", ConfiguracionServicio.urlAutenticacion());
         assertEquals(ConfiguracionServicio.URL_TRANSACCION, ConfiguracionServicio.urlTransaccion());
+    }
+
+    // ------------------------------------------------------------------ config.properties (servidor.url)
+
+    @Test
+    void sinPropiedadNiEntornoSeUsaElValorDelArchivoComoBaseDeCadaServicio() {
+        Assumptions.assumeTrue(System.getenv("WS_URL_AUTENTICACION") == null && System.getenv("WS_URL_TRANSACCION") == null
+                && System.getenv("WS_URL_REPORTE") == null);
+        conArchivo(" http://servidor:9090/Otro/ ");
+
+        assertEquals("http://servidor:9090/Otro/ServicioAutenticacion", ConfiguracionServicio.urlAutenticacion());
+        assertEquals("http://servidor:9090/Otro/ServicioTransaccion", ConfiguracionServicio.urlTransaccion());
+        assertEquals("http://servidor:9090/Otro/ServicioReporte", ConfiguracionServicio.urlReporte());
+    }
+
+    @Test
+    void sinPropiedadNiEntornoLaUrlGeneralTomaElValorDelArchivo() {
+        Assumptions.assumeTrue(System.getenv("WS_URL") == null);
+        conArchivo("http://servidor:9090/Otro/");
+
+        assertEquals("http://servidor:9090/Otro", ConfiguracionServicio.urlConfigurada());
+    }
+
+    @Test
+    void laPropiedadGanaAlArchivo() {
+        Assumptions.assumeTrue(System.getenv("WS_URL") == null && System.getenv("WS_URL_AUTENTICACION") == null);
+        conArchivo("http://servidor:9090/Otro");
+        System.setProperty("ws.url", "http://prop:1/A");
+        System.setProperty("ws.url.autenticacion", "http://prop:1/Auth");
+
+        assertEquals("http://prop:1/A", ConfiguracionServicio.urlConfigurada());
+        assertEquals("http://prop:1/Auth", ConfiguracionServicio.urlAutenticacion());
+        assertEquals("http://servidor:9090/Otro/ServicioTransaccion", ConfiguracionServicio.urlTransaccion());
+    }
+
+    @Test
+    void sinArchivoOConValorEnBlancoSeMantienenLosValoresPorDefecto() {
+        Assumptions.assumeTrue(System.getenv("WS_URL") == null && System.getenv("WS_URL_AUTENTICACION") == null);
+
+        for (String url : new String[] {null, "", "   "}) {
+            conArchivo(url);
+            assertEquals(ConfiguracionServicio.URL_POR_DEFECTO, ConfiguracionServicio.urlConfigurada());
+            assertEquals(ConfiguracionServicio.URL_AUTENTICACION, ConfiguracionServicio.urlAutenticacion());
+        }
+        ConfiguracionServicio.fuenteArchivo = () -> null;
+        assertEquals(ConfiguracionServicio.URL_AUTENTICACION, ConfiguracionServicio.urlAutenticacion());
+    }
+
+    @Test
+    void elConfigPropertiesEmpaquetadoTraeLaUrlPorDefectoDeLosServicios() {
+        Assumptions.assumeTrue(System.getenv("WS_URL_AUTENTICACION") == null);
+        ConfiguracionServicio.fuenteArchivo = fuenteOriginal;
+
+        assertEquals("http://localhost:8080/WS_EUREKABANK_SOAP_GR8", ConfiguracionServicio.valorArchivo());
+        assertEquals(ConfiguracionServicio.URL_AUTENTICACION, ConfiguracionServicio.urlAutenticacion());
     }
 }
