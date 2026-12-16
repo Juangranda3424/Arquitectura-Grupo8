@@ -296,7 +296,6 @@
         <Setter Property="MinimumHeightRequest" Value="42" />
         <Setter Property="Padding" Value="14,10" />
         <Setter Property="HorizontalOptions" Value="Fill" />
-        <Setter Property="HorizontalTextAlignment" Value="Start" />
     </Style>
     <Style x:Key="ItemNavegacionActivo" TargetType="Button" BasedOn="{StaticResource ItemNavegacion}">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ClaroVioletaSuave}, Dark={StaticResource OscuroVioletaSuave}}" />

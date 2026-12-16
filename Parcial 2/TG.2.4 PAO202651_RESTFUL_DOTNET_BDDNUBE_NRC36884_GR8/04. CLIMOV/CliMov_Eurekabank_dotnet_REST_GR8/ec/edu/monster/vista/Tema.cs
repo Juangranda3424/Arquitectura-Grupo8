@@ -30,7 +30,7 @@ public static class Tema
     public static Brush Degradado =>
         Application.Current?.Resources.TryGetValue("DegradadoMarca", out object? valor) == true && valor is Brush pincel
             ? pincel
-            : new SolidColorBrush(Color.FromArgb("#4F46E5"));
+            : new SolidColorBrush(Microsoft.Maui.Graphics.Color.FromArgb("#4F46E5"));
 
     /// <summary>Aplica la preferencia guardada; sin preferencia se mantiene el tema del sistema.</summary>
     public static void AplicarPreferencia()
